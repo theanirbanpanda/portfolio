@@ -43,7 +43,7 @@ export const site = {
   resume: "/resume/Anirban-Panda-Resume.pdf",
   url: resolveSiteUrl(),
   description:
-    "Portfolio of Anirban Panda, a product manager with a computer science background who works in the problem and ships the solution. Case studies on AI products, safety-first platforms and enterprise automation.",
+    "Portfolio of Anirban Panda, a product manager with a computer science background who works in the problem and ships the solution. Live products, case studies, product teardowns and essays on AI, safety and enterprise automation.",
   headline: "I work in the problem. I ship the solution.",
   availability: "Open to Product Manager roles",
   location: "India · IST (UTC+5:30)",
@@ -85,7 +85,7 @@ export const specSheet = [
   },
   {
     label: "Focus",
-    value: "AI-native products, evals and workflow automation",
+    value: "AI-native products, evals, workflow automation and product teardowns",
   },
   {
     label: "Based",
@@ -146,6 +146,7 @@ export const toolkit: ToolkitGroup[] = [
       "Roadmapping & backlog sequencing",
       "Metrics, KPIs & root-cause analysis",
       "UAT, rollout & stakeholder management",
+      "Product teardowns & opportunity sizing",
     ],
   },
   {
@@ -180,11 +181,15 @@ export const faqs: Faq[] = [
   },
   {
     q: "Do you have real PM experience?",
-    a: "Three years operating as a product owner inside enterprise IT: discovery, BRDs, backlog sequencing, UAT and rollout across 100+ systems. Alongside that I have led two 0→1 products, NiveshLens and Margsutra, from interviews to live software.",
+    a: "Three years operating as a product owner inside enterprise IT: discovery, BRDs, backlog sequencing, UAT and rollout across 100+ systems. Alongside that I have taken four products from 0→1 — NiveshLens, Margsutra, JobLoop and SubSplit — from interviews and specs to live or shipped software.",
   },
   {
     q: "Can you build, or do you only write specs?",
-    a: "Both. I have a computer science background and build hands-on with Python, SQL, React, Node and AI coding tools. NiveshLens and Margsutra are live; the PRDs, code and eval report are linked from each case study.",
+    a: "Both. I have a computer science background and build hands-on with Python, SQL, React, Node and AI coding tools. NiveshLens, Margsutra, JobLoop and SubSplit are live or shipped; the PRDs, code, screenshots and eval report are linked from each case study.",
+  },
+  {
+    q: "What are product teardowns?",
+    a: "A teardown is product judgment made visible: pick a product people know, explain what works, find where the experience leaks, and propose the wedge you would ship next — with the metric tree and guardrails you would use to judge it. Three are published, alongside the case studies.",
   },
   {
     q: "How do you approach a new problem?",
@@ -192,7 +197,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Can I see the work behind the case studies?",
-    a: "Yes. Every case study links its artefacts — PRDs, live products, GitHub repositories and NiveshLens' public eval report — and the résumé is one click away from every page.",
+    a: "Yes. Every case study links its artefacts — PRDs, live products, GitHub repositories, screenshots and NiveshLens' public eval report — and the résumé is one click away from every page. My GitHub has the code behind JobLoop and SubSplit too.",
   },
 ];
 

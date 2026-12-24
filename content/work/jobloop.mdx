@@ -1,0 +1,142 @@
+---
+title: JobLoop
+kicker: Local-first job-search agent
+oneLiner: "A daily job-search agent for India that finds roles, scores them against your resume, prepares applications and keeps a review ledger — on your own computer."
+summary: "Built a local-first job-search agent that fetches India-eligible roles, scores fit with reasons and gaps, and automates Greenhouse, Lever and Ashby applications behind a review-first ledger."
+role: "Product lead — problem framing, flows, agent guardrails and build"
+timeline: "2026 · 0 → 1"
+team: "Solo product build with AI coding tools"
+domain: "AI agents · Job search · India"
+status: "Shipped · runs locally"
+themes: [AI Product, 0→1]
+tags: [AI Agents, Automation, Local-first]
+featured: true
+order: 4
+cover: /shots/jobloop-ledger.webp
+coverAlt: "JobLoop applications ledger showing submitted, failed, needs-answer and ready-for-review application states"
+coverUrl: jobloop · local-first agent
+metrics:
+  - value: "3"
+    label: "ATS auto-apply flows"
+    note: "Greenhouse, Lever and Ashby via Playwright"
+  - value: "7"
+    label: "Default source channels"
+    note: "4 India boards + 3 ATS company-board families"
+  - value: "20/20"
+    label: "Unit tests passing"
+    note: "Scoring, DB recovery and helpers"
+  - value: "Local"
+    label: "Data stays on-device"
+    note: "SQLite, resumes and screenshots"
+links:
+  - label: "GitHub repo"
+    href: "https://github.com/theanirbanpanda/jobloop"
+    kind: primary
+  - label: "Setup & docs"
+    href: "https://github.com/theanirbanpanda/jobloop#setup"
+    kind: link
+tldr:
+  - "Job hunting at volume is an operations problem. Roles scatter across boards, matching is manual, and applying turns into copy-paste with no memory of what was sent. JobLoop is a daily agent for India that runs on your own computer and turns that mess into one reviewable loop."
+  - "Each run fetches from Indian job boards and Greenhouse, Lever and Ashby company boards, drops roles outside India or outside the user's constraints, merges duplicate postings, scores fit 0–100 with reasons and gaps, then prepares applications. Portal roles are clearly marked manual instead of faking automation."
+  - "The default is review-first: nothing sends without approval. Auto mode is explicit, capped by a daily limit, and pauses on CAPTCHAs, unexpected required questions or a missing confirmation. Every application, answer, confirmation and screenshot lives in a local SQLite ledger."
+decisions:
+  - n: "01"
+    title: "Review-first by default, autonomy as a choice"
+    options:
+      - label: "Auto-apply out of the box"
+        note: "Fast volumes, but one bad send is irreversible and costs trust"
+      - label: "Prepare in review mode; unlock auto mode behind explicit consent and daily caps"
+        note: "Every send is inspectable; autonomy is earned per user"
+    chosen: "Prepare in review mode; unlock auto mode behind explicit consent and daily caps"
+    why: "Submitting an application is an irreversible action tied to a person's identity and reputation. Starting in review mode lets the user verify scoring, cover letters and form answers before handing over autonomy. Even in auto mode, uncertainty stops the run for a human."
+  - n: "02"
+    title: "Keep the resume and browser on the user's machine"
+    options:
+      - label: "Hosted cloud service that stores resumes and runs browsers"
+        note: "Easy access anywhere, but sensitive documents live in someone else's database"
+      - label: "Local-first app: SQLite, resumes and screenshots stay on the computer"
+        note: "No account or AI key required; setup is a local server"
+    chosen: "Local-first app: SQLite, resumes and screenshots stay on the computer"
+    why: "A resume, phone number, address, notice period and answer bank are sensitive by default. Local-first makes privacy the architecture rather than a policy, and keeps core matching plus form filling working without sending data to a hosted AI service."
+  - n: "03"
+    title: "Stop at ambiguity instead of guessing"
+    options:
+      - label: "Best-effort submit: skip unknown questions and push on"
+        note: "Looks automated, risks wrong declarations and damaged applications"
+      - label: "Pause as Needs review with a screenshot; reuse saved answers next time"
+        note: "Slower on edge cases, safer on the irreversible step"
+    chosen: "Pause as Needs review with a screenshot; reuse saved answers next time"
+    why: "A CAPTCHA or an unexpected required question means the agent has left the known flow. JobLoop never bypasses bot checks. It stops, shows what it saw, asks for the answer, saves that answer to the bank, and enforces a double-submit guard when recovering after a crash."
+nonGoals:
+  - "Bypassing CAPTCHAs or portal logins — LinkedIn, Instahyre, Internshala and Shine roles are surfaced for the user to submit, then marked applied."
+  - "A hosted resume database or cloud account system."
+  - "Applying to roles outside India, or remote roles restricted to another region."
+  - "Inventing answers for legal, demographic, disability, veteran or salary-history questions — those are skipped or asked."
+artifacts:
+  - src: /shots/jobloop-overview.webp
+    alt: "JobLoop overview showing daily brief, matches ready, applications sent, response rate and needs-attention queue"
+    caption: "Overview: a daily brief and an explicit needs-attention queue — failures, security checks, questions and approvals stay visible."
+    url: jobloop · overview
+  - src: /shots/jobloop-matches.webp
+    alt: "JobLoop matches screen showing scored roles, match reasons, skill gaps and review controls"
+    caption: "Matches: every score shows its reasons and gaps; portal roles are clearly marked as manual."
+    url: jobloop · matches
+  - src: /shots/jobloop-ledger.webp
+    alt: "JobLoop applications ledger showing submitted, failed, needs-answer and ready-for-review application states"
+    caption: "The review ledger: status, confirmation evidence, answers used and a screenshot for each application."
+    url: jobloop · applications
+---
+
+## The problem
+
+A job search at scale breaks in quiet ways. A relevant role appears on LinkedIn, again on Instahyre, again on a company board. You score fit in your head, rewrite the same cover letter, retype the same notice period, then lose track of which version went where. Existing tools either send applications you never inspected or store your resume on someone else's server.
+
+For an India-based search the problem is sharper still. Location rules disqualify roles that look fine at first glance, remote roles often mean "US-only", and hundreds of postings are thin text that flatter a naive keyword score. JobLoop started from that specific workflow instead of a generic "AI applies to jobs" demo.
+
+## The product bet: trust is the automation feature
+
+The hard part of an application agent is not clicking submit. It is deciding when **not** to.
+
+So JobLoop's core object is not a browser script — it is a **review ledger**. Every match shows its score, matched skills and gaps. Every application carries a status, the run that created it, the answers used, its confirmation text and a screenshot. The default mode prepares; the user approves. When the agent is unsure, the ledger says so instead of hiding it in a log file.
+
+That framing produced the guardrails as product features:
+
+- **Review-first default.** Auto mode requires explicit consent and is capped by a daily limit. The daily brief always says what will happen next.
+- **No bypass, no bluff.** CAPTCHA, bot checks, unknown required questions and missing confirmation pages all become `Needs review`.
+- **Answer bank.** Answers the user gives once are reused on future forms; sensitive categories are not guessed.
+- **Double-submit guard.** A crash mid-application becomes `Needs review` on restart, never an automatic retry.
+- **Fingerprint dedupe.** A role is keyed by source + job ID and checked against earlier postings, so the same job is never queued twice.
+
+## How a run works
+
+1. **Fetch** from Indian boards (LinkedIn Jobs, Instahyre, Internshala, Shine) and company boards on Greenhouse, Lever and Ashby. Global remote feeds are off by default because they are noisy for an India-only search.
+2. **Filter** by title, location, work arrangement, excluded companies, excluded keywords and seniority relative to total and relevant experience. Roles outside India and country-restricted remote roles are dropped.
+3. **Expand and dedupe.** Short titles like APM are expanded for search; thin postings in LinkedIn and Shine are opened so scoring sees the real description. Twin postings from different sources collapse to the best-scoring copy.
+4. **Score** locally from 0–100 against the resume and preferences. A low-text posting cannot score high on a single keyword. Optional AI adds a second opinion and cover-letter tailoring, never facts.
+5. **Plan and apply.** Roles above the user's threshold on supported ATS forms are queued. In review mode they wait for approval. Playwright fills the form, answers standard questions from the profile and answer bank, and checks for confirmation before writing the result to the ledger.
+6. **Explain** every step in run logs and surface failures, approvals and questions in a prioritized attention list.
+
+## The boundaries I designed in
+
+- **India-first, not global-first.** The product treats the user as authorised to work in India, keeps India-located roles and worldwide remote roles, and drops everything else. Distinguishing total from relevant experience lets career-switchers answer experience questions honestly.
+- **Portal roles are first-class manual work.** LinkedIn, Instahyre, Internshala and Shine need a login. JobLoop finds, scores and tracks those roles, then the user applies and presses **Mark applied**. Pretending to automate them would be a lie in the UI.
+- **Local-first by construction.** Express + SQLite on the machine, React UI, Playwright browser automation, optional OpenAI-compatible AI. No account, no hosted resume store, no key required for matching or form filling. A `launchd` service keeps the daily schedule running on macOS.
+- **Tests on the risky parts.** Twenty unit tests cover scoring rules, experience-question logic, location filtering, dedupe, secret masking, answer-bank handling, database upserts and crash recovery.
+
+## What I'd measure
+
+The product's job is not "applications sent"; it is **qualified interviews with less user effort and zero avoidable mistakes**. The ledger already records the raw events needed to measure it:
+
+- **Qualified submissions per week** — submitted applications whose role clears the user's minimum score, per hour of user review time.
+- **Review burden** — share of applications needing attention and median time to resolve one; this is the real cost of automation.
+- **Safety rate** — duplicate submissions (target: zero) and wrong-answer corrections per 100 submissions.
+- **Match calibration** — how often the user approves a prepared application by score band. If 85+ matches get skipped, the scorer is over-confident.
+- **Time to first interview** — the outcome that matters, not the activity metric that is easy to game.
+
+## What I'd do next
+
+- **Outcome loop in the ledger.** Let the user log replies and interviews against each application so the score can be calibrated against real responses, not just approvals.
+- **Answer-bank suggestions with confidence.** Surface recurring question patterns and propose an answer only when an existing saved answer matches closely, with the source shown.
+- **Weekly digest.** A plain-language summary: what was sent, what is waiting, what the response rate looks like, and the one setting worth changing.
+
+JobLoop is the product I wanted while searching: an agent that does the repetitive work, remembers everything, and still lets me own the decision that carries my name.

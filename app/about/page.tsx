@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CopyEmail } from "@/components/copy-email";
 import {
   ArrowDown,
   ArrowRight,
@@ -22,7 +23,7 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Anirban Panda is a product manager with a computer science background — three years owning enterprise workflow automation and two 0→1 AI and safety products. Resume, experience, toolkit and education.",
+    "Anirban Panda is a product manager with a computer science background — three years owning enterprise workflow automation and four 0→1 products: NiveshLens, Margsutra, SubSplit and JobLoop. Résumé, experience, toolkit and education.",
 };
 
 const experience = [
@@ -71,13 +72,43 @@ const experience = [
     ],
     tags: ["0 → 1", "Safety", "Offline-first", "Hardware"],
   },
+  {
+    period: "2026",
+    role: "Product Lead — SubSplit",
+    org: "0 → 1 · Live product",
+    location: "Remote",
+    summary:
+      "A trust-first subscription-sharing marketplace for India — verified hosts, escrow-protected payments and a dispute flow built for the moment trust breaks.",
+    points: [
+      "Framed the product around the three places informal subscription sharing fails: proof of ownership, payment safety and recourse.",
+      "Designed the trust model — KYC-verified hosts, a wallet ledger with explicit money states, AI-assisted proof-of-ownership checks and admin-moderated disputes.",
+      "Built the Spring Boot backend (92 endpoints across 17 controller modules, 26 entities) and React/Vite frontend covering marketplace, join requests, memberships, wallets, messaging, reviews, host centre and admin moderation.",
+      "Shipped live as an MVP with a clear next metrics set: verified-to-live time, join completion, dispute rate and renewal share.",
+    ],
+    tags: ["Marketplace", "Fintech", "Trust", "Spring Boot"],
+  },
+  {
+    period: "2026",
+    role: "Product Lead — JobLoop",
+    org: "0 → 1 · Shipped, runs locally",
+    location: "Remote",
+    summary:
+      "A local-first daily job-search agent for India that finds roles, scores fit with reasons and gaps, prepares applications and keeps a review ledger on your own computer.",
+    points: [
+      "Framed high-volume job search as an operations problem: scattered roles, manual matching and no memory of what was sent.",
+      "Designed a review-first ledger — nothing sends without approval, auto-apply is opt-in and capped, CAPTCHAs and unknown questions pause for review, and a double-submit guard prevents duplicate sends.",
+      "Built the daily agent: India-eligible sourcing across 4 boards plus Greenhouse, Lever and Ashby, 0–100 scoring with reasons and gaps, Playwright form filling, local SQLite and 20 passing unit tests.",
+      "Kept resumes, answers and screenshots on-device; optional AI adds a second opinion but is never required for matching or form filling.",
+    ],
+    tags: ["AI Agents", "Automation", "Local-first", "Playwright"],
+  },
 ];
 
 const howIWork = [
   {
     n: "01",
     title: "Start with the risk, not the feature",
-    body: "What must never go wrong? The answer sets the architecture before the roadmap — deterministic maths for money, an offline outbox for safety, a human approval for governance.",
+    body: "What must never go wrong? The answer sets the architecture before the roadmap — deterministic maths for money, an offline outbox for safety, a human approval for governance, escrow for a marketplace.",
   },
   {
     n: "02",
@@ -99,8 +130,12 @@ const howIWork = [
 export default function AboutPage() {
   return (
     <>
-      <section className="hero-grid relative overflow-hidden border-b border-ink/15">
-        <Container className="pb-14 pt-12 md:pb-20 md:pt-16">
+      <section className="hero-grid relative overflow-hidden border-b border-ink/12">
+        <div
+          aria-hidden="true"
+          className="glow-orb pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] opacity-55"
+        />
+        <Container className="relative pb-14 pt-12 md:pb-20 md:pt-16">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
             <span>↳ About</span>
             <span className="flex items-center gap-2 text-cobalt">
@@ -109,7 +144,7 @@ export default function AboutPage() {
           </div>
           <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-8">
-              <h1 className="reveal font-display text-[clamp(2.9rem,6.8vw,5.9rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-ink">
+              <h1 className="reveal font-display text-[clamp(2.7rem,6vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-ink">
                 Product manager.
                 <br />
                 <span className="text-cobalt">Computer science background.</span>
@@ -119,15 +154,16 @@ export default function AboutPage() {
               <p className="reveal mt-7 max-w-2xl text-lg leading-[1.65] text-ink/75 md:text-xl">
                 I&apos;m Anirban Panda. I work at the point where ambiguity
                 becomes a product: access automation across a hundred systems
-                inside a Fortune 50, or a live AI research tool held to a
-                49/50 eval gate. I like problems with real stakes — money,
-                safety, governance — and I like leaving them with a measurable
-                outcome.
+                inside a Fortune 50, a live AI research tool held to a 49/50
+                eval gate, a trust-first marketplace, a local-first job agent.
+                I like problems with real stakes — money, safety, governance —
+                and I like leaving them with a measurable outcome.
               </p>
               <p className="mt-5 max-w-2xl leading-relaxed text-ink/70">
-                Three years owning product end to end in enterprise IT, two
-                0→1 products taken from interview notes to live software, and a
-                CS degree that means I can build the thing as well as spec it.
+                Three years owning product end to end in enterprise IT, four
+                0→1 products taken from interview notes to live or shipped
+                software, and a CS degree that means I can build the thing as
+                well as spec it.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <ButtonLink href={site.resume} download variant="cobalt">
@@ -146,55 +182,53 @@ export default function AboutPage() {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="border border-ink bg-white shadow-[8px_8px_0_0_var(--color-cobalt)]">
-                <div className="flex items-center justify-between border-b border-ink bg-ink px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-paper">
+              <dl className="border border-ink/15 bg-surface/70">
+                <div className="flex items-center justify-between border-b border-ink/12 bg-surface-2 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55">
                   <span>At a glance</span>
                   <span className="text-lime">2026</span>
                 </div>
-                <dl>
-                  {(
-                    [
-                      ["Based", site.location],
-                      ["Experience", "3 years · enterprise + 0→1"],
-                      ["Focus", "AI products, evals, workflow automation"],
-                      ["Education", "B.Tech CSE · CGPA 8.9"],
-                      ["Certified", "IBM PM Professional · Pendo PLG"],
-                      ["Email", site.email],
-                    ] as const
-                  ).map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="grid grid-cols-[92px_1fr] gap-4 border-b border-ink/10 px-4 py-3.5 last:border-b-0 sm:px-5"
-                    >
-                      <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45">
-                        {label}
-                      </dt>
-                      <dd className="break-words text-sm font-medium leading-snug text-ink">
-                        {value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+                {(
+                  [
+                    ["Based", site.location],
+                    ["Experience", "3 years · enterprise + 0→1"],
+                    ["Focus", "AI products, evals, workflow automation and teardowns"],
+                    ["0→1 products", "NiveshLens · Margsutra · SubSplit · JobLoop"],
+                    ["Education", "B.Tech CSE · CGPA 8.9"],
+                    ["Certified", "IBM PM Professional · Pendo PLG"],
+                  ] as const
+                ).map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="grid grid-cols-[92px_1fr] gap-4 border-b border-ink/10 px-4 py-3.5 last:border-b-0 sm:px-5"
+                  >
+                    <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45">
+                      {label}
+                    </dt>
+                    <dd className="break-words text-sm font-medium leading-snug text-ink">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </aside>
           </div>
         </Container>
       </section>
 
       {/* Experience */}
-      <section className="border-b border-ink/15">
+      <section className="border-b border-ink/12">
         <Container className="py-16 md:py-24">
           <SectionHead
             index="01"
             label="Experience"
             title="Where I've done the work."
-            intro="One enterprise programme with measurable outcomes, and two products taken from zero to live."
+            intro="One enterprise programme with measurable outcomes, and four products taken from zero to live or shipped software."
           />
-          <div className="border-t border-ink">
+          <div className="border-t border-ink/15">
             {experience.map((job) => (
               <div
                 key={job.role}
-                className="grid gap-6 border-b border-ink/15 py-8 md:grid-cols-12 md:gap-8 md:py-10"
+                className="grid gap-6 border-b border-ink/12 py-8 md:grid-cols-12 md:gap-8 md:py-10"
               >
                 <div className="md:col-span-3">
                   <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-cobalt">
@@ -240,29 +274,33 @@ export default function AboutPage() {
       </section>
 
       {/* How I work */}
-      <section className="bg-ink text-paper">
-        <Container className="py-16 md:py-24">
+      <section className="relative overflow-hidden border-b border-ink/10 bg-deep">
+        <div
+          aria-hidden="true"
+          className="blueprint-grid pointer-events-none absolute inset-0 opacity-50"
+        />
+        <Container className="relative py-16 md:py-24">
           <SectionHead
             tone="dark"
             index="02"
             label="How I work"
             title="The operating manual."
-            intro="Four habits that show up in every case study."
+            intro="Four habits that show up in every case study and teardown."
           />
           <div className="grid gap-x-12 md:grid-cols-2">
             {howIWork.map((item) => (
               <div
                 key={item.n}
-                className="border-t border-paper/15 py-7 md:py-8"
+                className="border-t border-on-deep/12 py-7 md:py-8"
               >
                 <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-lime">
                   <span>{item.n}</span>
                   <span className="h-px w-6 bg-lime/40" />
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-paper">
+                <h3 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-on-deep">
                   {item.title}
                 </h3>
-                <p className="mt-3 max-w-lg leading-relaxed text-paper/65">
+                <p className="mt-3 max-w-lg leading-relaxed text-on-deep/65">
                   {item.body}
                 </p>
               </div>
@@ -272,7 +310,7 @@ export default function AboutPage() {
       </section>
 
       {/* Toolkit */}
-      <section className="border-b border-ink/15 bg-white">
+      <section className="border-b border-ink/12">
         <Container className="py-16 md:py-24">
           <SectionHead
             index="03"
@@ -282,7 +320,7 @@ export default function AboutPage() {
           />
           <div className="grid gap-10 md:grid-cols-3 md:gap-8">
             {toolkit.map((group) => (
-              <div key={group.label} className="border-t border-ink pt-4">
+              <div key={group.label} className="border-t border-ink/20 pt-4">
                 <p className="mono-label text-cobalt">{group.label}</p>
                 <ul className="mt-5 space-y-3">
                   {group.items.map((item) => (
@@ -307,7 +345,7 @@ export default function AboutPage() {
       </section>
 
       {/* Education & certifications */}
-      <section className="border-b border-ink/15">
+      <section className="border-b border-ink/12 bg-surface/30">
         <Container className="py-16 md:py-24">
           <SectionHead
             index="04"
@@ -315,7 +353,7 @@ export default function AboutPage() {
             title="The paper trail."
           />
           <div className="grid gap-10 md:grid-cols-2 md:gap-8">
-            <div className="border-t border-ink pt-5">
+            <div className="border-t border-ink/20 pt-5">
               <p className="mono-label text-cobalt">Education</p>
               {education.map((item) => (
                 <div key={item.qualification} className="mt-5">
@@ -329,7 +367,7 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
-            <div className="border-t border-ink pt-5">
+            <div className="border-t border-ink/20 pt-5">
               <p className="mono-label text-cobalt">Certifications</p>
               <ul className="mt-5 space-y-4">
                 {certifications.map((cert) => (
@@ -352,7 +390,7 @@ export default function AboutPage() {
       </section>
 
       {/* Principles recap */}
-      <section className="bg-white">
+      <section>
         <Container className="py-16 md:py-24">
           <SectionHead
             index="05"
@@ -361,10 +399,10 @@ export default function AboutPage() {
           />
           <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
             {principles.map((principle) => (
-              <div key={principle.n} className="border-t border-ink pt-4">
+              <div key={principle.n} className="border-t border-ink/20 pt-4">
                 <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-cobalt">
                   <span>P.{principle.n}</span>
-                  <span className="h-px w-6 bg-cobalt/30" />
+                  <span className="h-px w-6 bg-cobalt/40" />
                 </div>
                 <h3 className="mt-4 font-display text-xl font-bold tracking-[-0.02em] text-ink md:text-2xl">
                   {principle.title}
@@ -375,16 +413,23 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-          <div className="mt-12">
+          <div className="mt-12 flex flex-wrap items-center gap-3">
             <ButtonLink href="/work" variant="cobalt">
               See the work <ArrowRight className="h-3.5 w-3.5" />
+            </ButtonLink>
+            <ButtonLink href="/teardowns" variant="outline">
+              Read the teardowns <ArrowUpRight className="h-3.5 w-3.5" />
             </ButtonLink>
           </div>
         </Container>
       </section>
 
-      <section className="bg-cobalt text-white">
-        <Container className="py-16 md:py-20">
+      <section className="relative overflow-hidden bg-cobalt-deep text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full bg-lime/20 blur-[110px]"
+        />
+        <Container className="relative py-16 md:py-20">
           <p className="mono-label text-lime">{site.availability}</p>
           <div className="mt-5 flex flex-wrap items-end justify-between gap-8">
             <h2 className="max-w-3xl font-display text-[clamp(2.3rem,5.4vw,4.6rem)] font-extrabold leading-[0.94] tracking-[-0.045em]">
@@ -397,6 +442,7 @@ export default function AboutPage() {
               <ButtonLink href={site.linkedin} variant="outline-light">
                 LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
               </ButtonLink>
+              <CopyEmail email={site.email} className="w-full justify-center" />
             </div>
           </div>
         </Container>

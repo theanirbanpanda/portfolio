@@ -15,17 +15,27 @@ export function Container({
   );
 }
 
-type ButtonVariant = "ink" | "cobalt" | "outline" | "light" | "outline-light";
+type ButtonVariant =
+  | "ink"
+  | "cobalt"
+  | "outline"
+  | "light"
+  | "outline-light"
+  | "lime";
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap px-5 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-200";
+  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap px-5 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-all duration-200";
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  ink: "bg-ink text-paper hover:bg-cobalt hover:text-white",
-  cobalt: "bg-cobalt text-white hover:bg-ink",
-  outline: "border border-ink/30 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper",
-  light: "bg-paper text-ink hover:bg-lime",
-  "outline-light": "border border-white/45 text-white hover:bg-white hover:text-ink",
+  ink: "bg-ink text-paper hover:bg-lime hover:text-[#07090b] hover:shadow-[0_0_34px_-10px_var(--lime)]",
+  cobalt:
+    "bg-cobalt-deep text-white hover:bg-ink hover:text-paper hover:shadow-[0_0_34px_-10px_var(--cobalt)]",
+  outline:
+    "border border-ink/25 bg-transparent text-ink hover:border-cobalt hover:text-cobalt",
+  light: "bg-lime text-[#07090b] hover:bg-white",
+  "outline-light":
+    "border border-white/40 text-white hover:bg-white hover:text-[#07090b]",
+  lime: "bg-lime text-[#07090b] hover:bg-ink hover:text-paper",
 };
 
 export function ButtonLink({
@@ -86,10 +96,10 @@ export function Chip({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    default: "border border-ink/15 bg-transparent text-ink/65",
-    cobalt: "border border-cobalt bg-cobalt text-white",
-    lime: "border border-ink bg-lime text-ink",
-    ink: "border border-ink bg-ink text-paper",
+    default: "border border-ink/15 bg-surface/50 text-ink/65",
+    cobalt: "border border-cobalt/40 bg-cobalt/10 text-cobalt",
+    lime: "border border-lime/50 bg-lime/10 text-lime",
+    ink: "border border-ink/15 bg-ink text-paper",
   };
   return (
     <span
@@ -106,7 +116,7 @@ export function LiveDot({ className = "" }: { className?: string }) {
       aria-hidden="true"
       className={`relative inline-flex h-2 w-2 shrink-0 ${className}`}
     >
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-50" />
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-55" />
       <span className="relative inline-flex h-2 w-2 rounded-full bg-current" />
     </span>
   );
@@ -132,20 +142,20 @@ export function SectionHead({
     <div className="mb-10 md:mb-14">
       <div
         className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t pt-4 font-mono text-[11px] uppercase tracking-[0.16em] ${
-          dark ? "border-paper/20 text-paper/60" : "border-ink/80 text-ink/60"
+          dark ? "border-on-deep/20 text-on-deep/55" : "border-ink/20 text-ink/55"
         }`}
       >
         <span className="flex items-center gap-3">
           <span className={dark ? "text-lime" : "text-cobalt"}>{index}</span>
-          <span className={dark ? "text-paper/30" : "text-ink/30"}>/</span>
+          <span className={dark ? "text-on-deep/25" : "text-ink/25"}>/</span>
           <span>{label}</span>
         </span>
         {action ? <span className="shrink-0">{action}</span> : null}
       </div>
       {title ? (
         <h2
-          className={`mt-6 max-w-4xl font-display text-[clamp(2.05rem,4.6vw,3.8rem)] font-extrabold leading-[0.96] tracking-[-0.035em] ${
-            dark ? "text-paper" : "text-ink"
+          className={`text-balance mt-6 max-w-4xl font-display text-[clamp(2.05rem,4.6vw,3.8rem)] font-extrabold leading-[0.96] tracking-[-0.035em] ${
+            dark ? "text-on-deep" : "text-ink"
           }`}
         >
           {title}
@@ -154,7 +164,7 @@ export function SectionHead({
       {intro ? (
         <p
           className={`mt-4 max-w-2xl text-base leading-relaxed md:text-lg ${
-            dark ? "text-paper/65" : "text-ink/65"
+            dark ? "text-on-deep/60" : "text-ink/60"
           }`}
         >
           {intro}

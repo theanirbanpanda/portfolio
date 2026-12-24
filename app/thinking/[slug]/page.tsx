@@ -84,7 +84,7 @@ export default async function ThinkingPage({ params }: Params) {
             <span className="text-ink/70">{post.type}</span>
           </nav>
 
-          <header className="mt-8 border-b border-ink/15 pb-10 md:mt-12 md:pb-12">
+          <header className="mt-8 border-b border-ink/12 pb-10 md:mt-12 md:pb-12">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em]">
               <span className="font-medium text-cobalt">{post.type}</span>
               <span className="text-ink/30">/</span>
@@ -122,7 +122,7 @@ export default async function ThinkingPage({ params }: Params) {
             <aside className="lg:col-span-4">
               <div className="sticky top-24 space-y-6">
                 {post.headings.length ? (
-                  <div className="border border-ink bg-white">
+                  <div className="border border-ink/12 bg-surface/50">
                     <p className="border-b border-ink/10 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">
                       In this note
                     </p>
@@ -140,7 +140,7 @@ export default async function ThinkingPage({ params }: Params) {
                   </div>
                 ) : null}
 
-                <div className="border border-ink bg-paper p-5">
+                <div className="border border-ink/12 bg-surface/60 p-5">
                   <p className="mono-label text-cobalt">Written by</p>
                   <p className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-ink">
                     Anirban Panda
@@ -153,8 +153,8 @@ export default async function ThinkingPage({ params }: Params) {
                     <ButtonLink href="/work" variant="cobalt">
                       See the case studies <ArrowRight className="h-3.5 w-3.5" />
                     </ButtonLink>
-                    <ButtonLink href="/about" variant="outline">
-                      About &amp; résumé <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ButtonLink href="/teardowns" variant="outline">
+                      Read the teardowns <ArrowUpRight className="h-3.5 w-3.5" />
                     </ButtonLink>
                   </div>
                 </div>
@@ -165,7 +165,7 @@ export default async function ThinkingPage({ params }: Params) {
       </article>
 
       {next && next.slug !== post.slug ? (
-        <div className="border-t border-ink/15 bg-white">
+        <div className="border-t border-ink/12 bg-surface/40">
           <Container className="py-12 md:py-16">
             <Link href={`/thinking/${next.slug}`} className="group block">
               <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/50">

@@ -33,7 +33,7 @@ export function GET() {
     <title>Anirban Panda — Thinking</title>
     <link>${base}/thinking</link>
     <atom:link href="${base}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Notes on shipping AI products that hold up, safety-first design and treating operations as a product.</description>
+    <description>Notes on shipping AI products that hold up, safety-first design, product teardowns and treating operations as a product.</description>
     <language>en</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}

@@ -1,0 +1,107 @@
+---
+title: "Recovery is the product"
+product: "Swiggy"
+category: "Food delivery · Operations"
+dek: "Swiggy sells convenience and delivers a promise about time. When an order slips, the app updates the minute but rarely tells the customer what happens next — and that gap between expectation and recovery is where trust is lost."
+verdict: "Swiggy's next wedge is delay recovery: treat a late order as a service moment, not an exception. Reset the promise, explain the cause, and compensate automatically."
+date: "2026-12-14"
+readingTime: "5 min read"
+tags: [Operations, Trust, Marketplace]
+featured: false
+order: 3
+diagram: swiggy
+snapshot:
+  - label: "Core loop"
+    value: "Order → track live → delivered in X minutes"
+  - label: "What works"
+    value: "Live tracking, dense supply, fast delivery, habitual ordering"
+  - label: "Where it leaks"
+    value: "Delay states are thin; contacting support is the only real escalation"
+  - label: "Wedge to test"
+    value: "A recovery card when ETA slips: cause, new ETA, three options, auto-credit"
+opportunities:
+  - n: "01"
+    title: "A recovery card when the ETA slips"
+    body: "The moment the promise breaks by more than five minutes, replace the tracking footer with one clear card: what happened, a new ETA backed by rider GPS, and three choices — keep it, switch, or cancel — with the consequence spelled out."
+    signal: "Support contacts per delayed order"
+  - n: "02"
+    title: "Compensate before the complaint"
+    body: "Trigger a small, automatic goodwill credit when a delay crosses the threshold, visible on the same card. It costs less than a support ticket and turns an apology into a reason to order again."
+    signal: "Repeat order rate after a delayed delivery"
+  - n: "03"
+    title: "Close the loop with the rider"
+    body: "Give riders a one-tap cause tag — weather, restaurant wait, address issue — so ops teams can fix patterns, customers get an honest explanation, and riders aren't blamed for things outside their control."
+    signal: "Delay cause coverage and ops fix turnaround"
+proposal:
+  title: "The recovery card: own the moment the promise breaks"
+  promise: "When an order slips more than five minutes, the user sees a clear cause, a trustworthy new ETA and three choices in one card — before they go looking for help."
+  steps:
+    - title: "Detect the slip, don't wait for the complaint"
+      body: "Trigger on predicted ETA crossing the original promise plus a five-minute buffer, using live rider location and kitchen state."
+    - title: "Explain, re-promise, offer choices"
+      body: "One card with the cause, a new ETA with a confidence range, and Keep it / Switch / Cancel — each showing the refund or credit result."
+    - title: "Make recovery measurable"
+      body: "Track support contacts avoided, repeat order rate and refund cost per delayed order, and cap goodwill credit per risk tier."
+metrics:
+  northStar:
+    value: "Recovered"
+    label: "Delayed orders resolved without a support contact"
+    note: "Share of delayed orders where the user takes an action and orders again within 30 days"
+  guardrails:
+    - "New ETA must be honest — no optimistic promise to avoid a complaint"
+    - "Goodwill credit capped per order and never clawed back"
+    - "Riders are not penalised for delays caused by weather, kitchen or address"
+    - "One card, one decision — no upsell while the order is late"
+---
+
+## What Swiggy gets right
+
+Swiggy's core product is almost invisible, which is the point. You pick food, pay, watch a dot move toward you and eat. The tracking screen is the standout: it turns a 35-minute wait into a live story, and that visible progress is a big part of why ordering feels safe.
+
+The density of restaurants and riders does the rest. In most serviceable neighbourhoods, Swiggy has made "I don't want to cook" a two-minute decision. Habit is the product.
+
+## Where the experience leaks
+
+The leak is not the delay itself. Food arrives late for reasons outside anyone's control — rain, a busy kitchen, a locked gate. **The leak is what the product does when the promise breaks.** The ETA updates, the dot slows down, and the customer is left to infer:
+
+- Was my order forgotten?
+- Is the rider stuck, or still waiting at the restaurant?
+- If I cancel now, do I get my money back?
+- Do I need to open chat support to get this fixed?
+
+Support is usually the only real escalation, so the cost of a late order is paid twice: once in trust, once in support load. And the rider, who often had no part in the delay, absorbs the frustration.
+
+## The wedge I would ship: the recovery card
+
+The insight is simple: **a late order is a service moment, not an exception.** Treat it with the same design care as the happy-path tracker.
+
+When the predicted ETA slips past the original promise by more than five minutes, the tracking screen swaps its footer for one card:
+
+1. **What happened** — in one honest line, from a rider cause tag or kitchen state: *"Restaurant is running behind — your order will leave in about 4 minutes."*
+2. **The new promise** — an ETA range backed by live GPS, not the old optimistic number.
+3. **Three choices** — *Keep it* (with expected new time), *Switch* (cancel and reorder), or *Cancel* — each showing the refund or credit outcome in money, not fine print.
+
+When the delay crosses a second threshold, a small automatic goodwill credit appears on the same card. No support chat, no screenshot, no arguing.
+
+## Why this works as a product bet
+
+It moves value from backstage ops to the front-of-house experience. Most of the data already exists — GPS, kitchen status, rider events. The missing piece is a product state that turns it into an explanation and a decision.
+
+It also improves the parts of the business that don't show up on the tracking screen:
+
+- **Lower support cost** — most delayed orders get resolved by the card itself.
+- **Higher repeat rate** — a customer who was told the truth and compensated retries sooner than one who had to complain.
+- **Fairer rider system** — cause tags separate weather and kitchen delays from rider performance.
+
+## What I would measure
+
+The north star is **delayed orders resolved without a support contact**, alongside **30-day repeat rate after a delayed order**. Supporting metrics:
+
+- **Trigger accuracy** — share of delays the card catches before the support request.
+- **Card engagement** — how often users choose Keep vs Switch vs Cancel, and whether the new ETA was accurate.
+- **Cost** — goodwill credit per delayed order vs support cost per delayed order.
+- **Guardrail:** rider penalty rate for external-cause delays should fall, not rise.
+
+## The wider lesson
+
+Every on-demand product markets the happy path. Trust is built on the failure path — the moment the promise breaks and the product either hides, or steps forward with an honest explanation and a way out. Recovery isn't a support function. It is the product.

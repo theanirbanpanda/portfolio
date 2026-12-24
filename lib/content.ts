@@ -92,6 +92,63 @@ export type Thinking = ThinkingFrontmatter & {
   headings: Heading[];
 };
 
+export type TeardownSnapshotRow = { label: string; value: string };
+
+export type TeardownOpportunity = {
+  n: string;
+  title: string;
+  body: string;
+  signal: string;
+};
+
+export type TeardownStep = { title: string; body: string };
+
+export type TeardownFrontmatter = {
+  title: string;
+  product: string;
+  category: string;
+  dek: string;
+  verdict: string;
+  date: string;
+  readingTime: string;
+  tags: string[];
+  featured?: boolean;
+  order?: number;
+  diagram: "groww" | "cred" | "swiggy";
+  snapshot: TeardownSnapshotRow[];
+  opportunities: TeardownOpportunity[];
+  proposal: {
+    title: string;
+    promise: string;
+    steps: TeardownStep[];
+  };
+  metrics: {
+    northStar: { value: string; label: string; note?: string };
+    guardrails: string[];
+  };
+};
+
+export type Teardown = TeardownFrontmatter & {
+  slug: string;
+  body: string;
+  headings: Heading[];
+};
+
+export type TeardownCardData = Pick<
+  TeardownFrontmatter,
+  | "title"
+  | "product"
+  | "category"
+  | "dek"
+  | "verdict"
+  | "date"
+  | "readingTime"
+  | "tags"
+  | "diagram"
+  | "order"
+  | "featured"
+> & { slug: string };
+
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
 function parseFile<T>(filePath: string): { data: T; body: string } {
@@ -159,6 +216,33 @@ export function getAllThinking(): Thinking[] {
 
 export function getThinking(slug: string): Thinking | undefined {
   return getAllThinking().find((item) => item.slug === slug);
+}
+
+export function getAllTeardowns(): Teardown[] {
+  return readCollection<TeardownFrontmatter>("teardowns").sort(
+    (a, b) => (a.order ?? 99) - (b.order ?? 99),
+  );
+}
+
+export function getTeardown(slug: string): Teardown | undefined {
+  return getAllTeardowns().find((item) => item.slug === slug);
+}
+
+export function toTeardownCard(item: Teardown): TeardownCardData {
+  return {
+    slug: item.slug,
+    title: item.title,
+    product: item.product,
+    category: item.category,
+    dek: item.dek,
+    verdict: item.verdict,
+    date: item.date,
+    readingTime: item.readingTime,
+    tags: item.tags,
+    diagram: item.diagram,
+    order: item.order,
+    featured: item.featured,
+  };
 }
 
 export { pad } from "@/lib/format";

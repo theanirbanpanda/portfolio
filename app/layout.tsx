@@ -42,10 +42,13 @@ export const metadata: Metadata = {
     "AI Product Manager",
     "Portfolio",
     "Case studies",
+    "Product teardowns",
     "Anirban Panda",
     "RAG",
     "LLM evals",
     "Fintech",
+    "JobLoop",
+    "SubSplit",
   ],
   openGraph: {
     type: "website",
@@ -67,8 +70,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2f3ef",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#06080b" },
+    { media: "(prefers-color-scheme: light)", color: "#06080b" },
+  ],
+  colorScheme: "dark light",
 };
 
 const personJsonLd = {
@@ -89,6 +95,7 @@ const personJsonLd = {
     "LLM evaluation",
     "RAG pipelines",
     "Workflow automation",
+    "Product teardowns",
     "Fintech",
   ],
 };
@@ -97,7 +104,14 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
         className={`${display.variable} ${sans.variable} ${mono.variable} flex min-h-screen flex-col bg-paper font-sans text-ink antialiased`}
       >

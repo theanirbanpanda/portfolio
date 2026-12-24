@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrowserFrame } from "@/components/browser-frame";
+import { CountUp } from "@/components/count-up";
 import { EnterprisePanel } from "@/components/enterprise-panel";
 import {
   ArrowDown,
@@ -77,7 +78,7 @@ export default async function WorkCasePage({ params }: Params) {
             <span className="text-ink/70">{work.title}</span>
           </nav>
 
-          <header className="mt-8 grid gap-10 border-b border-ink/15 pb-10 md:mt-10 md:pb-14 lg:grid-cols-12 lg:gap-8">
+          <header className="mt-8 grid gap-10 border-b border-ink/12 pb-10 md:mt-10 md:pb-14 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-8">
               <p className="mono-label text-cobalt">
                 Case study / {work.kicker}
@@ -120,8 +121,8 @@ export default async function WorkCasePage({ params }: Params) {
             </div>
 
             <aside className="lg:col-span-4">
-              <dl className="border border-ink bg-white">
-                <div className="flex items-center justify-between border-b border-ink bg-ink px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-paper">
+              <dl className="border border-ink/15 bg-surface/70">
+                <div className="flex items-center justify-between border-b border-ink/12 bg-surface-2 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55">
                   <span>Project spec</span>
                   <span className="flex items-center gap-2 text-lime">
                     <LiveDot /> {work.status}
@@ -173,7 +174,7 @@ export default async function WorkCasePage({ params }: Params) {
           {/* TL;DR + metrics */}
           <section
             id="tldr"
-            className="scroll-mt-28 border-b border-ink/15 py-12 md:py-16"
+            className="scroll-mt-28 border-b border-ink/12 py-12 md:py-16"
           >
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -181,6 +182,10 @@ export default async function WorkCasePage({ params }: Params) {
                 <h2 className="mt-3 font-display text-[clamp(2rem,3.4vw,2.8rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
                   The short version.
                 </h2>
+                <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink/55">
+                  In a hurry? These three points are the whole case study — the
+                  evidence sits below.
+                </p>
               </div>
               <ol className="space-y-5 lg:col-span-8">
                 {work.tldr.map((line, index) => (
@@ -196,11 +201,11 @@ export default async function WorkCasePage({ params }: Params) {
               </ol>
             </div>
 
-            <div className="mt-12 grid gap-px border border-ink/15 bg-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid gap-px border border-ink/12 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
               {work.metrics.map((metric) => (
-                <div key={metric.label} className="bg-paper p-5 md:p-6">
-                  <div className="font-display text-4xl font-extrabold leading-none tracking-[-0.035em] text-cobalt md:text-5xl">
-                    {metric.value}
+                <div key={metric.label} className="bg-surface p-5 md:p-6">
+                  <div className="font-display text-4xl font-extrabold leading-none tracking-[-0.035em] text-lime md:text-5xl">
+                    <CountUp value={metric.value} />
                   </div>
                   <div className="mt-3 font-medium leading-snug text-ink">
                     {metric.label}
@@ -279,7 +284,7 @@ export default async function WorkCasePage({ params }: Params) {
                     {work.decisions.map((decision) => (
                       <div
                         key={decision.n}
-                        className="border border-ink bg-white p-5 md:p-7"
+                        className="border border-ink/12 bg-surface/50 p-5 md:p-7"
                       >
                         <div className="flex items-baseline gap-4">
                           <span className="shrink-0 font-mono text-[11px] font-medium tracking-[0.12em] text-cobalt">
@@ -299,7 +304,7 @@ export default async function WorkCasePage({ params }: Params) {
                                 className={`flex gap-3 p-3.5 md:p-4 ${
                                   chosen
                                     ? "border border-cobalt bg-cobalt text-white"
-                                    : "border border-ink/15 text-ink/60"
+                                    : "border border-ink/12 text-ink/60"
                                 }`}
                               >
                                 <span
@@ -342,7 +347,7 @@ export default async function WorkCasePage({ params }: Params) {
                           })}
                         </div>
 
-                        <div className="mt-5 border-t border-ink/15 pt-4">
+                        <div className="mt-5 border-t border-ink/12 pt-4">
                           <p className="mono-label text-ink/45">Why</p>
                           <p className="mt-2 text-[1.0625rem] leading-[1.7] text-ink/80">
                             {decision.why}
@@ -353,16 +358,16 @@ export default async function WorkCasePage({ params }: Params) {
                   </div>
 
                   {work.nonGoals?.length ? (
-                    <div className="mt-10 border border-ink bg-ink p-5 text-paper md:p-7">
+                    <div className="mt-10 border border-ink/12 bg-deep p-5 text-on-deep md:p-7">
                       <p className="mono-label text-lime">Explicit non-goals</p>
-                      <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-paper md:text-2xl">
-                        What we deliberately left out.
+                      <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-on-deep md:text-2xl">
+                        What was deliberately left out.
                       </h3>
                       <ul className="mt-5 space-y-3">
                         {work.nonGoals.map((goal) => (
                           <li
                             key={goal}
-                            className="flex gap-3 text-[15px] leading-relaxed text-paper/75"
+                            className="flex gap-3 text-[15px] leading-relaxed text-on-deep/75"
                           >
                             <Cross className="mt-1 h-3.5 w-3.5 shrink-0 text-lime" />
                             <span>{goal}</span>
@@ -377,7 +382,7 @@ export default async function WorkCasePage({ params }: Params) {
               <div
                 className={
                   work.decisions?.length
-                    ? "mdx mt-14 border-t border-ink/15 md:mt-16"
+                    ? "mdx mt-14 border-t border-ink/12 md:mt-16"
                     : "mdx"
                 }
               >
@@ -387,7 +392,7 @@ export default async function WorkCasePage({ params }: Params) {
               {work.artifacts?.length ? (
                 <section
                   id="artifacts"
-                  className="mt-14 scroll-mt-28 border-t border-ink/15 pt-8 md:mt-16"
+                  className="mt-14 scroll-mt-28 border-t border-ink/12 pt-8 md:mt-16"
                 >
                   <p className="mono-label text-cobalt">Artifacts</p>
                   <h2 className="mt-3 font-display text-[clamp(1.7rem,3vw,2.35rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
@@ -412,13 +417,32 @@ export default async function WorkCasePage({ params }: Params) {
                   </div>
                 </section>
               ) : null}
+
+              <div className="mt-14 border border-ink/12 bg-surface/50 p-5 md:p-6">
+                <p className="mono-label text-cobalt">Keep going</p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <Link
+                    href="/teardowns"
+                    className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:text-cobalt"
+                  >
+                    Read a product teardown{" "}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href="/work"
+                    className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:text-cobalt"
+                  >
+                    All case studies <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </Container>
       </article>
 
       {next && next.slug !== work.slug ? (
-        <div className="border-t border-ink/15 bg-white">
+        <div className="border-t border-ink/12 bg-surface/40">
           <Container className="py-12 md:py-16">
             <Link href={`/work/${next.slug}`} className="group block">
               <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/50">

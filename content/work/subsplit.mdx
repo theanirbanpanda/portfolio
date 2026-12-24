@@ -1,0 +1,142 @@
+---
+title: SubSplit
+kicker: Subscription-sharing marketplace
+oneLiner: "A trust-first marketplace for sharing subscriptions in India — verified hosts, escrow-protected payments, AI-assisted proof of ownership and a dispute flow that doesn't assume good faith."
+summary: "Designed and built a subscription-sharing marketplace where hosts and members split recurring costs: KYC-gated hosts, wallet and escrow states, AI proof-of-ownership checks, join requests and admin moderation across a Spring Boot and React stack."
+role: "Product lead — discovery, PRD, trust model, flows and build"
+timeline: "2026 · 0 → 1"
+team: "Solo product build with AI coding tools"
+domain: "Consumer marketplace · Fintech · India"
+status: "Live · MVP"
+themes: [0→1, Platform]
+tags: [Marketplace, Trust, Fintech, 0→1]
+featured: true
+order: 3
+cover: /shots/subsplit-home.webp
+coverAlt: "SubSplit landing page showing a savings comparison for Zoho, Spotify and YouTube subscriptions — ₹294 total and up to 76% saved"
+coverUrl: subsplit-web.onrender.com
+metrics:
+  - value: "4"
+    label: "Trust layers"
+    note: "Verified hosts, escrow wallet, AI proof check, disputes"
+  - value: "92"
+    label: "API endpoints"
+    note: "Across 17 controller modules in Spring Boot"
+  - value: "26"
+    label: "Domain entities"
+    note: "Listings, memberships, wallets, disputes, KYC"
+  - value: "3"
+    label: "User roles"
+    note: "Member, host and admin moderation"
+links:
+  - label: "Live app"
+    href: "https://subsplit-web.onrender.com/"
+    kind: primary
+  - label: "GitHub"
+    href: "https://github.com/theanirbanpanda/SubSplit"
+    kind: code
+tldr:
+  - "Streaming, design tools and AI subscriptions are priced for individual cards, while households and friend groups in India already want to split them. Informal sharing runs on screenshots, trust and DMs — with no proof the plan is real, no recourse if the host disappears, and no clean way to split a renewal."
+  - "SubSplit turns that informal behaviour into a marketplace with a trust model: hosts verify identity through KYC, listings carry a plan and seat count, payments sit in an escrow-style wallet ledger, and each listing passes an AI-assisted proof-of-ownership check plus admin review before going live."
+  - "I designed and built the MVP end to end — a Spring Boot backend with 92 mapped endpoints across 17 controller modules and 26 entities, and a React/Vite frontend covering marketplace discovery, join requests, memberships, wallets, messaging, reviews, disputes, host settlements and admin moderation."
+decisions:
+  - n: "01"
+    title: "Trust before liquidity"
+    options:
+      - label: "Open marketplace: anyone lists anything, payments go straight to the host"
+        note: "Fastest to seed supply; one scam poisons the marketplace"
+      - label: "Verified hosts, escrow-style wallet ledger, admin approval before a listing goes live"
+        note: "Slower to fill, but every transaction has a paper trail"
+    chosen: "Verified hosts, escrow-style wallet ledger, admin approval before a listing goes live"
+    why: "In a marketplace where strangers share a subscription that is usually paid for by one person's card, the buyer's real question is 'will I actually get access, and what happens if I don't?' Holding money in the platform wallet and approving hosts before their first listing makes that question answerable."
+  - n: "02"
+    title: "Prove ownership with evidence, not a screenshot"
+    options:
+      - label: "Trust the host's uploaded screenshot"
+        note: "Trivial to fake, and disputes become one person's word against another's"
+      - label: "AI-assisted proof-of-ownership check, admin review, plus a dispute flow with evidence"
+        note: "More build, but claims are checkable and reversible"
+    chosen: "AI-assisted proof-of-ownership check, admin review, plus a dispute flow with evidence"
+    why: "A screenshot proves nothing in isolation. The proof check compares what a host submits against the listed plan, flags mismatches for admin review, and the dispute flow gives members a structured way to report lost access — so enforcement is a product state, not an inbox."
+  - n: "03"
+    title: "Model the money states before the happy path"
+    options:
+      - label: "Single payment call: buyer pays, host gets paid"
+        note: "Works until a renewal fails, a member leaves or a dispute needs a split"
+      - label: "Wallet and transaction ledger with explicit states: held, released, refunded, settled"
+        note: "More schema, but every rupee has a state and an audit trail"
+    chosen: "Wallet and transaction ledger with explicit states: held, released, refunded, settled"
+    why: "Marketplaces fail in the gaps between states. Building the wallet ledger and transaction history first made refunds, host settlements, dispute outcomes and admin diagnostics possible without patching the payment path later."
+nonGoals:
+  - "A general classifieds board — every listing is tied to a named subscription plan and a seat count"
+  - "Storing raw card details; payments are recorded as wallet ledger entries rather than card vaulting"
+  - "Anonymous hosts or unmoderated listings — identity verification and admin approval are gates, not badges"
+  - "Fixing a savings percentage as a promise; 'save up to' is a comparison, not a guarantee"
+artifacts:
+  - src: /shots/subsplit-marketplace.webp
+    alt: "SubSplit marketplace section showing popular subscriptions — Jira, Adobe Creative Cloud, Proton VPN, GitHub Team and Surfshark — with starting prices, seats left and savings badges"
+    caption: "Marketplace discovery: each listing shows the plan, starting monthly price, seats left and estimated saving — backed by the trust gates before it appears here."
+    url: subsplit-web.onrender.com
+  - src: /shots/subsplit-trust.webp
+    alt: "SubSplit trust and FAQ section showing verified and trusted hosts, escrow protected payments, instant access and common questions"
+    caption: "The trust story on the landing page: verified hosts, escrow-protected payments and a FAQ that answers the questions a cautious buyer actually asks."
+    url: subsplit-web.onrender.com
+---
+
+## The problem
+
+A subscription is priced for one person, but most people don't need one whole seat of everything. In India, sharing a family plan or splitting a design-tool licence is already normal behaviour — and the tools built for it are mostly group chats, screenshots of someone else's account and a UPI transfer with a hope attached.
+
+That way of working breaks in three places:
+
+- **Proof.** Is the host actually paying for the plan they listed, and does it have the seats they claim?
+- **Money.** Who holds the money while access is being set up, and what happens when a renewal lapses or a member is removed?
+- **Recourse.** If access disappears, what can a member actually do other than message the host and wait?
+
+I treated those three as the product, and the subscription catalogue as the surface that makes them useful.
+
+## The product bet: trust is the feature
+
+SubSplit's landing page says *"Affordable subscriptions. Backed by trust."* That line is easy to write and expensive to mean. It has to show up in the architecture:
+
+- **Verified hosts.** Hosts complete identity and KYC details before listing, so a member is never buying access from an anonymous account.
+- **Escrow-protected payments.** Money moves through an internal wallet with explicit states and a transaction history — not straight into a host's account.
+- **AI-assisted proof of ownership.** Hosts submit proof for their listing; the check flags mismatches and routes the listing to admin review.
+- **Disputes and moderation.** Members can raise an issue against a membership, attach their side, and have an admin resolve it with a refund or release.
+
+A marketplace that only works when everyone is honest isn't a marketplace. Each of those features is designed for the moment someone isn't.
+
+## What I built
+
+I owned the product from problem framing to a working web application and live deployment.
+
+- **Backend.** Spring Boot services with 17 controller modules and 92 mapped endpoints over 26 entity tables: auth, users, KYC, listings, join requests, memberships, wallets, transactions, reviews, messaging, notifications, disputes, moderation, host centre, analytics and settlements.
+- **Frontend.** React + Vite app with a public marketing site and an authenticated product: marketplace browsing, listing detail and join flow, wallet and subscription management, messaging, reviews, host onboarding and dashboard, plus admin moderation views.
+- **Installable PWA shell and responsive UI.** The authenticated app reflows to mobile — marketplace cards, wallet balances and membership controls stay readable on a phone rather than assuming a desktop dashboard.
+- **Deployment.** Frontend deployed to Render; the Spring Boot API is container-ready with environment-based configuration.
+
+## The hard parts
+
+**A seat isn't a unit of inventory.** A four-seat plan with two members has two seats left, but the host can't overfill it and a member who leaves has to free a seat cleanly. Listing state, membership state and seat counts need to agree at every step — which is why the backend models memberships as their own lifecycle rather than a counter.
+
+**Async trust needs a queue.** Identity checks, ownership proof review and disputes are not instant. The product exposes each as a visible state (`pending`, `needs review`, `active`, `rejected`, `resolved`) so a host or member always knows who is waiting on what.
+
+**Moderation is part of the UX.** Admin views aren't an afterthought. KYC submissions, proof-of-ownership mismatches, flagged messages and disputes sit in one moderation surface, because an unmoderated marketplace is how trust features turn into decoration.
+
+## What I'd measure next
+
+The live landing page markets strong numbers — *up to 80% savings* and a *4.9/5 rating from 12,000+ users*. Those are marketing claims on the site, not audited metrics, and I don't present them as traction. For the product I'd instrument the trust loop directly:
+
+- **Verified-to-live time** — median hours from host sign-up to first approved listing; the supply bottleneck.
+- **Join completion rate** — listing detail → join request → escrow-funded membership; where intent leaks.
+- **Proof pass rate and admin queue depth** — how noisy the proof check is, and how long reviews wait.
+- **Dispute rate per 100 memberships and time to resolution** — whether trust holds at scale.
+- **Repeat renewal share** — members renewing a second month; the closest proxy to delivered value.
+
+## What I'd do next
+
+- **Split renewals by default.** Let members fund a shared renewal pot before the due date so a lapsed card never becomes a support ticket.
+- **Renewal and access calendar.** Show each member when their plan renews, what share is due and when access was last verified.
+- **Structured exit.** Turning off auto-renew and releasing a seat should be a two-tap flow with a clear refund state — not a message to the host.
+
+The value of the MVP is that every one of those next steps lands on a real schema, a real ledger and a real moderation flow instead of a prototype.

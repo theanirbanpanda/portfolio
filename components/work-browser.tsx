@@ -19,39 +19,45 @@ export function WorkBrowser({ studies }: { studies: WorkCardData[] }) {
 
   return (
     <div>
-      <div
-        className="flex flex-wrap items-center gap-2"
-        role="group"
-        aria-label="Filter case studies by theme"
-      >
-        {filters.map((filter) => {
-          const count =
-            filter === "All"
-              ? studies.length
-              : studies.filter((study) => study.themes.includes(filter)).length;
-          const selected = active === filter;
-          return (
-            <button
-              key={filter}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => setActive(filter)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
-                selected
-                  ? "bg-ink text-paper"
-                  : "border border-ink/20 text-ink/65 hover:border-ink hover:text-ink"
-              }`}
-            >
-              {filter}
-              <span className={selected ? "text-lime" : "text-ink/40"}>
-                {String(count).padStart(2, "0")}
-              </span>
-            </button>
-          );
-        })}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Filter case studies by theme"
+        >
+          {filters.map((filter) => {
+            const count =
+              filter === "All"
+                ? studies.length
+                : studies.filter((study) => study.themes.includes(filter)).length;
+            const selected = active === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setActive(filter)}
+                className={`inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-all ${
+                  selected
+                    ? "border-cobalt bg-cobalt-deep text-white shadow-[0_0_34px_-14px_var(--cobalt)]"
+                    : "border-ink/15 text-ink/60 hover:border-cobalt/50 hover:text-ink"
+                }`}
+              >
+                {filter}
+                <span className={selected ? "text-lime" : "text-ink/35"}>
+                  {String(count).padStart(2, "0")}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/40">
+          Showing {String(visible.length).padStart(2, "0")} of{" "}
+          {String(studies.length).padStart(2, "0")}
+        </p>
       </div>
 
-      <div className="mt-8 grid gap-6" aria-live="polite">
+      <div className="mt-8 grid gap-5" aria-live="polite">
         {visible.map((study) => (
           <WorkCard
             key={study.slug}
