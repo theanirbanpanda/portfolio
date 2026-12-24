@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 
 const nav = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
   { href: "/#projects", label: "Projects" },
   { href: "/work", label: "CaseStudies" },
   { href: "/teardowns", label: "Product Improvement" },
+  { href: "/about", label: "About" },
 ];
 
 export function SiteHeader() {
