@@ -1,0 +1,23 @@
+# Netlify build configuration.
+#
+# Production: https://anirbanpanda.netlify.app
+# Deploys are automated by GitHub Actions (.github/workflows/deploy.yml) on
+# every push to `main`. The same settings also make the site work if the repo
+# is later linked through Netlify's own "Import from Git" flow.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Canonical URL resolution during builds (see lib/site.ts):
+#   1. NEXT_PUBLIC_SITE_URL (explicit pin — used by GitHub Actions and for custom domains)
+#   2. Netlify CONTEXT / DEPLOY_PRIME_URL (deploy previews)
+#   3. Netlify URL (production)
+#   4. Vercel production URL
+#   5. http://localhost:3100 (port 3000 is reserved for NiveshLens)
+#
+# Response headers live in public/_headers so they ship inside out/ with every
+# deploy method.

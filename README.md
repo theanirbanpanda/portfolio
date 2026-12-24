@@ -3,8 +3,9 @@
 A design-forward, statically-rendered portfolio for **Anirban Panda**, Product Manager.
 The thesis: _I work in the problem. I ship the solution._
 
-- **Live URL:** set via `NEXT_PUBLIC_SITE_URL` after deploying
+- **Live URL:** https://anirbanpanda.netlify.app
 - **Source:** https://github.com/theanirbanpanda/portfolio
+- **Auto-deploy:** every push to `main` builds and publishes via GitHub Actions (`.github/workflows/deploy.yml`). The live URL never changes as the portfolio evolves.
 
 ## What's inside
 
@@ -18,7 +19,7 @@ The thesis: _I work in the problem. I ship the solution._
 | `/about` | Full story, experience, operating manual, toolkit, education & certifications |
 | `/resume/Anirban-Panda-Resume.pdf` | Résumé download |
 | `/artifacts/*.pdf` | PRD documents linked from case studies |
-| `/rss.xml`, `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | SEO and syndication |
+| `/rss.xml`, `/sitemap.xml`, `/robots.txt`, `/opengraph-image.png` | SEO and syndication |
 
 **Case studies**
 
@@ -34,7 +35,7 @@ The thesis: _I work in the problem. I ship the solution._
 
 ## Stack
 
-- **Next.js 16** (App Router, React 19, Turbopack) — static prerender for every route
+- **Next.js 16** (App Router, React 19, Turbopack) — static export (`output: "export"`) to `out/`, so every route is plain prerendered HTML/CSS/JS
 - **TypeScript** (strict)
 - **Tailwind CSS 4** with design tokens in `app/globals.css`
 - **MDX** via `@mdx-js/mdx` + `remark-gfm` + `rehype-slug`; frontmatter parsed with `yaml`
@@ -53,9 +54,9 @@ so the page reads as a sequence of statements rather than a stack of cards.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build (all routes prerendered)
-npm run start      # serve production build
+npm run dev        # http://localhost:3100 (port 3000 is reserved for NiveshLens)
+npm run build      # static export into out/
+npm run start      # serve the production build on http://localhost:3100
 npm run typecheck  # tsc --noEmit
 ```
 
@@ -190,25 +191,62 @@ under `prefers-reduced-motion`). `ButtonLink`, `Chip`, `SectionHead`, `Container
 
 ## Deploying
 
-The site is fully static and works on any Node host.
+Hosted on **Netlify** at the permanent URL **https://anirbanpanda.netlify.app** — this is the link
+to put on the résumé. Because the whole site is a static export (`out/`), the same URL simply
+updates in place on every deploy; it never changes as the portfolio evolves.
 
-### Vercel (recommended)
+### How updates go live (automatic)
 
-1. Import `theanirbanpanda/portfolio` at [vercel.com/new](https://vercel.com/new) — zero config needed.
-2. In **Settings → Environment Variables**, add `NEXT_PUBLIC_SITE_URL` (e.g. `https://anirbanpanda.vercel.app`
-   or a custom domain) and redeploy. This drives canonical URLs, Open Graph, sitemap and RSS.
-3. If you deploy without setting it, the site falls back to Vercel's production URL automatically
-   (`VERCEL_PROJECT_PRODUCTION_URL`), so links still resolve on the `.vercel.app` domain.
+Every push to `main` triggers `.github/workflows/deploy.yml`, which:
 
-### Anywhere else
+1. installs dependencies (`npm ci`) and runs `npm run typecheck`,
+2. runs `npm run build` with `NEXT_PUBLIC_SITE_URL=https://anirbanpanda.netlify.app`,
+3. uploads `out/` to the Netlify site via `scripts/deploy-netlify.mjs` (Netlify zip-deploy API).
+
+So the normal workflow is simply:
+
+```bash
+git add -A
+git commit -m "Update case study copy"
+git push origin main
+```
+
+…and the new version is live at the same URL a minute or two later. You can also trigger a
+deploy manually from the GitHub **Actions** tab (`workflow_dispatch`). The workflow needs two
+repository secrets (already configured):
+
+| Secret | Value |
+| --- | --- |
+| `NETLIFY_AUTH_TOKEN` | Netlify personal access token |
+| `NETLIFY_SITE_ID` | `24d2b555-8c9d-4d4c-ad35-18de118a1e7b` (site `anirbanpanda`) |
+
+### Manual deploy (hotfix without waiting for CI)
 
 ```bash
 npm run build
-NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run start
+NETLIFY_AUTH_TOKEN=... NETLIFY_SITE_ID=24d2b555-8c9d-4d4c-ad35-18de118a1e7b node scripts/deploy-netlify.mjs
 ```
 
-Or host the static output from `.next` behind any Node server. Set `NEXT_PUBLIC_SITE_URL` at
-**build time** so the metadata, sitemap, RSS and OG image use the right domain.
+### Canonical URL and custom domains
+
+`lib/site.ts` resolves the public URL in this order:
+
+1. `NEXT_PUBLIC_SITE_URL` (pinned in the GitHub Actions workflow — build-time only)
+2. Netlify `CONTEXT` / `DEPLOY_PRIME_URL` (per-deploy preview URLs)
+3. Netlify `URL` (production)
+4. Vercel production URL
+5. `http://localhost:3100`
+
+If you later attach a custom domain (e.g. `anirbanpanda.com`) in Netlify → Domain management,
+update `NEXT_PUBLIC_SITE_URL` in `.github/workflows/deploy.yml` (and optionally keep the
+`.netlify.app` URL as a redirect). Nothing else needs to change.
+
+### Other hosts
+
+The `out/` directory is self-contained static HTML/CSS/JS and can be served by any static host
+(Cloudflare Pages, GitHub Pages, S3, Nginx). Build with `NEXT_PUBLIC_SITE_URL` set to the public
+domain. Netlify response headers/caching live in `public/_headers`, which is copied into `out/`
+as `_headers`; equivalent Netlify build settings are in `netlify.toml`.
 
 ## Notes on the anonymised case study
 
@@ -225,7 +263,7 @@ app/
   page.tsx              home
   globals.css           Tailwind 4 theme tokens + custom utilities
   icon.svg              favicon
-  opengraph-image.tsx   generated 1200×630 OG image
+  opengraph-image.png   static 1200×630 Open Graph image
   robots.ts, sitemap.ts, rss.xml/route.ts
   work/page.tsx         filterable index
   work/[slug]/page.tsx  case study template
@@ -233,16 +271,22 @@ app/
   thinking/[slug]/page.tsx
   about/page.tsx
   not-found.tsx
+.github/workflows/
+  deploy.yml            build + deploy to Netlify on every push to main
+scripts/
+  deploy-netlify.mjs    dependency-free Netlify zip deploy script
 components/             header, footer, work cards, browser frame, enterprise panel, UI primitives
 content/
   work/*.mdx            case studies
   thinking/*.mdx        essays
 lib/
-  site.ts               profile facts and page copy
+  site.ts               profile facts, canonical URL resolution and page copy
   content.ts            filesystem loader + frontmatter parsing
   format.ts             small shared formatters
   mdx.tsx               MDX compile + styled element map
+netlify.toml            Netlify build settings (fallback if repo is linked in Netlify UI)
 public/
+  _headers              Netlify caching + security headers (copied to out/_headers)
   shots/                screenshots used in cards, covers and artifacts
   artifacts/            PRD PDFs
   resume/               résumé PDF

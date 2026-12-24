@@ -1,0 +1,48 @@
+name: Deploy portfolio to Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never let two pushes race to update production; the newest push wins.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build static export
+        run: npm run build
+        env:
+          # Permanent production URL — shared on the résumé, so it must never
+          # change. If a custom domain is added later, update this value AND
+          # the Netlify domain settings together.
+          NEXT_PUBLIC_SITE_URL: https://anirbanpanda.netlify.app
+
+      - name: Deploy to Netlify
+        run: node scripts/deploy-netlify.mjs
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}

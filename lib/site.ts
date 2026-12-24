@@ -1,10 +1,35 @@
+function stripTrailingSlash(value: string): string {
+  return value.replace(/\/$/, "");
+}
+
+/**
+ * Canonical public URL resolution order:
+ * 1. NEXT_PUBLIC_SITE_URL (explicit — use this to pin a custom domain / final link)
+ * 2. Netlify deploy previews (per-deploy URL so previews don't claim production)
+ * 3. Netlify production builds (netlify.toml supplies `URL` automatically)
+ * 4. Vercel production builds
+ * 5. Local development on port 3100 (3000 is reserved for NiveshLens)
+ */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return explicit.replace(/\/$/, "");
+  if (explicit) return stripTrailingSlash(explicit);
+
+  const context = process.env.CONTEXT;
+  if (
+    context &&
+    context !== "production" &&
+    process.env.DEPLOY_PRIME_URL
+  ) {
+    return stripTrailingSlash(process.env.DEPLOY_PRIME_URL);
+  }
+
+  if (process.env.URL) return stripTrailingSlash(process.env.URL);
+
   const vercel =
     process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
-  if (vercel) return `https://${vercel.replace(/\/$/, "")}`;
-  return "http://localhost:3000";
+  if (vercel) return `https://${stripTrailingSlash(vercel)}`;
+
+  return "http://localhost:3100";
 }
 
 export const site = {
