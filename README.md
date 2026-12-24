@@ -325,6 +325,22 @@ update `NEXT_PUBLIC_SITE_URL` in `.github/workflows/deploy.yml` (and optionally 
 `.netlify.app` URL as a redirect). Nothing else needs to change. Regenerate
 `app/opengraph-image.png` (1200×630) if the branding changes.
 
+### Netlify-injected `<head>` comment and React hydration
+
+Netlify post-processes HTML on `*.netlify.app` and inserts a hosting-facts HTML comment directly
+after `<meta charset>` in `<head>`. React 19 hydrates `<head>` node-for-node, so that extra comment
+triggers a hydration mismatch (React error #418) and forces a full client re-render. `app/layout.tsx`
+handles this without disabling hydration:
+
+- the theme bootstrap is a blocking inline `<script>` at the top of `<body>` so a saved light theme
+  applies before first paint (the default HTML is already dark);
+- a `next/script` with `strategy="beforeInteractive"` runs via Next's bootstrap queue just before
+  hydration, removes the Netlify comment node from `<head>`, and re-applies the saved theme;
+- the root layout intentionally renders no manual `<head>` element, so Next's metadata hoisting is
+  matched by attributes rather than fragile child positions.
+
+If the site moves to a custom domain, Netlify stops injecting the comment and the cleanup is a no-op.
+
 ### Other hosts
 
 The `out/` directory is self-contained static HTML/CSS/JS and can be served by any static host
@@ -343,7 +359,7 @@ for a public portfolio. Metrics come from internal programme reporting. Edit
 
 ```
 app/
-  layout.tsx            fonts, metadata, dark default + pre-paint theme script, Person JSON-LD
+  layout.tsx            fonts, metadata, dark default + theme bootstrap + Netlify <head> cleanup, Person JSON-LD
   page.tsx              home (dark-first, interactive sections)
   globals.css           Tailwind 4 theme tokens + custom utilities
   icon.svg              favicon
