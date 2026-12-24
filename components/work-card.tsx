@@ -91,7 +91,7 @@ export function WorkCard({
             {work.tags.slice(0, 4).map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-ink/75 px-3 py-1 text-[0.7rem] uppercase tracking-wider text-paper"
+                className="rounded-full bg-black/70 px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white/70"
               >
                 {tag}
               </li>

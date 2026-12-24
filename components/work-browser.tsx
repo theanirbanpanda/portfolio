@@ -39,7 +39,7 @@ export function WorkBrowser({ studies }: { studies: WorkCardData[] }) {
                 onClick={() => setActive(filter)}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                   selected
-                    ? "border-ink bg-ink text-paper shadow-sm"
+                    ? "border-ink/20 bg-ink/15 text-ink shadow-sm"
                     : "border-ink/10 bg-surface text-muted shadow-sm hover:text-ink"
                 }`}
               >

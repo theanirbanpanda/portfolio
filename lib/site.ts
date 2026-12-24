@@ -40,7 +40,6 @@ export const site = {
   linkedin: "https://linkedin.com/in/theanirbanpanda",
   github: "https://github.com/theanirbanpanda",
   repo: "https://github.com/theanirbanpanda/portfolio",
-  resume: "/resume/Anirban-Panda-Resume.pdf",
   url: resolveSiteUrl(),
   description:
     "Portfolio of Anirban Panda, a product manager with a computer science background who works in the problem and ships the solution. Live products, case studies, product teardowns and essays on AI, safety and enterprise automation.",

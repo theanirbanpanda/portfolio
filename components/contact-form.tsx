@@ -29,7 +29,7 @@ export function ContactForm() {
         placeholder="Your email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
-        className="h-14 rounded-lg border border-ink/10 bg-surface px-4 text-ink shadow-sm outline-none transition-colors placeholder:text-muted focus:border-cobalt/60"
+        className="h-14 rounded-lg border border-black/10 bg-white/80 px-4 text-black shadow-sm outline-none transition-colors placeholder:text-gray-500 focus:bg-white"
       />
       <label htmlFor="sender-message" className="sr-only">
         Your message
@@ -42,12 +42,12 @@ export function ContactForm() {
         placeholder="Your message"
         value={message}
         onChange={(event) => setMessage(event.target.value)}
-        className="my-3 h-52 rounded-lg border border-ink/10 bg-surface p-4 text-ink shadow-sm outline-none transition-colors placeholder:text-muted focus:border-cobalt/60"
+        className="my-3 h-52 rounded-lg border border-black/10 bg-white/80 p-4 text-black shadow-sm outline-none transition-colors placeholder:text-gray-500 focus:bg-white"
       />
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
           type="submit"
-          className="group flex h-12 w-32 items-center justify-center gap-2 rounded-full bg-ink text-sm font-medium text-paper shadow-sm outline-none transition-all hover:scale-105 hover:bg-ink/90 focus:scale-105 active:scale-100"
+          className="group flex h-12 w-32 items-center justify-center gap-2 rounded-full bg-white/10 text-sm font-medium text-white shadow-lg shadow-black/20 outline-none transition-all hover:scale-105 hover:bg-white/20 focus:scale-105 active:scale-100"
         >
           Submit
           <SendIcon className="h-4 w-4 opacity-70 transition-transform group-hover:translate-x-0.5" />

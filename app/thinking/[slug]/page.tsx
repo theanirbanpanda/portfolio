@@ -103,7 +103,7 @@ export default async function ThinkingPage({ params }: Params) {
                 {post.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="border border-ink/15 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink/55"
+                    className="rounded-full bg-black/70 px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white/70"
                   >
                     {tag}
                   </span>

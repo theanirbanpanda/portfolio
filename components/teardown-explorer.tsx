@@ -69,7 +69,7 @@ export function TeardownExplorer({ items }: { items: ExplorerTeardown[] }) {
               onClick={() => setActive(index)}
               className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                 selected
-                  ? "border-ink bg-ink text-paper shadow-sm"
+                  ? "border-ink/20 bg-ink/15 text-ink shadow-sm"
                   : "border-ink/10 bg-surface text-muted hover:text-ink"
               }`}
             >
@@ -138,7 +138,7 @@ export function TeardownExplorer({ items }: { items: ExplorerTeardown[] }) {
           <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-5">
             <Link
               href={`/teardowns/${item.slug}`}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper shadow-sm transition-all hover:scale-105 hover:bg-ink/90"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-black/25 transition-all hover:scale-105 hover:bg-[#030712]"
             >
               Read the {item.product} teardown
               <ArrowRight className="h-4 w-4" />

@@ -142,7 +142,7 @@ export default function TeardownsIndexPage() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper shadow-sm transition-all hover:scale-105 hover:bg-ink/90"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-5 py-3 text-sm font-medium text-white shadow-lg shadow-black/25 transition-all hover:scale-105 hover:bg-[#030712]"
             >
               Read the case studies
             </Link>

@@ -25,7 +25,7 @@ export function TeardownCard({
           compact
           className="h-full min-h-[180px] rounded-lg"
         />
-        <span className="absolute right-6 top-6 flex h-8 w-8 items-center justify-center rounded-full bg-surface text-ink shadow-sm transition-colors group-hover:bg-ink group-hover:text-paper">
+        <span className="absolute right-6 top-6 flex h-8 w-8 items-center justify-center rounded-full bg-surface text-ink shadow-sm transition-colors group-hover:bg-white/20">
           <ArrowUpRight className="h-4 w-4" />
         </span>
       </div>
@@ -61,7 +61,7 @@ export function TeardownCard({
           {teardown.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-ink/75 px-3 py-1 text-[0.65rem] uppercase tracking-wider text-paper"
+              className="rounded-full bg-black/70 px-3 py-1 text-[0.65rem] uppercase tracking-wider text-white/70"
             >
               {tag}
             </span>

@@ -3,7 +3,6 @@ import { Avatar } from "@/components/avatar";
 import { ContactForm } from "@/components/contact-form";
 import { CountUp } from "@/components/count-up";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   GitHubIcon,
@@ -74,18 +73,10 @@ export default function HomePage() {
           <div className="mb-4 flex flex-col items-center justify-center gap-5 sm:flex-row">
             <a
               href="#contact"
-              className="group flex items-center gap-2 rounded-full bg-ink px-7 py-3 text-paper outline-none transition hover:scale-110 hover:bg-ink/90 focus:scale-110"
+              className="group flex items-center gap-2 rounded-full bg-[#0f172a] px-7 py-3 text-white shadow-lg shadow-black/25 outline-none transition hover:scale-110 hover:bg-[#030712] focus:scale-110"
             >
               Contact me here
               <ArrowRight className="h-4 w-4 opacity-70 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href={site.resume}
-              download
-              className="group flex items-center gap-2 rounded-full bg-ink px-7 py-3 text-paper outline-none transition hover:scale-110 hover:bg-ink/90 focus:scale-110"
-            >
-              Download Résumé
-              <ArrowDown className="h-4 w-4 opacity-60 transition-transform group-hover:translate-y-1" />
             </a>
           </div>
 

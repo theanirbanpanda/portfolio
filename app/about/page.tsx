@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { CopyEmail } from "@/components/copy-email";
-import { ArrowDown, ArrowUpRight, Check } from "@/components/icons";
+import { ArrowUpRight, Check } from "@/components/icons";
 import { ButtonLink, LiveDot } from "@/components/ui";
 import {
   certifications,
@@ -143,9 +143,6 @@ export default function AboutPage() {
           CS degree that means I can build the thing as well as spec it.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-          <ButtonLink href={site.resume} download variant="ink">
-            Download résumé <ArrowDown className="h-4 w-4" />
-          </ButtonLink>
           <ButtonLink href={`mailto:${site.email}`} variant="outline">
             Email me <ArrowUpRight className="h-4 w-4" />
           </ButtonLink>
@@ -200,7 +197,7 @@ export default function AboutPage() {
                 {job.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-ink/75 px-3 py-1 text-[0.7rem] uppercase tracking-wider text-paper"
+                    className="rounded-full bg-black/70 px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white/70"
                   >
                     {tag}
                   </span>

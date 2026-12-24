@@ -19,66 +19,40 @@
   --font-mono: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Light is the default, matching the reference design language.
-   Dark stays available through the floating theme toggle. */
-:root,
-html[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f3f4f6;
-  --bg-soft: #f9fafb;
-  --surface: #f9fafb;
-  --surface-2: #e5e7eb;
-  --fg: #030712;
-  --muted: #6b7280;
-  --line: rgba(3, 7, 18, 0.1);
-  --deep: #111827;
-  --on-deep: #f9fafb;
-  --cobalt: #6366f1;
-  --cobalt-deep: #4f46e5;
-  --lime: #8b5cf6;
-  --grid-line: rgba(3, 7, 18, 0.05);
-  --glow: rgba(125, 150, 255, 0.16);
-  --blob-a: #8fbfff;
-  --blob-b: #b3a9fa;
-  --nav-bg: rgba(255, 255, 255, 0.8);
-  --nav-border: rgba(255, 255, 255, 0.5);
-}
-
-html[data-theme="dark"] {
+/* Dark mode only, copied from the reference site's dark palette:
+   gray-900 canvas, translucent white/10 cards, purple and rose blobs. */
+:root {
   color-scheme: dark;
   --bg: #111827;
   --bg-soft: #0f172a;
-  --surface: #1f2937;
-  --surface-2: #374151;
+  --surface: rgba(255, 255, 255, 0.1);
+  --surface-2: rgba(255, 255, 255, 0.2);
   --fg: #f9fafb;
   --muted: #9ca3af;
-  --line: rgba(249, 250, 251, 0.12);
-  --deep: #030712;
+  --line: rgba(255, 255, 255, 0.1);
+  --deep: #05070d;
   --on-deep: #f9fafb;
-  --cobalt: #93c5fd;
-  --cobalt-deep: #60a5fa;
-  --lime: #c4b5fd;
+  --cobalt: #b3a9fa;
+  --cobalt-deep: #8b7ff0;
+  --lime: #f2b2b2;
   --grid-line: rgba(249, 250, 251, 0.05);
-  --glow: rgba(147, 197, 253, 0.14);
-  --blob-a: #946263;
-  --blob-b: #676394;
   --nav-bg: rgba(3, 7, 18, 0.75);
   --nav-border: rgba(0, 0, 0, 0.4);
+  --blob-a: #946263;
+  --blob-b: #676394;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    background-color: var(--bg);
+    /* No background here: the body background propagates to the canvas, so
+       the negative z-index blobs stay visible above it, as on the reference. */
     overflow-x: clip;
   }
 
   body {
     background-color: var(--bg);
-    background-image:
-      radial-gradient(ellipse 70% 40% at 60% -10%, var(--glow), transparent 72%);
-    background-repeat: no-repeat;
     color: var(--fg);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
@@ -87,7 +61,7 @@ html[data-theme="dark"] {
   }
 
   ::selection {
-    background: #c4b5fd;
+    background: #b3a9fa;
     color: #111827;
   }
 
@@ -125,21 +99,9 @@ html[data-theme="dark"] {
   .nav-pill {
     background-color: var(--nav-bg);
     border: 1px solid var(--nav-border);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.35), 0 4px 6px -4px rgb(0 0 0 / 0.35);
     backdrop-filter: blur(0.5rem);
     -webkit-backdrop-filter: blur(0.5rem);
-  }
-
-  .theme-fab {
-    background-color: rgba(255, 255, 255, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(0.5rem);
-    -webkit-backdrop-filter: blur(0.5rem);
-  }
-
-  html[data-theme="dark"] .theme-fab {
-    background-color: rgba(3, 7, 18, 0.85);
-    border-color: rgba(255, 255, 255, 0.12);
   }
 
   .card-lift {
@@ -152,7 +114,7 @@ html[data-theme="dark"] {
 
   .card-lift:hover {
     transform: translateY(-2px);
-    box-shadow: 0 20px 30px -18px rgb(0 0 0 / 0.25);
+    box-shadow: 0 20px 30px -18px rgb(0 0 0 / 0.45);
   }
 
   .text-balance {
@@ -160,7 +122,7 @@ html[data-theme="dark"] {
   }
 
   .underline-sweep {
-    background-image: linear-gradient(var(--lime), var(--lime));
+    background-image: linear-gradient(var(--cobalt), var(--cobalt));
     background-repeat: no-repeat;
     background-position: 0 100%;
     background-size: 0% 0.3em;
@@ -173,7 +135,8 @@ html[data-theme="dark"] {
   }
 }
 
-/* Pastel blurred blobs behind the hero, as in the reference site. */
+/* The reference's two blurred blobs. In dark mode they are warm rose
+   (#946263) on the right and purple (#676394) on the left. */
 .blob-a {
   background-color: var(--blob-a);
 }
@@ -214,7 +177,7 @@ html[data-theme="dark"] {
 }
 
 .glow-orb {
-  background: radial-gradient(circle at center, var(--glow), transparent 68%);
+  background: radial-gradient(circle at center, rgba(179, 169, 250, 0.18), transparent 68%);
   filter: blur(8px);
 }
 

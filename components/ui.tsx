@@ -21,14 +21,14 @@ const buttonBase =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-medium outline-none transition-all duration-200 focus:scale-105 hover:scale-105 active:scale-100";
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  ink: "bg-ink text-paper shadow-sm hover:bg-ink/90",
-  cobalt: "bg-ink text-paper shadow-sm hover:bg-ink/90",
-  lime: "bg-ink text-paper shadow-sm hover:bg-ink/90",
+  ink: "bg-[#0f172a] text-white shadow-lg shadow-black/25 hover:bg-[#030712]",
+  cobalt: "bg-[#0f172a] text-white shadow-lg shadow-black/25 hover:bg-[#030712]",
+  lime: "bg-[#0f172a] text-white shadow-lg shadow-black/25 hover:bg-[#030712]",
   outline:
     "border border-ink/10 bg-surface text-ink shadow-sm hover:bg-surface-2",
-  light: "bg-surface text-ink shadow-sm hover:bg-surface-2",
+  light: "border border-ink/10 bg-surface text-ink shadow-sm hover:bg-surface-2",
   "outline-light":
-    "border border-on-deep/25 bg-transparent text-on-deep hover:bg-on-deep hover:text-deep",
+    "border border-white/20 bg-white/10 text-white hover:bg-white/20",
 };
 
 export function ButtonLink({
@@ -89,10 +89,10 @@ export function Chip({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    default: "bg-ink/75 text-paper",
-    cobalt: "bg-cobalt text-white",
-    lime: "bg-lime text-white",
-    ink: "bg-ink/75 text-paper",
+    default: "bg-black/70 text-white/70",
+    cobalt: "bg-cobalt/20 text-cobalt",
+    lime: "bg-lime/20 text-lime",
+    ink: "bg-black/70 text-white/70",
   };
   return (
     <span

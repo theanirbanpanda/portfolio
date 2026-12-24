@@ -16,7 +16,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper shadow-sm transition-all hover:scale-105 hover:bg-ink/90"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-sm font-medium text-white shadow-lg shadow-black/25 transition-all hover:scale-105 hover:bg-[#030712]"
         >
           Back home <ArrowRight className="h-4 w-4" />
         </Link>
