@@ -1,0 +1,134 @@
+---
+title: Margsutra
+kicker: Safety-first expedition management
+oneLiner: "End-to-end trip management for guided treks — with live tracking, geofencing and offline SOS built for where the network ends."
+summary: "Designed a safety-first expedition platform after 15+ trekker interviews exposed one dangerous gap: beyond cellular coverage, nobody knows where you are."
+role: "Product lead — discovery, PRD, MVP and build"
+timeline: "2026 · 0 → 1"
+team: "Solo product build with a hardware-informed safety layer"
+domain: "Travel · Outdoor safety"
+status: "Live demo"
+themes: [0→1, Platform]
+tags: [0→1, Safety, Travel, Platform]
+featured: true
+order: 2
+cover: /shots/margsutra-tracking.webp
+coverAlt: "Margsutra live tracking screen showing the expedition radar map with guide and trekker positions"
+coverUrl: margsutra.onrender.com/live-tracking
+metrics:
+  - value: "2.5 km"
+    label: "Safe-radius geofence"
+    note: "Breach alerts for live groups"
+  - value: "Offline"
+    label: "SOS outbox + LoRa relay"
+    note: "Built for zero-signal zones"
+  - value: "15+"
+    label: "Trekker and organiser interviews"
+    note: "Discovery before a line of code"
+  - value: "4"
+    label: "Roles in one workflow"
+    note: "Trekkers, organisers, guides, SAR"
+links:
+  - label: "Live demo"
+    href: "https://margsutra.onrender.com"
+    kind: primary
+  - label: "PRD PDF"
+    href: "/artifacts/margsutra-prd.pdf"
+    kind: download
+  - label: "GitHub"
+    href: "https://github.com/theanirbanpanda/Margsutra"
+    kind: code
+  - label: "PRD site"
+    href: "https://margsutraprd.netlify.app/"
+    kind: link
+tldr:
+  - "Guided treks in remote terrain have a visibility problem: the moment a group leaves cellular coverage, organisers and rescue teams lose track of where everyone is. Fifteen-plus interviews with trekkers, leads and organisers confirmed that the riskiest gap isn't booking — it's the field."
+  - "I framed Margsutra as a safety-first expedition platform: trip planning and bookings feed one live operational picture for trekkers, organisers, guides and SAR teams, with geofence breach alerts, proximity monitoring and an offline SOS outbox."
+  - "Shipped a live demo covering the full journey — discovery and booking, trip console, live radar map, geofencing and hardware-assisted SOS via ESP32 and LoRa for zero-signal zones. Demo access is shown on the login screen."
+decisions:
+  - n: "01"
+    title: "Treat loss of visibility as the core failure"
+    options:
+      - label: "Build another trek booking marketplace"
+        note: "Crowded, undifferentiated, doesn't solve the field risk"
+      - label: "Build safety-first expedition operations, with booking as the entry point"
+        note: "Solves the pain users named first"
+    chosen: "Build safety-first expedition operations, with booking as the entry point"
+    why: "Across 15+ trekker, lead and organiser conversations — combined with first-hand high-altitude experience — the sharpest unsolved problem was loss of visibility beyond cellular coverage. Booking gets a group into the system; safety is why they stay."
+  - n: "02"
+    title: "Design offline first, not as a fallback"
+    options:
+      - label: "Online-only SOS and live tracking"
+        note: "Simple; fails exactly when help is needed"
+      - label: "Offline SOS outbox, GPS context and LoRa relay when cellular is gone"
+        note: "More moving parts, resilient by design"
+    chosen: "Offline SOS outbox, GPS context and LoRa relay when cellular is gone"
+    why: "The moment a distress signal matters is the moment coverage disappears. An SOS is queued locally, shared over ESP32 + LoRa when compatible hardware is present, and synced when a phone reconnects."
+  - n: "03"
+    title: "One shared picture across four roles"
+    options:
+      - label: "Separate views for trekkers, guides, organisers and rescue"
+        note: "Four products to maintain; context gets lost between them"
+      - label: "A single live picture, filtered by role"
+        note: "Everyone acts on the same truth"
+    chosen: "A single live picture, filtered by role"
+    why: "Coordination failures happen between roles, not inside one. A lead needs the roster and geofence state; a trekker needs the route and SOS; an organiser needs the full expedition view."
+nonGoals:
+  - "Replacing certified rescue teams — the product coordinates people; it does not replace them"
+  - "A general-purpose travel booking marketplace"
+  - "Assuming always-on cellular connectivity or a smartphone-only field workflow"
+artifacts:
+  - src: /shots/margsutra-dashboard.webp
+    alt: "Margsutra expedition dashboard showing active expedition RAJM26, radio frequency, geofenced corridor and mountain weather"
+    caption: "The expedition dashboard: leader, radio channel, geofenced corridor and live mountain weather in one view."
+    url: margsutra.onrender.com/dashboard
+  - src: /shots/margsutra-tracking.webp
+    alt: "Margsutra live tracking screen with an expedition radar map showing the guide, trekker positions and route"
+    caption: "Live tracking: guide, team members and trail route on one map, with location and proximity readouts."
+    url: margsutra.onrender.com/live-tracking
+  - src: /shots/margsutra-prd.webp
+    alt: "Margsutra PRD website hero showing the expedition console visual"
+    caption: "The PRD site frames the problem, users, scope, safety model, metrics and rollout."
+    url: margsutraprd.netlify.app
+  - src: /shots/margsutra-login.webp
+    alt: "Margsutra login screen over a mountain landscape"
+    caption: "Entry screen for the live demo. Credentials are shown on the login page."
+    url: margsutra.onrender.com
+---
+
+## The problem
+
+A guided trek is a small, high-trust operation. A lead is responsible for a group in terrain where weather turns, paths branch and phones stop working. Off the grid, the organiser's view of the group goes dark: who is still moving, who strayed outside the corridor, who pressed SOS and where that person was two hours ago.
+
+Fifteen-plus conversations with trekkers, expedition leads and organisers — combined with first-hand high-altitude trekking experience — kept pointing at the same gap. Booking tools were plentiful. Tools for the moment things go wrong in the field were not.
+
+## The insight
+
+**The riskiest moment in a trek isn't choosing one; it's losing visibility once the group is out there.** Every safety feature in Margsutra follows from taking that seriously:
+
+- **Track the group, not just the trip.** Live GPS positions, route waypoints and proximity readouts give the lead and organiser one radar view of the expedition.
+- **Make the boundary visible.** A 2.5 km safe-radius geofence turns "is everyone okay?" into an alert when someone crosses it.
+- **Assume the network is gone.** An offline SOS outbox queues distress messages with location on the device and relays them over ESP32 + LoRa when compatible hardware is available, syncing when connectivity returns.
+- **Bring field context in.** Hardware-informed weather, BLE wearable readings like heart rate and SpO₂, and guide notes sit next to the roster so decisions use conditions, not assumptions.
+
+## What I built
+
+I led product discovery through to a live demo: interviews, journey maps, the PRD and the build.
+
+- **Planning and booking.** Treks are published with dates, pickup points, base camp, instructions, gear lists and payment details; bookings move through organiser approval.
+- **Trip console.** Each expedition gets an active workspace — roster, lead, VHF radio frequency, elevation, geofence radius and mountain weather.
+- **Live tracking.** An expedition radar map plots the guide, team members and route, with distance, elevation and status per trekker.
+- **Safety ops.** SOS navigation for trekkers, geofence breach alerts, a quick-SOS action and incident context for responders.
+- **Connected field devices.** Web Bluetooth wearable readings add heart rate and SpO₂ context for the field team.
+
+> The network disappears at the worst possible moment. The product has to be designed for that moment first.
+
+## Outcome
+
+The live demo walks the whole loop: discover a trek, book it, open the active expedition, view the live radar map and monitor the group against a geofenced corridor. The demo runs on Render's free tier, so the first load after a quiet period can take a moment while the service wakes.
+
+The honest status: tracking, geofencing, weather and the offline SOS flow are demonstrable; the LoRa hardware path is designed and the next validation is a field pilot with real trekkers and a real rescue drill. I would not call a safety product finished until that drill has run.
+
+## What I'd do differently
+
+I would test with a smaller hardware loop sooner — one lead, one trekker, one SOS — before building as much of the surrounding management surface. And I would define the rescue handoff protocol (who receives an SOS, in what format, with what acknowledgement) together with a real SAR team from day one, because the alert is only half the product; the response is the other half.

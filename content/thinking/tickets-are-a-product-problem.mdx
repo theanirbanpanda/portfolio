@@ -1,0 +1,51 @@
+---
+title: "300 tickets a month is a product problem"
+dek: "What owning enterprise access automation taught me about prioritisation, ambiguity and the numbers that buy trust."
+type: Essay
+date: "2026-12-02"
+readingTime: "4 min read"
+tags: [Enterprise, Prioritisation, Execution]
+---
+
+In most enterprises, three hundred tickets a month does not look like a product. It looks like an operations queue — a cost of doing business, managed with a rota, a shared inbox and an occasional spreadsheet.
+
+That's how I first saw the access-control and master-data backlog I inherited at a Fortune 50 CPG enterprise. Then I started asking product questions: who are the users, what job are they trying to do, where does the flow break, and what would make the queue shrink instead of grow? The answers changed the roadmap.
+
+## A backlog is a product in disguise
+
+Behind each ticket was a request for access, a compliance review, an owner's approval, a provisioning step across one or more of 100+ systems, and a master-data record that had to agree everywhere. Manual effort was high, turnaround was measured in days, and every handoff between client stakeholders, process owners and engineering was a place where the requirement could be misread.
+
+Reframing the queue as a product changed what we optimised. Not "how do we process tickets faster" but "which request types should never need a ticket at all?"
+
+## Diagnose before you automate
+
+The instinct with an operations backlog is to automate the visible lift. The evidence pointed somewhere less obvious: a large share of our rework came from **functional ambiguity**, not from slow engineers. Requirements drifted between the people who wanted the change, the process owners who governed it and the engineers who built it.
+
+So we spent the time upstream. Structured discovery with process owners, written BRDs, walkthroughs before build, UAT against the requirement — and a single documented place where decisions lived. The engineering became cleaner because the problem had stopped moving.
+
+## Prioritise by friction
+
+We ranked request types by a simple composite: **frequency × manual effort × access risk.** A handful of types produced most of the manual load. We automated and standardised those first.
+
+That ordering mattered for more than efficiency. Each phase freed the capacity that paid for the next one, and it gave the programme a credible story for leadership: here is the load, here is what we removed, here is what it unlocks next.
+
+## Agents take the cycle; humans keep the decision
+
+The GenAI rollout followed the same principle. We did not start with "where can we use agents?" We started with where the cycle was slow and repetitive: drafting, routing, summarising, chasing. Agents drafted and routed; the accountable owners verified and approved.
+
+The results across 40+ engineers: **turnaround fell from 5 days to 8 hours**, **manual effort dropped by 80%** across 300+ monthly tickets, and **manual errors fell by up to 60%**. No governance control was removed; the handoffs around them just stopped being manual.
+
+> Automate the drafting and the routing. Keep the judgement where the accountability is.
+
+## Make delivery legible
+
+The last part of the job is the least glamorous: reporting. I presented delivery to leadership using the same backlog and the same metrics the team worked from. That alignment did more for stakeholder trust than any status update — when everyone can see the same number move, execution stops being a monthly negotiation.
+
+## What I carry into product roles
+
+- **A queue is a roadmap waiting for a product owner.** Look for the work that shouldn't exist before optimising the work that does.
+- **Ambiguity is the hidden backlog.** Most "execution problems" are requirement problems that were never resolved.
+- **Put the human where accountability lives.** Automation should shorten the cycle around decisions, not absorb the decisions themselves.
+- **One metric, shared, beats a deck.** Delivery credibility compounds when leadership and the team read from the same dashboard.
+
+Enterprise product work rarely looks like a launch. It looks like a number moving quietly — 80% less manual effort, five days becoming eight hours. That is product management too, and it compounds.

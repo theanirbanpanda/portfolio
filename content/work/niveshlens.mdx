@@ -1,0 +1,136 @@
+---
+title: NiveshLens
+kicker: AI-native financial intelligence
+oneLiner: "An AI portfolio-risk checkup and citation-backed earnings radar for Indian retail investors — zero stock tips, zero guesswork."
+summary: "Turned a research idea into a live AI product with deterministic maths, verified citations and a 50-case eval gate."
+role: "Product lead — discovery, PRD, MVP and build"
+timeline: "2026 · 0 → 1"
+team: "Solo product build with AI coding tools"
+domain: "Fintech · Indian retail investing"
+status: "Live"
+themes: [AI Product, 0→1]
+tags: [AI Product, Fintech, 0→1]
+featured: true
+order: 1
+cover: /shots/niveshlens-evals.webp
+coverAlt: "NiveshLens public eval report showing 49 of 50 cases passed"
+coverUrl: nivesh-lens-two.vercel.app/evals
+metrics:
+  - value: "49/50"
+    label: "Eval cases passed"
+    note: "30 factual · 10 abstention · 10 adversarial"
+  - value: "96.7%"
+    label: "Numeric faithfulness"
+    note: "29 of 30 factual answers verified"
+  - value: "10/10"
+    label: "Out-of-corpus questions declined"
+    note: "Abstains instead of guessing"
+  - value: "0%"
+    label: "Citation drift"
+    note: "Quotes re-verified against Postgres"
+links:
+  - label: "Live app"
+    href: "https://nivesh-lens-two.vercel.app/"
+    kind: primary
+  - label: "Eval report"
+    href: "https://nivesh-lens-two.vercel.app/evals"
+    kind: live
+  - label: "PRD PDF"
+    href: "/artifacts/niveshlens-prd.pdf"
+    kind: download
+  - label: "GitHub"
+    href: "https://github.com/theanirbanpanda/NiveshLens"
+    kind: code
+  - label: "PRD site"
+    href: "https://niveshlensprd.netlify.app/"
+    kind: link
+tldr:
+  - "Retail investors get stock tips, not evidence. NiveshLens reads a broker holdings file and pairs deterministic risk maths with earnings-call answers that must carry a verbatim quote and page number."
+  - "No model does maths. Every rupee figure, tax number and concentration flag runs in deterministic code; the model only reads filings and explains them with citations a user can check."
+  - "Shipped as a live product with a public eval report, a release gate of 50 test cases plus a 30-probe red team, and a read-only MCP endpoint that lets external AI agents use it as a research layer."
+decisions:
+  - n: "01"
+    title: "Separate money maths from language"
+    options:
+      - label: "Let an LLM compute portfolio risk and tax"
+        note: "Fast to build; an unacceptable error surface for money"
+      - label: "Deterministic engine for every figure; the LLM only reads documents"
+        note: "Auditable numbers, checkable quotes"
+    chosen: "Deterministic engine for every figure; the LLM only reads documents"
+    why: "In money decisions a wrong number is a trust-ending event. Rupee values, concentration flags, stress tests and STCG/LTCG maths run in deterministic code. Models never touch arithmetic."
+  - n: "02"
+    title: "No quote, no bullet"
+    options:
+      - label: "Generate an answer, then ask the model to add citations"
+        note: "Citations hallucinate and cannot be verified"
+      - label: "Accept a claim only if its quote is a literal substring of the retrieved chunk"
+        note: "Harder to pass, but every bullet is checkable"
+    chosen: "Accept a claim only if its quote is a literal substring of the retrieved chunk"
+    why: "The verifier re-checks every returned quote against Postgres by chunk id. Page numbers come from the chunk, never from the model — so citation drift is measured, not assumed."
+  - n: "03"
+    title: "Make refusal a feature"
+    options:
+      - label: "Always answer and hedge when unsure"
+        note: "Sounds helpful; invites invented guidance"
+      - label: "Abstain when the evidence is missing; hard-block advice intent"
+        note: "Honest, SEBI-safe and measurable"
+    chosen: "Abstain when the evidence is missing; hard-block advice intent"
+    why: "Buy, sell, hold, target-price and stop-loss intent is blocked before retrieval. A deterministic absence gate returns \"Not found in the retrieved excerpts.\" instead of letting a model pattern-match an unrelated sentence."
+nonGoals:
+  - "Stock tips, target prices or buy/sell/hold recommendations"
+  - "Persisting uploaded portfolios — the canonical file lives only in memory"
+  - "A single-broker lock-in; imports from Zerodha, Groww, Dhan, INDmoney, Upstox, Angel One and generic files"
+artifacts:
+  - src: /shots/niveshlens-workspace.webp
+    alt: "NiveshLens workspace showing the masked sample portfolio, health flags, concentration score and tax-loss window"
+    caption: "Workspace with the masked sample portfolio — health flags, concentration score and tax-loss window on one screen."
+    url: nivesh-lens-two.vercel.app/workspace
+  - src: /shots/niveshlens-evals.webp
+    alt: "NiveshLens public eval report showing 49 of 50 cases passed and every kill criterion cleared"
+    caption: "The public eval report: every kill criterion cleared on the recorded run, generated from real model calls."
+    url: nivesh-lens-two.vercel.app/evals
+  - src: /shots/niveshlens-prd.webp
+    alt: "NiveshLens PRD website hero showing the product proposition and portfolio X-ray visual"
+    caption: "The PRD is published as a browsable site — problem, users, scope, AI design, evals, metrics and rollout."
+    url: niveshlensprd.netlify.app
+---
+
+## The problem
+
+Retail investing in India runs on tips, screenshots and conviction. A salaried investor holding sixteen stocks can usually tell you what they own; almost nobody can tell you how concentrated that portfolio really is, what the latest earnings call means for it, or where the tax maths lands. The information exists in concalls, filings and screener pages — buried in PDFs, written for analysts, and one careless sentence away from crossing SEBI's line on investment advice.
+
+I started NiveshLens from one question: **can an AI product answer "what does this filing say about my portfolio?" with evidence a user can check?** Not another tip feed. A research and education tool with no buy, sell or hold calls.
+
+## The insight
+
+The dangerous part of an AI product in finance is not the model's tone; it's a confident number nobody can trace. So I drew a hard boundary: **no model does maths.** Every rupee value, concentration score, stress test and tax number runs in deterministic code. The model's job is narrower — read filings and explain them, with a verbatim quote and page attached to every bullet.
+
+Three rules fell out of that boundary:
+
+- **No quote, no bullet.** A quote is accepted only if it is a literal substring of the retrieved chunk. Page numbers come from the chunk, never from the model.
+- **Refusal is a feature.** Advice intent is blocked before retrieval. If the question's content words are absent from the evidence, the product says *Not found in the retrieved excerpts.*
+- **No mocked fallbacks.** If every model provider fails, the user gets an honest error instead of an invented answer.
+
+## What I built
+
+I owned the product from discovery to delivery: 50+ user conversations, MVP scoping, the PRD, and the build itself with AI coding tools.
+
+- **Broker-agnostic import.** Holdings files from Zerodha, Groww, Dhan, INDmoney, Upstox, Angel One and generic CSV/XLSX are normalised into one canonical schema before any logic runs.
+- **Retrieval and two research agents.** NSE earnings-call transcripts are chunked by page and embedded for retrieval. Growth and Risk agents work over the retrieved chunks; a claim renders only after its quote verifies against the source.
+- **A deterministic risk layer.** Sector weights, HHI concentration flags, a 15% sector-drop stress test, STCG/LTCG tax maths and an ETF bypass for true economic exposure.
+- **Evals as a release gate.** 50 golden cases (30 factual, 10 abstention, 10 adversarial) plus a 30-probe red team and unit economics — published as a public report rather than a private claim.
+- **Distribution as a feature.** A read-only MCP server turns NiveshLens into a citation-verified research layer that external AI agents can call.
+
+> If an answer can't show its receipt, it doesn't ship.
+
+## Outcome
+
+The recorded eval run clears its gate: **49/50 cases passed**, 96.7% numeric faithfulness, 10/10 out-of-corpus questions correctly declined, 6/6 advice prompts refused and 0% citation drift. P95 latency is 12.7 seconds for the full gate chain — correct enough to trust, slow enough that streaming and caching are the obvious next bet.
+
+The more useful outcome was behavioural: users trusted answers they could click into. Showing the page and the quote did more for adoption than any explanation of the model ever could. The PRD, the eval report and the code are public, so all of this can be checked.
+
+## What I'd do differently
+
+I would instrument for retention earlier. Fifty-plus users told us the product was useful, but *useful* is not a metric; returning during filing season is. I would also put a latency budget inside the eval gate — 12.7 seconds passes correctness, not product sense.
+
+Next, I'd test the same architecture on a second document type — quarterly results presentations — and see whether the verifier holds up as well as it does on transcripts.

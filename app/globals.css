@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f2f3ef;
+  --color-paper-soft: #fbfbf8;
+  --color-ink: #0a0a0b;
+  --color-cobalt: #1f2bff;
+  --color-cobalt-deep: #1420d6;
+  --color-lime: #d7ff3f;
+  --color-muted: #5c5f59;
+  --color-line: #d5d8d0;
+
+  --font-display: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-cobalt);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+}
+
+/* Subtle Swiss column guides behind the hero. */
+.hero-grid {
+  background-image: linear-gradient(
+    to right,
+    rgba(10, 10, 11, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 6) 100%;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), transparent 94%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), transparent 94%);
+}
+
+/* Blueprint grid for the anonymised enterprise panel. */
+.ink-grid {
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(to right, rgba(242, 243, 239, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 243, 239, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* MDX tables on narrow screens: keep columns readable. */
+.mdx table {
+  min-width: 540px;
+}
+
+/* Print: a clean, readable export of case studies and essays. */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,59 @@
+---
+title: "No quote, no bullet"
+dek: "What building NiveshLens taught me about AI features in decisions people can't afford to get wrong."
+type: Essay
+date: "2026-12-18"
+readingTime: "6 min read"
+tags: [AI, Evals, Product]
+featured: true
+---
+
+Every AI demo now looks like magic. Ask a question, get a polished answer in two seconds, everyone nods. Then take the same product into a decision that costs real money and the mood changes. The user stops admiring the answer and starts asking: *where did this number come from, and what happens when it's wrong?*
+
+I spent the last year building NiveshLens, an AI research tool for Indian retail investors, with that question as the design brief. The product reads a broker holdings file and explains what earnings calls and filings mean for that portfolio — with no stock tips. Building it changed how I think about AI features. The model is rarely the hard part. **The boundary around the model is the product.**
+
+## The boundary is the product
+
+The tempting architecture is one prompt: paste the portfolio and filings, ask the model for a risk summary. It demos beautifully. It also fails the only test that matters — a confident, wrong number.
+
+So I split the system along a hard line. Every rupee value, sector weight, concentration score, stress-test result and capital-gains number runs in deterministic code. The model never does arithmetic. Its job is narrower: read the retrieved earnings-call passages, extract what management said, and explain it with a quote the user can verify.
+
+That single decision removes a whole class of failures. A model can misread a sentence; it can no longer quietly miscalculate someone's portfolio. The probabilistic part stays where uncertainty is acceptable, and the deterministic part stays where it isn't.
+
+## Citations have to be verified, not generated
+
+"Always cite your sources" is a prompt, not a guarantee. Models can produce a citation that looks right and points at a sentence that isn't there — the failure I care about most, because it is designed to be trusted.
+
+The rule in NiveshLens is literal: **no quote, no bullet.** A claim is accepted only when its quote is an exact substring of the retrieved chunk, re-checked against the database by chunk id. Page numbers come from the chunk, never from the model. When the model gets a page wrong, the product corrects it and counts the correction.
+
+In the recorded eval run, citation drift — returned quotes that failed independent re-verification — was **0%**. That number is a property of the architecture, not of a better prompt.
+
+## Abstention is a feature
+
+Users forgive "I couldn't find that." They do not forgive a fabricated answer that reads like a fact. Yet most AI products are tuned to always respond, because an empty answer feels like a broken feature.
+
+We treated refusal as the feature. Before any answer is generated, a deterministic gate checks whether the question's content words actually appear in the evidence. If they don't, the product returns *Not found in the retrieved excerpts.* Separately, buy, sell, hold, target-price and stop-loss intent is blocked before retrieval, full stop.
+
+The result on the public report: **10 out of 10** out-of-corpus questions correctly declined, and **6 out of 6** advice prompts refused with zero citations. Abstention is measurable. Once you measure it, it stops feeling like failure and starts acting like a safety rail.
+
+## Evals are the release gate
+
+An AI feature without an eval harness is a prototype with a launch button. NiveshLens runs a 50-case gate — 30 factual, 10 abstention, 10 adversarial — plus a 30-probe red team, published as a report anyone can inspect.
+
+| Guardrail | How it works | Recorded result |
+| --- | --- | --- |
+| Advice safety | Intent block before retrieval | 6/6 refused, zero citations |
+| Grounding | Literal substring verification | 0% citation drift |
+| Honest absence | Deterministic absence gate | 10/10 abstention cases passed |
+| Numeric accuracy | Deterministic maths only | 96.7% numeric faithfulness |
+
+The gate did something subtler than catch bugs: it made trade-offs visible. The recorded run passed 49 of 50 cases, with 96.7% numeric faithfulness. It also pinned P95 latency at 12.7 seconds for the full chain — good enough for correctness, too slow for a consumer habit. Seeing both numbers together told me streaming and caching were the next product bet, not a nice-to-have.
+
+## What I'd ask before building the next AI feature
+
+1. **Where does this feature sit on the trust curve?** If a wrong answer costs money, health or safety, deterministic code should own everything it can.
+2. **What does "verified" mean here — literally?** If you can't describe the check as code, you have a prompt, not a guarantee.
+3. **What is the honest-empty answer?** Design the abstention state before the happy path.
+4. **Which number would stop the release?** If nothing can, you're shipping a demo.
+
+AI features earn trust in the details users never see: the gate that declines, the verifier that rejects a quote, the fallback that admits failure. Magic gets the first click. Proof gets the second.

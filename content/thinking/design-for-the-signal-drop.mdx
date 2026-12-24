@@ -1,0 +1,45 @@
+---
+title: "Design for the signal drop"
+dek: "Margsutra started with a simple, uncomfortable question: what happens when the network disappears?"
+type: Essay
+date: "2026-12-10"
+readingTime: "5 min read"
+tags: [0→1, Discovery, Safety]
+---
+
+Above the treeline, the bars vanish. The group spreads out along a ridge, the guide rounds a bend, and somewhere between two hills the only live view of fifteen people disappears with the signal.
+
+I had spent enough time on high-altitude treks to know that feeling from the inside. When I started interviewing trekkers, expedition leads and organisers for Margsutra, I expected them to talk about booking, payments and discovery. They did — but the stories that kept surfacing were about the field. A trekker who wandered off the route and could not be reached. A lead counting heads in fog. An organiser refreshing a phone that would never update again.
+
+## The insight was a gap, not a feature list
+
+Booking tools for guided treks are everywhere. The sharper problem was that **once a group leaves cellular coverage, the people responsible for them lose visibility.** Fifteen-plus conversations pointed at the same failure mode, and none of the existing tools addressed it seriously.
+
+So Margsutra started from the worst moment instead of the happy path. What does the guide need when the phone shows no service? What does an organiser need at 2 a.m. when a trekker hasn't checked in? What does a rescue team need that it doesn't have today — a location ping, a timestamp, a direction?
+
+> The product shouldn't be designed for the trek. It should be designed for the moment the trek goes wrong.
+
+## What "offline-first" actually means
+
+It's easy to say "works offline." It is much harder to design a system that assumes it, especially when the people relying on it are tired, cold and possibly injured.
+
+- **An SOS that leaves the phone anyway.** The SOS outbox queues a distress message with GPS context on the device. When compatible field hardware is present, ESP32 and LoRa relay it beyond cellular coverage; when connectivity returns, queued messages sync.
+- **A boundary you can see.** A 2.5 km safe-radius geofence around the group's live corridor turns "is everyone okay?" into an alert the moment someone crosses it.
+- **One live picture for four roles.** Trekkers, guides, organisers and rescue teams see the same expedition state through different lenses: route and SOS, roster and proximity, full field view.
+- **Conditions, not assumptions.** Hardware-informed weather, route waypoints and BLE wearable readings like heart rate and SpO₂ sit beside the roster, so decisions use the field's reality.
+
+Each of these began as a constraint: no assumption of signal, no assumption of a charged phone, no assumption that one role has the whole context. Constraints are good design prompts. They remove features until only the important one is left.
+
+## A safety product is a handoff, not an alert
+
+The part I underestimated is what happens after the alert. An SOS is only half the product; the other half is a person receiving it with enough context — and an agreed process for what happens next.
+
+That is why Margsutra is honest today about where it stands. Planning, booking, live tracking, geofencing, weather and the offline SOS flow are working in a live demo. The LoRa hardware path is designed. The next validation is not a nicer UI; it is a field drill with real trekkers, real hardware and a real rescue team, because a safety product shouldn't call itself finished until the response has been tested end to end.
+
+## Three questions I now ask at every 0→1
+
+1. **What fails at the worst possible moment?** Design that moment first; the rest of the flow will follow.
+2. **Who receives the output, and what do they do next?** An alert is not an outcome. A handoff is.
+3. **What is the smallest real-world test that could embarrass us?** For Margsutra, that's one lead, one trekker, one SOS, one real drill. I would run it earlier next time.
+
+Good products solve a problem people already feel. Great ones stay with them in the moment they can't afford to be alone. Margsutra is still chasing that second bar — but the interviews made the direction unmistakable.

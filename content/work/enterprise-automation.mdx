@@ -1,0 +1,111 @@
+---
+title: Access at enterprise scale
+kicker: Enterprise workflow automation
+oneLiner: "Product ownership for access-control and master-data automation across 100+ systems at a Fortune 50 CPG enterprise — and the GenAI rollouts that followed."
+summary: "Owned discovery to rollout for workflow automation and GenAI agents supporting 40+ engineers. Cut manual effort by 80%, turnaround from 5 days to 8 hours and manual errors by up to 60%."
+role: "Platform Administrator — GRC Workflow Automation (Product Owner)"
+timeline: "Jan 2024 – Present"
+team: "Client stakeholders, process owners and engineering teams"
+domain: "Enterprise IT · GRC · Access control"
+status: "In production"
+themes: [Enterprise, AI Product]
+tags: [Enterprise, Automation, GenAI]
+featured: true
+order: 3
+coverKind: enterprise
+coverAlt: "Summary panel: 80% less manual effort, 5 days to 8 hours turnaround, 60% fewer manual errors, 100+ systems automated"
+metrics:
+  - value: "80%"
+    label: "Less manual effort"
+    note: "Across 300+ monthly access tickets"
+  - value: "5d → 8h"
+    label: "Turnaround time"
+    note: "GenAI agents serving 40+ engineers"
+  - value: "60%"
+    label: "Fewer manual errors"
+    note: "Up to, across automated workflows"
+  - value: "100+"
+    label: "Systems covered"
+    note: "Access control and master data"
+links: []
+anonymised: true
+disclosure: "Client unnamed and systems generalised. Metrics are from internal programme reporting."
+tldr:
+  - "A Fortune 50 CPG enterprise managed access-control and master-data changes across 100+ systems through 300+ tickets a month. Every request moved through manual, ambiguity-heavy handoffs between process owners, engineering and the client."
+  - "I owned the product lifecycle for the automation programme — discovery, prioritisation, BRDs, backlog sequencing, UAT and rollout — treating an operations backlog like a product with a measurable outcome."
+  - "The programme cut manual effort by 80%, reduced manual errors by up to 60%, and GenAI agents scoped and rolled out to 40+ engineers shortened turnaround from 5 days to 8 hours. I also managed the cross-functional execution between client stakeholders, process owners and engineering, presenting delivery to leadership."
+decisions:
+  - n: "01"
+    title: "Prioritise by friction, not by ticket age"
+    options:
+      - label: "Work the queue first-in, first-out"
+        note: "Fair on paper; optimises for age, not impact"
+      - label: "Sequence request types by frequency × manual effort × access risk"
+        note: "Targets the work that consumes the most capacity"
+    chosen: "Sequence request types by frequency × manual effort × access risk"
+    why: "A handful of request types produced most of the manual load. Automating and standardising those first freed the capacity that funded the next phase of the roadmap."
+  - n: "02"
+    title: "Put agents on the cycle, keep humans on the decision"
+    options:
+      - label: "Keep every request in a manual queue"
+        note: "Safe, but the 5-day turnaround and rework remain"
+      - label: "GenAI agents draft and route work; owners verify and approve"
+        note: "Faster cycle without removing accountability"
+    chosen: "GenAI agents draft and route work; owners verify and approve"
+    why: "The bottleneck was turnaround and manual rework, not a lack of judgement. Agents compressed the drafting and routing cycle for 40+ engineers; access decisions stayed with the people accountable for them."
+  - n: "03"
+    title: "Resolve ambiguity before code"
+    options:
+      - label: "Ticket-driven intake straight to engineering"
+        note: "Fast to start; misreads surface as rework and UAT failures"
+      - label: "Structured discovery with process owners, then BRDs and walkthroughs"
+        note: "Slower upfront, cleaner builds and adoption"
+    chosen: "Structured discovery with process owners, then BRDs and walkthroughs"
+    why: "Functional ambiguity between stakeholders was a root cause of rework. Writing the requirement down, walking it through with the owners and testing against it in UAT removed the misunderstandings before engineering spent time on them."
+nonGoals:
+  - "Automating governance decisions — risk owners remain accountable for access"
+  - "Replacing the system of record or rebuilding the underlying platforms"
+  - "A big-bang rollout; the programme shipped in phases with UAT and adoption support"
+---
+
+## The problem
+
+Access is the quiet tax on a large enterprise. Behind one checkbox in a portal sit an access request, a policy review, an owner's approval, a provisioning step across one or more of a hundred-plus systems, and a master-data record that has to agree everywhere. At a Fortune 50 CPG enterprise this added up to **300+ manual tickets a month**, long wait times for engineering teams and an approval chain where a missed ambiguity turned into rework.
+
+This was not a tooling gap. It was a product gap: nobody owned the end-to-end flow as a system with users, constraints, a backlog and a number to move.
+
+## The insight
+
+**A support backlog at this scale is a product backlog in disguise.** Reframing it that way changed the questions:
+
+- **Which request types carry the most manual weight?** Frequency × effort × access risk showed where automation would pay back first.
+- **Where does ambiguity enter?** Most functional rework traced back to requirements misread between client stakeholders, process owners and engineering — not to engineering capability.
+- **What does "faster" mean, safely?** Every hour removed from the cycle had to keep the same approval and audit guarantees; speed could never come from skipping the control.
+
+Once the flow was framed end to end, the automation and the GenAI agent scope became consequences of the design rather than a wish list.
+
+## What I built
+
+I owned the lifecycle as product owner — from discovery to delivery:
+
+- **Discovery and framing.** Mapped the request-to-provisioning workflow across 100+ systems, interviewed process owners and separated true requirements from inherited process.
+- **Requirements and sequencing.** Wrote the BRDs, broke work into an ordered backlog, prioritised by impact, and defined what "done" looked like for each phase.
+- **Cross-functional execution.** Ran the day-to-day between client stakeholders, process owners and engineering teams — surfacing functional ambiguities early, aligning implementation decisions with business requirements and keeping decisions documented.
+- **GenAI agents for engineering teams.** Scoped and drove adoption of agents supporting 40+ engineers, with the human-approval controls intact.
+- **UAT, rollout and communication.** Coordinated UAT, phased rollout and delivery reporting to leadership so progress was visible outside the team.
+
+> An operations backlog is a product backlog in disguise. Once you see it that way — users, constraints, trade-offs, a metric to move — the roadmap writes itself.
+
+## Outcome
+
+- **80% less manual effort** across 300+ monthly tickets.
+- **Turnaround from 5 days to 8 hours** for the engineering workflows served by the GenAI agents.
+- **Up to 60% fewer manual errors** through standardised, automated paths.
+- **100+ systems** covered across access-control and master-data automation.
+- **40+ engineers** onboarded to the new workflow inside a Fortune 50 enterprise.
+
+The quieter win was trust: when delivery to leadership is built on the same backlog and metrics the team works from, stakeholder alignment stops being a monthly negotiation.
+
+## What I'd do differently
+
+I would define a self-service metric for the automation programme — the share of request types that need no people in the loop — and instrument it from day one. I would also bring the system owners into discovery earlier for the highest-volume request types; their constraints were the real scope boundaries, and learning them in UAT is déjà vu you don't need.
