@@ -14,49 +14,56 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
 
-  --font-display: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Dark is the default. Light stays available through the header toggle. */
+/* Light is the default, matching the reference design language.
+   Dark stays available through the floating theme toggle. */
 :root,
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #06080b;
-  --bg-soft: #0a0d12;
-  --surface: #0e1218;
-  --surface-2: #131922;
-  --fg: #f2f4ef;
-  --muted: #8e97a6;
-  --line: rgba(242, 244, 239, 0.13);
-  --deep: #04060a;
-  --on-deep: #f2f4ef;
-  --cobalt: #7382ff;
-  --cobalt-deep: #3b4bf0;
-  --lime: #d7ff3f;
-  --grid-line: rgba(242, 244, 239, 0.07);
-  --glow: rgba(115, 130, 255, 0.22);
-  --shadow-hard: rgba(115, 130, 255, 0.9);
-}
-
 html[data-theme="light"] {
   color-scheme: light;
-  --bg: #f1f2ee;
-  --bg-soft: #f8f9f6;
-  --surface: #ffffff;
-  --surface-2: #f6f7f4;
-  --fg: #0a0a0b;
-  --muted: #555c68;
-  --line: rgba(10, 10, 11, 0.14);
-  --deep: #0a0a0b;
-  --on-deep: #f2f3ef;
-  --cobalt: #3542ff;
-  --cobalt-deep: #1f2bff;
-  --lime: #d7ff3f;
-  --grid-line: rgba(10, 10, 11, 0.07);
-  --glow: rgba(31, 43, 255, 0.16);
-  --shadow-hard: rgba(31, 43, 255, 0.9);
+  --bg: #f3f4f6;
+  --bg-soft: #f9fafb;
+  --surface: #f9fafb;
+  --surface-2: #e5e7eb;
+  --fg: #030712;
+  --muted: #6b7280;
+  --line: rgba(3, 7, 18, 0.1);
+  --deep: #111827;
+  --on-deep: #f9fafb;
+  --cobalt: #6366f1;
+  --cobalt-deep: #4f46e5;
+  --lime: #8b5cf6;
+  --grid-line: rgba(3, 7, 18, 0.05);
+  --glow: rgba(125, 150, 255, 0.16);
+  --blob-a: #8fbfff;
+  --blob-b: #b3a9fa;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --nav-border: rgba(255, 255, 255, 0.5);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111827;
+  --bg-soft: #0f172a;
+  --surface: #1f2937;
+  --surface-2: #374151;
+  --fg: #f9fafb;
+  --muted: #9ca3af;
+  --line: rgba(249, 250, 251, 0.12);
+  --deep: #030712;
+  --on-deep: #f9fafb;
+  --cobalt: #93c5fd;
+  --cobalt-deep: #60a5fa;
+  --lime: #c4b5fd;
+  --grid-line: rgba(249, 250, 251, 0.05);
+  --glow: rgba(147, 197, 253, 0.14);
+  --blob-a: #946263;
+  --blob-b: #676394;
+  --nav-bg: rgba(3, 7, 18, 0.75);
+  --nav-border: rgba(0, 0, 0, 0.4);
 }
 
 @layer base {
@@ -64,12 +71,13 @@ html[data-theme="light"] {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     background-color: var(--bg);
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--bg);
     background-image:
-      radial-gradient(ellipse 75% 42% at 50% -12%, var(--glow), transparent 72%);
+      radial-gradient(ellipse 70% 40% at 60% -10%, var(--glow), transparent 72%);
     background-repeat: no-repeat;
     color: var(--fg);
     font-family: var(--font-sans);
@@ -79,8 +87,8 @@ html[data-theme="light"] {
   }
 
   ::selection {
-    background: var(--lime);
-    color: #0a0a0b;
+    background: #c4b5fd;
+    color: #111827;
   }
 
   :focus-visible {
@@ -100,34 +108,51 @@ html[data-theme="light"] {
 
 @layer components {
   .mono-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     line-height: 1.5;
     text-transform: uppercase;
   }
 
   .glass {
-    background-color: color-mix(in srgb, var(--bg) 86%, transparent);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+  }
+
+  .nav-pill {
+    background-color: var(--nav-bg);
+    border: 1px solid var(--nav-border);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+    backdrop-filter: blur(0.5rem);
+    -webkit-backdrop-filter: blur(0.5rem);
+  }
+
+  .theme-fab {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(0.5rem);
+    -webkit-backdrop-filter: blur(0.5rem);
+  }
+
+  html[data-theme="dark"] .theme-fab {
+    background-color: rgba(3, 7, 18, 0.85);
+    border-color: rgba(255, 255, 255, 0.12);
   }
 
   .card-lift {
     transition:
-      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
       border-color 0.25s ease,
-      box-shadow 0.35s ease,
+      box-shadow 0.3s ease,
       background-color 0.25s ease;
   }
 
   .card-lift:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--cobalt) 75%, transparent);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--cobalt) 40%, transparent),
-      0 28px 70px -34px var(--cobalt);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 30px -18px rgb(0 0 0 / 0.25);
   }
 
   .text-balance {
@@ -138,18 +163,25 @@ html[data-theme="light"] {
     background-image: linear-gradient(var(--lime), var(--lime));
     background-repeat: no-repeat;
     background-position: 0 100%;
-    background-size: 0% 0.32em;
-    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    background-size: 0% 0.3em;
+    transition: background-size 0.3s ease;
   }
 
   .group:hover .underline-sweep,
   .underline-sweep:hover {
-    background-size: 100% 0.32em;
+    background-size: 100% 0.3em;
   }
 }
 
-/* Swiss column guides behind heroes. Drawn on ::before so the mask only
-   affects the grid lines, never the section's content. */
+/* Pastel blurred blobs behind the hero, as in the reference site. */
+.blob-a {
+  background-color: var(--blob-a);
+}
+
+.blob-b {
+  background-color: var(--blob-b);
+}
+
 .hero-grid {
   isolation: isolate;
 }
@@ -160,26 +192,22 @@ html[data-theme="light"] {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: linear-gradient(
-    to right,
-    var(--grid-line) 1px,
-    transparent 1px
-  );
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
   background-size: calc(100% / 6) 100%;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), transparent 96%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), transparent 96%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 96%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 96%);
 }
 
 .blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(242, 244, 239, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 244, 239, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
 .dot-grid {
   background-image: radial-gradient(
-    color-mix(in srgb, var(--fg) 18%, transparent) 1px,
+    color-mix(in srgb, var(--fg) 15%, transparent) 1px,
     transparent 1px
   );
   background-size: 22px 22px;
@@ -190,7 +218,6 @@ html[data-theme="light"] {
   filter: blur(8px);
 }
 
-/* Hero headline shimmer */
 .shimmer-text {
   background: linear-gradient(
     100deg,
@@ -218,21 +245,6 @@ html[data-theme="light"] {
   }
 }
 
-/* On the light canvas lime has too little contrast for large type: keep the
-   shimmer sweep in cobalt tones instead. */
-html[data-theme="light"] .shimmer-text {
-  background-image: linear-gradient(
-    100deg,
-    var(--fg) 0%,
-    var(--fg) 34%,
-    var(--cobalt) 48%,
-    var(--cobalt-deep) 58%,
-    var(--fg) 72%,
-    var(--fg) 100%
-  );
-}
-
-/* Infinite ticker */
 .marquee {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
@@ -270,10 +282,10 @@ html[data-theme="light"] .shimmer-text {
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .reveal-on-scroll {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(22px);
     transition:
-      opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--d, 0ms);
     will-change: opacity, transform;
   }
@@ -286,14 +298,14 @@ html[data-theme="light"] .shimmer-text {
 
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
-    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--d, 0ms);
   }
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(18px);
     }
     to {
       opacity: 1;
@@ -328,36 +340,6 @@ html[data-theme="light"] .shimmer-text {
       opacity: 1;
     }
   }
-
-  .spin-slow {
-    animation: spin-slow 26s linear infinite;
-  }
-
-  @keyframes spin-slow {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  .scan-line::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 30%;
-    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cobalt) 12%, transparent), transparent);
-    animation: scan 7s linear infinite;
-    pointer-events: none;
-  }
-
-  @keyframes scan {
-    0% {
-      transform: translateY(-120%);
-    }
-    100% {
-      transform: translateY(440%);
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -377,6 +359,10 @@ html[data-theme="light"] .shimmer-text {
 /* MDX tables on narrow screens: keep columns readable. */
 .mdx table {
   min-width: 540px;
+}
+
+.mdx code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 /* Print: a clean, readable export of case studies and essays. */

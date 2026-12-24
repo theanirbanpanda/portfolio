@@ -9,33 +9,26 @@ export function Container({
   children: ReactNode;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10 ${className}`}>
+    <div className={`mx-auto w-full max-w-[48rem] px-5 sm:px-8 ${className}`}>
       {children}
     </div>
   );
 }
 
-type ButtonVariant =
-  | "ink"
-  | "cobalt"
-  | "outline"
-  | "light"
-  | "outline-light"
-  | "lime";
+type ButtonVariant = "ink" | "cobalt" | "outline" | "light" | "outline-light" | "lime";
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap px-5 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-all duration-200";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-medium outline-none transition-all duration-200 focus:scale-105 hover:scale-105 active:scale-100";
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  ink: "bg-ink text-paper hover:bg-lime hover:text-[#07090b] hover:shadow-[0_0_34px_-10px_var(--lime)]",
-  cobalt:
-    "bg-cobalt-deep text-white hover:bg-ink hover:text-paper hover:shadow-[0_0_34px_-10px_var(--cobalt)]",
+  ink: "bg-ink text-paper shadow-sm hover:bg-ink/90",
+  cobalt: "bg-ink text-paper shadow-sm hover:bg-ink/90",
+  lime: "bg-ink text-paper shadow-sm hover:bg-ink/90",
   outline:
-    "border border-ink/25 bg-transparent text-ink hover:border-cobalt hover:text-cobalt",
-  light: "bg-lime text-[#07090b] hover:bg-white",
+    "border border-ink/10 bg-surface text-ink shadow-sm hover:bg-surface-2",
+  light: "bg-surface text-ink shadow-sm hover:bg-surface-2",
   "outline-light":
-    "border border-white/40 text-white hover:bg-white hover:text-[#07090b]",
-  lime: "bg-lime text-[#07090b] hover:bg-ink hover:text-paper",
+    "border border-on-deep/25 bg-transparent text-on-deep hover:bg-on-deep hover:text-deep",
 };
 
 export function ButtonLink({
@@ -96,14 +89,14 @@ export function Chip({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    default: "border border-ink/15 bg-surface/50 text-ink/65",
-    cobalt: "border border-cobalt/40 bg-cobalt/10 text-cobalt",
-    lime: "border border-lime/50 bg-lime/10 text-lime",
-    ink: "border border-ink/15 bg-ink text-paper",
+    default: "bg-ink/75 text-paper",
+    cobalt: "bg-cobalt text-white",
+    lime: "bg-lime text-white",
+    ink: "bg-ink/75 text-paper",
   };
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] ${tones[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.7rem] font-medium uppercase tracking-wider ${tones[tone]} ${className}`}
     >
       {children}
     </span>
@@ -123,15 +116,14 @@ export function LiveDot({ className = "" }: { className?: string }) {
 }
 
 export function SectionHead({
-  index,
   label,
   title,
   intro,
   tone = "light",
   action,
 }: {
-  index: string;
-  label: string;
+  index?: string;
+  label?: string;
   title?: ReactNode;
   intro?: ReactNode;
   tone?: "light" | "dark";
@@ -139,22 +131,17 @@ export function SectionHead({
 }) {
   const dark = tone === "dark";
   return (
-    <div className="mb-10 md:mb-14">
-      <div
-        className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t pt-4 font-mono text-[11px] uppercase tracking-[0.16em] ${
-          dark ? "border-on-deep/20 text-on-deep/55" : "border-ink/20 text-ink/55"
-        }`}
-      >
-        <span className="flex items-center gap-3">
-          <span className={dark ? "text-lime" : "text-cobalt"}>{index}</span>
-          <span className={dark ? "text-on-deep/25" : "text-ink/25"}>/</span>
-          <span>{label}</span>
-        </span>
-        {action ? <span className="shrink-0">{action}</span> : null}
-      </div>
+    <div className="mb-10 text-center">
+      {label ? (
+        <p
+          className={`mono-label ${dark ? "text-lime" : "text-cobalt"}`}
+        >
+          {label}
+        </p>
+      ) : null}
       {title ? (
         <h2
-          className={`text-balance mt-6 max-w-4xl font-display text-[clamp(2.05rem,4.6vw,3.8rem)] font-extrabold leading-[0.96] tracking-[-0.035em] ${
+          className={`text-balance mt-2 text-3xl font-medium capitalize ${
             dark ? "text-on-deep" : "text-ink"
           }`}
         >
@@ -163,13 +150,14 @@ export function SectionHead({
       ) : null}
       {intro ? (
         <p
-          className={`mt-4 max-w-2xl text-base leading-relaxed md:text-lg ${
-            dark ? "text-on-deep/60" : "text-ink/60"
+          className={`mx-auto mt-4 max-w-2xl leading-7 ${
+            dark ? "text-on-deep/70" : "text-muted"
           }`}
         >
           {intro}
         </p>
       ) : null}
+      {action ? <div className="mt-4 flex justify-center">{action}</div> : null}
     </div>
   );
 }
@@ -184,7 +172,7 @@ export function TextLink({
   className?: string;
 }) {
   const isHttp = /^https?:\/\//.test(href);
-  const classes = `group inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-ink transition-colors hover:text-cobalt ${className}`;
+  const classes = `group inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink ${className}`;
   if (isHttp) {
     return (
       <a href={href} target="_blank" rel="noreferrer noopener" className={classes}>

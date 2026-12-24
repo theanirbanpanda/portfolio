@@ -38,7 +38,7 @@ function GrowwVisual() {
             }}
           >
             <div className="flex h-10 w-10 flex-col items-center justify-center rounded-full bg-[#0b0f15]">
-              <span className="font-display text-sm font-extrabold leading-none text-[#d7ff3f]">
+              <span className="font-display text-sm font-semibold leading-none text-[#d7ff3f]">
                 72
               </span>
               <span className="text-[6px] uppercase tracking-wider text-white/40">score</span>
@@ -107,7 +107,7 @@ function CredVisual() {
           Matched to you · this month
         </div>
         <div className="mt-1 flex items-end gap-1">
-          <span className="font-display text-2xl font-extrabold leading-none tracking-tight text-[#d7ff3f]">
+          <span className="font-display text-2xl font-semibold leading-none tracking-tight text-[#d7ff3f]">
             92%
           </span>
           <span className="pb-0.5 text-[8px] leading-tight text-white/50">

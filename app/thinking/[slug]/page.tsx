@@ -92,7 +92,7 @@ export default async function ThinkingPage({ params }: Params) {
               <span className="text-ink/30">/</span>
               <span className="text-ink/50">{post.readingTime}</span>
             </div>
-            <h1 className="reveal mt-6 max-w-5xl font-display text-[clamp(2.6rem,6.6vw,5.6rem)] font-extrabold leading-[0.93] tracking-[-0.05em] text-ink">
+            <h1 className="reveal mt-6 max-w-5xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl text-ink">
               {post.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70 md:text-xl">
@@ -120,9 +120,9 @@ export default async function ThinkingPage({ params }: Params) {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-24 space-y-6">
+              <div className="sticky top-24 space-y-4">
                 {post.headings.length ? (
-                  <div className="border border-ink/12 bg-surface/50">
+                  <div className="rounded-2xl border border-ink/10 bg-surface shadow-sm">
                     <p className="border-b border-ink/10 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">
                       In this note
                     </p>
@@ -140,9 +140,9 @@ export default async function ThinkingPage({ params }: Params) {
                   </div>
                 ) : null}
 
-                <div className="border border-ink/12 bg-surface/60 p-5">
+                <div className="rounded-2xl border border-ink/10 bg-surface shadow-sm p-5">
                   <p className="mono-label text-cobalt">Written by</p>
-                  <p className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-ink">
+                  <p className="mt-3 font-display text-xl font-bold tracking-tight text-ink">
                     Anirban Panda
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink/65">
@@ -175,7 +175,7 @@ export default async function ThinkingPage({ params }: Params) {
                 </span>
               </div>
               <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-                <h2 className="max-w-4xl font-display text-[clamp(2rem,4.8vw,4rem)] font-extrabold leading-[0.94] tracking-[-0.045em] text-ink transition-colors group-hover:text-cobalt">
+                <h2 className="max-w-4xl font-display text-2xl font-semibold leading-tight sm:text-3xl text-ink transition-colors group-hover:text-cobalt">
                   {next.title}
                 </h2>
                 <ArrowRight className="h-7 w-7 text-ink transition-transform duration-200 group-hover:translate-x-2 group-hover:text-cobalt" />

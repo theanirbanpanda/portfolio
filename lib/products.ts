@@ -46,7 +46,7 @@ export const liveProducts: LiveProduct[] = [
       { value: "Offline", label: "SOS outbox + LoRa" },
       { value: "15+", label: "Discovery interviews" },
     ],
-    href: "https://margsutra.onrender.com",
+    href: "https://margsutraprd.netlify.app/live-demo",
     cta: "Open live demo",
     external: true,
   },

@@ -86,10 +86,10 @@ export default async function TeardownPage({ params }: Params) {
               <p className="mono-label text-cobalt">
                 Teardown / {teardown.category}
               </p>
-              <h1 className="reveal mt-5 font-display text-[clamp(3rem,7.6vw,6.9rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-ink">
+              <h1 className="reveal mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl text-ink">
                 {teardown.product}
               </h1>
-              <p className="mt-4 max-w-2xl font-display text-2xl font-semibold leading-tight tracking-[-0.025em] text-ink/85 md:text-3xl">
+              <p className="mt-4 max-w-2xl font-display text-2xl font-semibold leading-tight tracking-tight text-ink/85 md:text-3xl">
                 {teardown.title}
               </p>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70 md:text-xl">
@@ -108,7 +108,7 @@ export default async function TeardownPage({ params }: Params) {
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="relative border border-lime/30 bg-surface/60 p-5 md:p-7">
+              <div className="relative rounded-2xl border border-ink/10 bg-surface shadow-sm p-5 md:p-7">
                 <div
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-lime via-lime/40 to-transparent"
@@ -116,7 +116,7 @@ export default async function TeardownPage({ params }: Params) {
                 <p className="mono-label flex items-center gap-2 text-lime">
                   <LiveDot /> The verdict
                 </p>
-                <p className="mt-4 font-display text-xl font-semibold leading-[1.35] tracking-[-0.015em] text-ink md:text-2xl">
+                <p className="mt-4 font-display text-xl font-semibold leading-[1.35] tracking-tight text-ink md:text-2xl">
                   {teardown.verdict}
                 </p>
                 <div className="mt-6 border-t border-ink/10 pt-4">
@@ -146,9 +146,9 @@ export default async function TeardownPage({ params }: Params) {
                     {String(all.length).padStart(2, "0")}
                   </span>
                 </div>
-                <dl className="mt-4 grid flex-1 gap-px border border-ink/12 bg-ink/10 sm:grid-cols-2">
+                <dl className="mt-4 grid flex-1 gap-3 sm:grid-cols-2">
                   {teardown.snapshot.map((row) => (
-                    <div key={row.label} className="bg-surface p-4 md:p-5">
+                    <div key={row.label} className="rounded-xl border border-ink/10 bg-surface p-4 shadow-sm md:p-5">
                       <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/40">
                         {row.label}
                       </dt>
@@ -167,7 +167,7 @@ export default async function TeardownPage({ params }: Params) {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="mono-label text-cobalt">Three opportunities</p>
-                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
+                <h2 className="mt-3 font-display text-2xl font-semibold leading-tight sm:text-3xl text-ink">
                   Where the experience can win.
                 </h2>
               </div>
@@ -180,13 +180,13 @@ export default async function TeardownPage({ params }: Params) {
               {teardown.opportunities.map((opportunity) => (
                 <div
                   key={opportunity.n}
-                  className="card-lift flex flex-col border border-ink/12 bg-surface/50 p-5 md:p-6"
+                  className="card-lift flex flex-col rounded-2xl border border-ink/10 bg-surface shadow-sm p-5 md:p-6"
                 >
                   <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-cobalt">
                     <span>O.{opportunity.n}</span>
                     <span className="h-px w-6 bg-cobalt/40" />
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink md:text-2xl">
+                  <h3 className="mt-4 font-display text-xl font-bold leading-tight tracking-tight text-ink md:text-2xl">
                     {opportunity.title}
                   </h3>
                   <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink/70">
@@ -207,7 +207,7 @@ export default async function TeardownPage({ params }: Params) {
 
           {/* Proposal */}
           <section className="border-t border-ink/12 py-12 md:py-16">
-            <div className="relative overflow-hidden border border-ink/12 bg-surface/50 p-6 md:p-10">
+            <div className="relative overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm p-6 md:p-10">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-cobalt/20 blur-[90px]"
@@ -215,7 +215,7 @@ export default async function TeardownPage({ params }: Params) {
               <div className="relative grid gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                   <p className="mono-label text-lime">The wedge I&apos;d ship</p>
-                  <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
+                  <h2 className="mt-4 font-display text-2xl font-semibold leading-tight sm:text-3xl text-ink">
                     {teardown.proposal.title}
                   </h2>
                   <p className="mt-5 border-l-2 border-lime pl-4 text-lg leading-relaxed text-ink/75">
@@ -232,7 +232,7 @@ export default async function TeardownPage({ params }: Params) {
                         {pad(index + 1)}
                       </span>
                       <div>
-                        <h3 className="font-display text-xl font-bold leading-snug tracking-[-0.02em] text-ink">
+                        <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-ink">
                           {step.title}
                         </h3>
                         <p className="mt-2 text-[15px] leading-relaxed text-ink/70">
@@ -249,9 +249,9 @@ export default async function TeardownPage({ params }: Params) {
           {/* Metric + guardrails */}
           <section className="border-t border-ink/12 py-12 md:py-16">
             <div className="grid gap-6 lg:grid-cols-12">
-              <div className="border border-ink/12 bg-deep p-6 text-on-deep md:p-8 lg:col-span-5">
+              <div className="rounded-2xl border border-ink/10 bg-deep shadow-lg p-6 text-on-deep md:p-8 lg:col-span-5">
                 <p className="mono-label text-lime">North-star metric</p>
-                <div className="mt-5 font-display text-[clamp(2.6rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.04em] text-lime">
+                <div className="mt-5 font-display text-[clamp(2.6rem,5vw,4.2rem)] font-semibold leading-none tracking-tight text-lime">
                   <CountUp value={teardown.metrics.northStar.value} />
                 </div>
                 <p className="mt-3 text-lg font-medium text-on-deep">
@@ -270,9 +270,9 @@ export default async function TeardownPage({ params }: Params) {
                   </p>
                 </div>
               </div>
-              <div className="border border-ink/12 bg-surface/50 p-6 md:p-8 lg:col-span-7">
+              <div className="rounded-2xl border border-ink/10 bg-surface shadow-sm p-6 md:p-8 lg:col-span-7">
                 <p className="mono-label text-cobalt">Guardrails</p>
-                <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.025em] text-ink md:text-3xl">
+                <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-ink md:text-3xl">
                   What must never get worse.
                 </h2>
                 <ul className="mt-6 space-y-4">
@@ -300,9 +300,9 @@ export default async function TeardownPage({ params }: Params) {
               </div>
 
               <aside className="lg:col-span-4">
-                <div className="sticky top-24 space-y-6">
+                <div className="sticky top-24 space-y-4">
                   {teardown.headings.length ? (
-                    <div className="border border-ink/12 bg-surface/50">
+                    <div className="rounded-2xl border border-ink/10 bg-surface shadow-sm">
                       <p className="border-b border-ink/10 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">
                         In this teardown
                       </p>
@@ -320,7 +320,7 @@ export default async function TeardownPage({ params }: Params) {
                     </div>
                   ) : null}
 
-                  <div className="border border-ink/12 bg-surface/50 p-5">
+                  <div className="rounded-2xl border border-ink/10 bg-surface shadow-sm p-5">
                     <p className="mono-label text-cobalt">About this format</p>
                     <p className="mt-3 text-sm leading-relaxed text-ink/65">
                       Teardowns are product judgment exercises based on public
@@ -354,10 +354,10 @@ export default async function TeardownPage({ params }: Params) {
               </div>
               <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
                 <div>
-                  <h2 className="font-display text-[clamp(2.4rem,5.5vw,4.8rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-ink transition-colors group-hover:text-cobalt">
+                  <h2 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl text-ink transition-colors group-hover:text-cobalt">
                     {next.product}
                   </h2>
-                  <p className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-ink/70">
+                  <p className="mt-2 font-display text-xl font-semibold tracking-tight text-ink/70">
                     {next.title}
                   </p>
                 </div>

@@ -10,15 +10,11 @@ const tiles = [
 export function EnterprisePanel({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`blueprint-grid relative flex h-full flex-col overflow-hidden border border-on-deep/12 bg-deep text-on-deep ${className}`}
+      className={`relative flex h-full flex-col overflow-hidden rounded-xl border border-black/10 bg-deep text-on-deep shadow-lg ${className}`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-cobalt/25 blur-[80px]"
-      />
-      <div className="relative flex items-center justify-between gap-3 border-b border-on-deep/12 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-on-deep/50">
+      <div className="relative flex items-center justify-between gap-3 border-b border-on-deep/10 px-4 py-2.5 text-[0.7rem] font-medium uppercase tracking-wider text-on-deep/60">
         <span>Programme outcomes</span>
-        <span className="flex items-center gap-2 text-lime">
+        <span className="flex items-center gap-2 text-on-deep/80">
           <LiveDot />
           Anonymised
         </span>
@@ -28,24 +24,22 @@ export function EnterprisePanel({ className = "" }: { className?: string }) {
         {tiles.map((tile) => (
           <div
             key={tile.label}
-            className="group flex flex-col justify-center bg-deep/90 px-4 py-5 transition-colors hover:bg-deep sm:px-5 sm:py-6 lg:px-6 lg:py-7"
+            className="flex flex-col justify-center bg-deep px-4 py-5"
           >
-            <div className="whitespace-nowrap font-display text-[clamp(1.7rem,3vw,2.9rem)] font-extrabold leading-none tracking-[-0.04em] text-lime">
+            <div className="whitespace-nowrap text-[clamp(1.5rem,2.6vw,2.3rem)] font-bold leading-none text-on-deep">
               {tile.value}
             </div>
-            <div className="mt-3 text-sm font-medium leading-snug text-on-deep">
+            <div className="mt-2.5 text-sm font-medium leading-snug text-on-deep">
               {tile.label}
             </div>
-            <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-on-deep/45">
-              {tile.note}
-            </div>
+            <div className="mt-1 text-xs text-on-deep/55">{tile.note}</div>
           </div>
         ))}
       </div>
 
-      <div className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-on-deep/12 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-on-deep/50">
+      <div className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-on-deep/10 px-4 py-3 text-[0.7rem] text-on-deep/55">
         <span>Access control · Master data · GenAI agents</span>
-        <span className="text-on-deep/75">Fortune 50 CPG</span>
+        <span className="text-on-deep/80">Fortune 50 CPG</span>
       </div>
     </div>
   );

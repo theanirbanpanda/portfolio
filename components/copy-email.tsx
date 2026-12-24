@@ -39,14 +39,12 @@ export function CopyEmail({
     <button
       type="button"
       onClick={copy}
-      className={`inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
-        copied
-          ? "border-lime bg-lime text-[#07090b]"
-          : "border-white/30 text-white hover:border-lime hover:text-lime"
+      className={`inline-flex items-center justify-center gap-2 rounded-full border border-ink/10 bg-surface px-5 py-3 text-sm font-medium text-ink shadow-sm transition-all hover:scale-105 hover:bg-surface-2 ${
+        copied ? "text-cobalt" : ""
       } ${className}`}
       aria-live="polite"
     >
-      {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+      {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
       {copied ? "Copied" : label}
     </button>
   );

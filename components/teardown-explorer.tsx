@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "./icons";
+import { ArrowRight } from "./icons";
 import { TeardownDiagram } from "./teardown-diagram";
-import { LiveDot } from "./ui";
 
 export type ExplorerTeardown = {
   slug: string;
@@ -31,19 +30,11 @@ export function TeardownExplorer({ items }: { items: ExplorerTeardown[] }) {
   }
 
   return (
-    <div className="overflow-hidden border border-ink/12 bg-surface/50 shadow-[0_40px_120px_-70px_var(--cobalt)]">
+    <div className="overflow-hidden rounded-2xl border border-black/10 bg-surface shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-4 py-3 md:px-6">
-        <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">
-          <span className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2 w-2 rounded-full bg-ink/20" />
-            <span className="h-2 w-2 rounded-full bg-ink/20" />
-            <span className="h-2 w-2 rounded-full bg-lime" />
-          </span>
-          <span className="text-ink/75">Teardown explorer</span>
-        </div>
-        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt">
-          <LiveDot /> {String(active + 1).padStart(2, "0")} /{" "}
-          {String(items.length).padStart(2, "0")}
+        <span className="text-sm font-medium text-ink">Teardown explorer</span>
+        <span className="text-xs text-muted">
+          {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </span>
       </div>
 
@@ -76,15 +67,12 @@ export function TeardownExplorer({ items }: { items: ExplorerTeardown[] }) {
               aria-controls={`explorer-panel-${entry.slug}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(index)}
-              className={`group flex shrink-0 items-center gap-2.5 border px-3.5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-all ${
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                 selected
-                  ? "border-cobalt bg-cobalt-deep text-white shadow-[0_0_34px_-14px_var(--cobalt)]"
-                  : "border-ink/15 text-ink/60 hover:border-cobalt/50 hover:text-ink"
+                  ? "border-ink bg-ink text-paper shadow-sm"
+                  : "border-ink/10 bg-surface text-muted hover:text-ink"
               }`}
             >
-              <span className={selected ? "text-lime" : "text-ink/35"}>
-                0{index + 1}
-              </span>
               {entry.product}
             </button>
           );
@@ -96,44 +84,40 @@ export function TeardownExplorer({ items }: { items: ExplorerTeardown[] }) {
         id={`explorer-panel-${item.slug}`}
         role="tabpanel"
         aria-labelledby={`explorer-tab-${item.slug}`}
-        className="reveal grid gap-0 lg:grid-cols-12"
+        className="grid gap-0 lg:grid-cols-12"
       >
         <div className="p-4 md:p-6 lg:col-span-5">
           <TeardownDiagram
             variant={item.diagram}
-            className="h-full min-h-[320px]"
+            className="h-full min-h-[300px] rounded-xl"
           />
         </div>
 
         <div className="flex flex-col border-t border-ink/10 p-5 md:p-7 lg:col-span-7 lg:border-l lg:border-t-0">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
-            <span className="text-cobalt">{item.category}</span>
-            <span className="text-ink/40">{item.tags.join(" · ")}</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <span className="font-medium text-cobalt">{item.category}</span>
+            <span>{item.tags.join(" · ")}</span>
           </div>
 
-          <h3 className="mt-4 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-ink">
+          <h3 className="mt-2 text-3xl font-semibold text-ink">
             {item.product}
           </h3>
-          <p className="mt-2 font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-ink/80 md:text-xl">
+          <p className="mt-1 text-base font-medium leading-snug text-ink/80">
             {item.title}
           </p>
 
-          <div className="mt-5 border-l-2 border-lime pl-4">
-            <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-lime">
-              Verdict
-            </div>
-            <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-ink/70">
-              {item.verdict}
-            </p>
-          </div>
+          <p className="mt-4 leading-relaxed text-ink/70">{item.verdict}</p>
 
-          <dl className="mt-6 grid gap-px border border-ink/10 bg-ink/10 sm:grid-cols-2">
+          <dl className="mt-5 grid gap-2 sm:grid-cols-2">
             {item.snapshot.map((row) => (
-              <div key={row.label} className="bg-paper p-3.5">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink/40">
+              <div
+                key={row.label}
+                className="rounded-xl border border-ink/10 bg-paper p-3.5"
+              >
+                <dt className="text-xs font-medium uppercase tracking-wider text-muted">
                   {row.label}
                 </dt>
-                <dd className="mt-1.5 text-sm font-medium leading-snug text-ink/85">
+                <dd className="mt-1.5 text-sm font-medium leading-snug text-ink/90">
                   {row.value}
                 </dd>
               </div>
@@ -142,15 +126,10 @@ export function TeardownExplorer({ items }: { items: ExplorerTeardown[] }) {
 
           {item.opportunities[0] ? (
             <div className="mt-5 border-t border-ink/10 pt-4">
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-[10px] font-medium tracking-[0.12em] text-cobalt">
-                  O{item.opportunities[0].n}
-                </span>
-                <p className="font-display text-base font-bold tracking-[-0.01em] text-ink">
-                  {item.opportunities[0].title}
-                </p>
-              </div>
-              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/60">
+              <p className="text-sm font-semibold text-ink">
+                {item.opportunities[0].title}
+              </p>
+              <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">
                 {item.opportunities[0].body}
               </p>
             </div>
@@ -159,14 +138,13 @@ export function TeardownExplorer({ items }: { items: ExplorerTeardown[] }) {
           <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-5">
             <Link
               href={`/teardowns/${item.slug}`}
-              className="inline-flex items-center gap-2 bg-lime px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#07090b] transition-colors hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper shadow-sm transition-all hover:scale-105 hover:bg-ink/90"
             >
-              Read the {item.product} teardown{" "}
-              <ArrowRight className="h-3.5 w-3.5" />
+              Read the {item.product} teardown
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/45">
-              {item.opportunities.length} opportunities{" "}
-              <ArrowUpRight className="h-3.5 w-3.5 text-cobalt" />
+            <span className="text-xs text-muted">
+              {item.opportunities.length} opportunities
             </span>
           </div>
         </div>

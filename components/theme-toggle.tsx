@@ -6,11 +6,11 @@ import { Moon, Sun } from "./icons";
 type Theme = "dark" | "light";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const current =
-      document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme === "dark" ? "dark" : "light";
     setTheme(current);
   }, []);
 
@@ -31,9 +31,9 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      className={`inline-flex h-10 w-10 items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-cobalt hover:text-cobalt ${className}`}
+      className={`theme-fab fixed bottom-5 right-5 z-[999] flex h-12 w-12 items-center justify-center rounded-full border shadow-2xl transition-all hover:scale-110 active:scale-105 ${className}`}
     >
-      {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
     </button>
   );
 }

@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Avatar } from "@/components/avatar";
 import { CopyEmail } from "@/components/copy-email";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-} from "@/components/icons";
-import {
-  ButtonLink,
-  Container,
-  LiveDot,
-  SectionHead,
-} from "@/components/ui";
+import { ArrowDown, ArrowUpRight, Check } from "@/components/icons";
+import { ButtonLink, LiveDot } from "@/components/ui";
 import {
   certifications,
   education,
@@ -130,322 +122,260 @@ const howIWork = [
 export default function AboutPage() {
   return (
     <>
-      <section className="hero-grid relative overflow-hidden border-b border-ink/12">
-        <div
-          aria-hidden="true"
-          className="glow-orb pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] opacity-55"
-        />
-        <Container className="relative pb-14 pt-12 md:pb-20 md:pt-16">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
-            <span>↳ About</span>
-            <span className="flex items-center gap-2 text-cobalt">
-              <LiveDot /> {site.availability}
-            </span>
-          </div>
-          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-8">
-              <h1 className="reveal font-display text-[clamp(2.7rem,6vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-ink">
-                Product manager.
-                <br />
-                <span className="text-cobalt">Computer science background.</span>
-                <br />
-                Shipped proof.
-              </h1>
-              <p className="reveal mt-7 max-w-2xl text-lg leading-[1.65] text-ink/75 md:text-xl">
-                I&apos;m Anirban Panda. I work at the point where ambiguity
-                becomes a product: access automation across a hundred systems
-                inside a Fortune 50, a live AI research tool held to a 49/50
-                eval gate, a trust-first marketplace, a local-first job agent.
-                I like problems with real stakes — money, safety, governance —
-                and I like leaving them with a measurable outcome.
-              </p>
-              <p className="mt-5 max-w-2xl leading-relaxed text-ink/70">
-                Three years owning product end to end in enterprise IT, four
-                0→1 products taken from interview notes to live or shipped
-                software, and a CS degree that means I can build the thing as
-                well as spec it.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <ButtonLink href={site.resume} download variant="cobalt">
-                  Download résumé <ArrowDown className="h-3.5 w-3.5" />
-                </ButtonLink>
-                <ButtonLink href={`mailto:${site.email}`} variant="outline">
-                  Email me <ArrowUpRight className="h-3.5 w-3.5" />
-                </ButtonLink>
-                <ButtonLink href={site.linkedin} variant="outline">
-                  LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
-                </ButtonLink>
-                <ButtonLink href={site.github} variant="outline">
-                  GitHub <ArrowUpRight className="h-3.5 w-3.5" />
-                </ButtonLink>
-              </div>
-            </div>
-
-            <aside className="lg:col-span-4">
-              <dl className="border border-ink/15 bg-surface/70">
-                <div className="flex items-center justify-between border-b border-ink/12 bg-surface-2 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55">
-                  <span>At a glance</span>
-                  <span className="text-lime">2026</span>
-                </div>
-                {(
-                  [
-                    ["Based", site.location],
-                    ["Experience", "3 years · enterprise + 0→1"],
-                    ["Focus", "AI products, evals, workflow automation and teardowns"],
-                    ["0→1 products", "NiveshLens · Margsutra · SubSplit · JobLoop"],
-                    ["Education", "B.Tech CSE · CGPA 8.9"],
-                    ["Certified", "IBM PM Professional · Pendo PLG"],
-                  ] as const
-                ).map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="grid grid-cols-[92px_1fr] gap-4 border-b border-ink/10 px-4 py-3.5 last:border-b-0 sm:px-5"
-                  >
-                    <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45">
-                      {label}
-                    </dt>
-                    <dd className="break-words text-sm font-medium leading-snug text-ink">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </aside>
-          </div>
-        </Container>
+      <section className="mb-20 max-w-[45rem] text-center">
+        <div className="flex justify-center">
+          <Avatar />
+        </div>
+        <h1 className="mt-4 text-3xl font-medium capitalize sm:text-4xl">
+          About me
+        </h1>
+        <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted">
+          I&apos;m Anirban Panda. I work at the point where ambiguity becomes a
+          product: access automation across a hundred systems inside a Fortune
+          50, a live AI research tool held to a 49/50 eval gate, a trust-first
+          marketplace, a local-first job agent. I like problems with real stakes
+          — money, safety, governance — and I like leaving them with a
+          measurable outcome.
+        </p>
+        <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted">
+          Three years owning product end to end in enterprise IT, four 0→1
+          products taken from interview notes to live or shipped software, and a
+          CS degree that means I can build the thing as well as spec it.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <ButtonLink href={site.resume} download variant="ink">
+            Download résumé <ArrowDown className="h-4 w-4" />
+          </ButtonLink>
+          <ButtonLink href={`mailto:${site.email}`} variant="outline">
+            Email me <ArrowUpRight className="h-4 w-4" />
+          </ButtonLink>
+          <ButtonLink href={site.linkedin} variant="outline">
+            LinkedIn <ArrowUpRight className="h-4 w-4" />
+          </ButtonLink>
+          <ButtonLink href={site.github} variant="outline">
+            GitHub <ArrowUpRight className="h-4 w-4" />
+          </ButtonLink>
+        </div>
+        <p className="mt-5 inline-flex items-center gap-2 text-sm text-muted">
+          <LiveDot className="text-cobalt" /> {site.availability} ·{" "}
+          {site.location}
+        </p>
       </section>
+
+      <div className="my-16 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
 
       {/* Experience */}
-      <section className="border-b border-ink/12">
-        <Container className="py-16 md:py-24">
-          <SectionHead
-            index="01"
-            label="Experience"
-            title="Where I've done the work."
-            intro="One enterprise programme with measurable outcomes, and four products taken from zero to live or shipped software."
-          />
-          <div className="border-t border-ink/15">
-            {experience.map((job) => (
-              <div
-                key={job.role}
-                className="grid gap-6 border-b border-ink/12 py-8 md:grid-cols-12 md:gap-8 md:py-10"
-              >
-                <div className="md:col-span-3">
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-cobalt">
-                    {job.period}
-                  </p>
-                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45">
-                    {job.org} · {job.location}
-                  </p>
-                </div>
-                <div className="md:col-span-9">
-                  <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.025em] text-ink md:text-[1.85rem]">
-                    {job.role}
-                  </h3>
-                  <p className="mt-3 max-w-3xl leading-relaxed text-ink/75">
-                    {job.summary}
-                  </p>
-                  <ul className="mt-5 space-y-3">
-                    {job.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex max-w-3xl gap-3 text-[15px] leading-relaxed text-ink/80"
-                      >
-                        <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-cobalt" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {job.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="border border-ink/15 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink/55"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+      <section className="mb-20 w-full max-w-[48rem]">
+        <h2 className="mb-8 text-center text-3xl font-medium capitalize">
+          Experience
+        </h2>
+        <div className="space-y-4">
+          {experience.map((job) => (
+            <div
+              key={job.role}
+              className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+                <span className="font-medium text-cobalt">{job.period}</span>
+                <span className="text-muted">
+                  {job.org} · {job.location}
+                </span>
               </div>
-            ))}
-          </div>
-        </Container>
+              <h3 className="mt-2 text-xl font-semibold leading-tight text-ink sm:text-2xl">
+                {job.role}
+              </h3>
+              <p className="mt-3 leading-relaxed text-ink/75">{job.summary}</p>
+              <ul className="mt-4 space-y-2.5">
+                {job.points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex gap-3 text-[15px] leading-relaxed text-ink/80"
+                  >
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-cobalt" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {job.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-ink/75 px-3 py-1 text-[0.7rem] uppercase tracking-wider text-paper"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
+
+      <div className="my-16 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
 
       {/* How I work */}
-      <section className="relative overflow-hidden border-b border-ink/10 bg-deep">
-        <div
-          aria-hidden="true"
-          className="blueprint-grid pointer-events-none absolute inset-0 opacity-50"
-        />
-        <Container className="relative py-16 md:py-24">
-          <SectionHead
-            tone="dark"
-            index="02"
-            label="How I work"
-            title="The operating manual."
-            intro="Four habits that show up in every case study and teardown."
-          />
-          <div className="grid gap-x-12 md:grid-cols-2">
-            {howIWork.map((item) => (
-              <div
-                key={item.n}
-                className="border-t border-on-deep/12 py-7 md:py-8"
-              >
-                <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-lime">
-                  <span>{item.n}</span>
-                  <span className="h-px w-6 bg-lime/40" />
-                </div>
-                <h3 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-on-deep">
-                  {item.title}
-                </h3>
-                <p className="mt-3 max-w-lg leading-relaxed text-on-deep/65">
-                  {item.body}
-                </p>
+      <section className="mb-20 w-full max-w-[48rem]">
+        <h2 className="mb-2 text-center text-3xl font-medium capitalize">
+          How I work
+        </h2>
+        <p className="mx-auto mb-8 max-w-xl text-center text-muted">
+          Four habits that show up in every case study and teardown.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {howIWork.map((item) => (
+            <div
+              key={item.n}
+              className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm"
+            >
+              <div className="text-xs font-semibold tracking-wider text-cobalt">
+                {item.n}
               </div>
-            ))}
-          </div>
-        </Container>
+              <h3 className="mt-2 text-lg font-semibold text-ink">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {item.body}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
+
+      <div className="my-16 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
 
       {/* Toolkit */}
-      <section className="border-b border-ink/12">
-        <Container className="py-16 md:py-24">
-          <SectionHead
-            index="03"
-            label="Toolkit"
-            title="What I bring to the table."
-            intro="Product craft, AI literacy with hands-on evals, and enough engineering to build the MVP."
-          />
-          <div className="grid gap-10 md:grid-cols-3 md:gap-8">
-            {toolkit.map((group) => (
-              <div key={group.label} className="border-t border-ink/20 pt-4">
-                <p className="mono-label text-cobalt">{group.label}</p>
-                <ul className="mt-5 space-y-3">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-3 text-[15px] leading-snug text-ink/80"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-px shrink-0 font-mono text-cobalt"
-                      >
-                        ↳
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Education & certifications */}
-      <section className="border-b border-ink/12 bg-surface/30">
-        <Container className="py-16 md:py-24">
-          <SectionHead
-            index="04"
-            label="Education & certifications"
-            title="The paper trail."
-          />
-          <div className="grid gap-10 md:grid-cols-2 md:gap-8">
-            <div className="border-t border-ink/20 pt-5">
-              <p className="mono-label text-cobalt">Education</p>
-              {education.map((item) => (
-                <div key={item.qualification} className="mt-5">
-                  <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-ink">
-                    {item.qualification}
-                  </h3>
-                  <p className="mt-2 text-ink/75">{item.institution}</p>
-                  <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/50">
-                    {item.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="border-t border-ink/20 pt-5">
-              <p className="mono-label text-cobalt">Certifications</p>
-              <ul className="mt-5 space-y-4">
-                {certifications.map((cert) => (
+      <section className="mb-20 w-full max-w-[48rem]">
+        <h2 className="mb-2 text-center text-3xl font-medium capitalize">
+          Toolkit
+        </h2>
+        <p className="mx-auto mb-8 max-w-xl text-center text-muted">
+          Product craft, AI literacy with hands-on evals, and enough engineering
+          to build the MVP — not just spec it.
+        </p>
+        <div className="space-y-8">
+          {toolkit.map((group) => (
+            <div key={group.label} className="text-center">
+              <p className="mono-label mb-4 text-muted">{group.label}</p>
+              <ul className="flex flex-wrap justify-center gap-2">
+                {group.items.map((item) => (
                   <li
-                    key={cert.name}
-                    className="flex items-baseline justify-between gap-6 border-b border-ink/10 pb-4 last:border-b-0"
+                    key={item}
+                    className="rounded-xl border border-ink/10 bg-surface px-5 py-3 text-sm text-ink/80 shadow-sm sm:text-base"
                   >
-                    <span className="font-medium leading-snug text-ink">
-                      {cert.name}
-                    </span>
-                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/50">
-                      {cert.year}
-                    </span>
+                    {item}
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
-        </Container>
+          ))}
+        </div>
       </section>
 
-      {/* Principles recap */}
-      <section>
-        <Container className="py-16 md:py-24">
-          <SectionHead
-            index="05"
-            label="Principles"
-            title="What I keep coming back to."
-          />
-          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {principles.map((principle) => (
-              <div key={principle.n} className="border-t border-ink/20 pt-4">
-                <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-cobalt">
-                  <span>P.{principle.n}</span>
-                  <span className="h-px w-6 bg-cobalt/40" />
-                </div>
-                <h3 className="mt-4 font-display text-xl font-bold tracking-[-0.02em] text-ink md:text-2xl">
-                  {principle.title}
+      <div className="my-16 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
+
+      {/* Education & certifications */}
+      <section className="mb-20 w-full max-w-[48rem]">
+        <h2 className="mb-8 text-center text-3xl font-medium capitalize">
+          Education &amp; certifications
+        </h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm">
+            <p className="mono-label text-cobalt">Education</p>
+            {education.map((item) => (
+              <div key={item.qualification} className="mt-4">
+                <h3 className="text-xl font-semibold leading-tight text-ink">
+                  {item.qualification}
                 </h3>
-                <p className="mt-2.5 max-w-xl leading-relaxed text-ink/70">
-                  {principle.body}
-                </p>
+                <p className="mt-2 text-ink/75">{item.institution}</p>
+                <p className="mt-1.5 text-sm text-muted">{item.detail}</p>
               </div>
             ))}
           </div>
-          <div className="mt-12 flex flex-wrap items-center gap-3">
-            <ButtonLink href="/work" variant="cobalt">
-              See the work <ArrowRight className="h-3.5 w-3.5" />
-            </ButtonLink>
-            <ButtonLink href="/teardowns" variant="outline">
-              Read the teardowns <ArrowUpRight className="h-3.5 w-3.5" />
-            </ButtonLink>
+          <div className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm">
+            <p className="mono-label text-cobalt">Certifications</p>
+            <ul className="mt-4 space-y-3">
+              {certifications.map((cert) => (
+                <li
+                  key={cert.name}
+                  className="flex items-baseline justify-between gap-4 border-b border-ink/10 pb-3 last:border-b-0 last:pb-0"
+                >
+                  <span className="font-medium leading-snug text-ink">
+                    {cert.name}
+                  </span>
+                  <span className="shrink-0 text-sm text-muted">{cert.year}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="relative overflow-hidden bg-cobalt-deep text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full bg-lime/20 blur-[110px]"
-        />
-        <Container className="relative py-16 md:py-20">
-          <p className="mono-label text-lime">{site.availability}</p>
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-8">
-            <h2 className="max-w-3xl font-display text-[clamp(2.3rem,5.4vw,4.6rem)] font-extrabold leading-[0.94] tracking-[-0.045em]">
-              Let&apos;s talk about the problem you&apos;re shipping against.
-            </h2>
-            <div className="flex flex-col gap-3">
-              <ButtonLink href={`mailto:${site.email}`} variant="light">
-                Email me <ArrowUpRight className="h-3.5 w-3.5" />
-              </ButtonLink>
-              <ButtonLink href={site.linkedin} variant="outline-light">
-                LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
-              </ButtonLink>
-              <CopyEmail email={site.email} className="w-full justify-center" />
+      <div className="my-16 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
+
+      {/* Principles */}
+      <section className="mb-20 w-full max-w-[48rem]">
+        <h2 className="mb-8 text-center text-3xl font-medium capitalize">
+          What I keep coming back to
+        </h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          {principles.map((principle) => (
+            <div
+              key={principle.n}
+              className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm"
+            >
+              <div className="text-xs font-semibold tracking-wider text-cobalt">
+                P.{principle.n}
+              </div>
+              <h3 className="mt-2 text-lg font-semibold text-ink">
+                {principle.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {principle.body}
+              </p>
             </div>
-          </div>
-        </Container>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <ButtonLink href="/work" variant="ink">
+            See the work
+          </ButtonLink>
+          <ButtonLink href="/teardowns" variant="outline">
+            Read the teardowns
+          </ButtonLink>
+        </div>
+      </section>
+
+      <div className="my-16 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
+
+      {/* Contact CTA */}
+      <section className="mb-24 max-w-[45rem] text-center">
+        <h2 className="text-3xl font-medium capitalize">
+          Let&apos;s talk about the problem you&apos;re shipping against.
+        </h2>
+        <p className="mt-3 text-muted">
+          Contact me directly at{" "}
+          <a
+            className="font-medium text-ink underline underline-offset-4 hover:text-cobalt"
+            href={`mailto:${site.email}`}
+          >
+            {site.email}
+          </a>
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <ButtonLink href={`mailto:${site.email}`} variant="ink">
+            Email me <ArrowUpRight className="h-4 w-4" />
+          </ButtonLink>
+          <ButtonLink href={site.linkedin} variant="outline">
+            LinkedIn <ArrowUpRight className="h-4 w-4" />
+          </ButtonLink>
+          <CopyEmail email={site.email} />
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-surface px-5 py-3 text-sm font-medium text-ink shadow-sm transition-all hover:scale-105 hover:bg-surface-2"
+          >
+            Contact form
+          </Link>
+        </div>
       </section>
     </>
   );

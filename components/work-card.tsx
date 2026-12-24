@@ -1,9 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { WorkCardData } from "@/lib/content";
 import { pad } from "@/lib/format";
-import { BrowserFrame } from "./browser-frame";
-import { EnterprisePanel } from "./enterprise-panel";
-import { ArrowRight } from "./icons";
+import { ArrowUpRight } from "./icons";
 
 export function WorkCard({
   work,
@@ -16,149 +15,95 @@ export function WorkCard({
 }) {
   const isEnterprise = work.coverKind === "enterprise" || !work.cover;
 
-  if (compact) {
-    return (
-      <Link
-        href={`/work/${work.slug}`}
-        className="card-lift group relative flex h-full flex-col overflow-hidden border border-ink/12 bg-surface/60 p-4 hover:bg-surface md:p-5"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-cobalt to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
-        {isEnterprise ? (
-          <EnterprisePanel />
-        ) : (
-          <BrowserFrame
-            src={work.cover as string}
-            alt={work.coverAlt ?? work.title}
-            url={work.coverUrl ?? "live product"}
-            sizes="(min-width: 768px) 46vw, 100vw"
-          />
-        )}
-
-        <div className="mt-5 flex flex-1 flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em]">
-            <span className="font-medium text-cobalt">
-              {pad(index)} / {work.kicker}
-            </span>
-            <span className="shrink-0 text-ink/45">
-              {work.anonymised ? "Client unnamed" : work.status}
-            </span>
+  const Visual = ({ className = "" }: { className?: string }) => {
+    if (isEnterprise) {
+      return (
+        <div
+          className={`rounded-t-xl border border-black/10 bg-deep text-on-deep shadow-2xl ${className}`}
+        >
+          <div className="border-b border-on-deep/10 px-4 py-2.5 text-[0.7rem] font-medium uppercase tracking-wider text-on-deep/60">
+            Programme outcomes
           </div>
-
-          <h3 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink transition-colors group-hover:text-cobalt md:text-[2rem]">
-            {work.title}
-          </h3>
-
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink/65">
-            {work.oneLiner}
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-x-7 gap-y-3 border-t border-ink/10 pt-4">
-            {work.metrics.slice(0, 2).map((metric) => (
-              <div key={metric.label}>
-                <div className="font-display text-xl font-bold leading-none tracking-[-0.02em] text-lime">
-                  {metric.value}
+          <div className="grid grid-cols-2 gap-px bg-on-deep/10">
+            {[
+              ["80%", "Less manual effort"],
+              ["5d → 8h", "Turnaround time"],
+              ["60%", "Fewer manual errors"],
+              ["100+", "Systems covered"],
+            ].map(([value, label]) => (
+              <div key={label} className="bg-deep px-4 py-4">
+                <div className="text-xl font-bold leading-none text-on-deep">
+                  {value}
                 </div>
-                <div className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/45">
-                  {metric.label}
+                <div className="mt-1.5 text-[0.7rem] leading-snug text-on-deep/65">
+                  {label}
                 </div>
               </div>
             ))}
           </div>
-
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
-            <div className="flex flex-wrap gap-1.5">
-              {work.tags.slice(0, 3).map((tag) => (
-                <span
-                  key={tag}
-                  className="border border-ink/12 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink/50"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink transition-colors group-hover:text-cobalt">
-              Case study
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-            </span>
-          </div>
         </div>
-      </Link>
+      );
+    }
+
+    return (
+      <div
+        className={`overflow-hidden rounded-t-xl border border-black/10 bg-surface-2 shadow-2xl ${className}`}
+      >
+        <div className="relative aspect-[10/7] w-full">
+          <Image
+            src={work.cover as string}
+            alt={work.coverAlt ?? work.title}
+            fill
+            sizes="(min-width: 640px) 452px, 100vw"
+            className="object-cover object-top"
+          />
+        </div>
+      </div>
     );
-  }
+  };
 
   return (
     <Link
       href={`/work/${work.slug}`}
-      className="card-lift group relative grid h-full gap-6 overflow-hidden border border-ink/12 bg-surface/60 p-4 hover:bg-surface md:grid-cols-12 md:gap-8 md:p-6"
+      aria-label={`${work.title} — read case study`}
+      className="group mb-3 block sm:mb-8 last:mb-0"
     >
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cobalt to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
-      <div className="flex flex-col md:col-span-7">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em]">
-          <span className="font-medium text-cobalt">
-            {pad(index)} / {work.kicker}
-          </span>
-          <span className="shrink-0 text-ink/45">
-            {work.anonymised ? "Client unnamed" : work.status}
-          </span>
+      <section className="relative max-w-[42rem] rounded-lg border border-black/10 bg-surface shadow-lg transition-colors duration-300 hover:bg-surface-2 sm:h-[20rem] sm:pr-8 sm:group-even:pl-8">
+        {/* Mobile visual */}
+        <div className="p-4 pb-0 sm:hidden">
+          <Visual />
         </div>
 
-        <h3 className="mt-5 font-display text-3xl font-extrabold leading-[0.95] tracking-[-0.035em] text-ink transition-colors group-hover:text-cobalt md:text-[2.55rem]">
-          {work.title}
-        </h3>
-
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/65 md:text-base">
-          {work.oneLiner}
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-ink/10 pt-4">
-          {work.metrics.slice(0, 2).map((metric) => (
-            <div key={metric.label}>
-              <div className="font-display text-2xl font-bold leading-none tracking-[-0.02em] text-ink">
-                {metric.value}
-              </div>
-              <div className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/45">
-                {metric.label}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
-          <div className="flex flex-wrap gap-1.5">
-            {work.tags.slice(0, 3).map((tag) => (
-              <span
+        <div className="flex h-full flex-col px-5 pb-7 pt-4 sm:max-w-[50%] sm:pl-10 sm:pr-2 sm:pt-10 sm:group-even:ml-[18rem]">
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="text-2xl font-semibold leading-snug text-ink">
+              {work.title}
+            </h3>
+            <ArrowUpRight className="mt-1.5 h-5 w-5 shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+          </div>
+          <p className="mt-2 leading-relaxed text-ink/70 sm:line-clamp-4">
+            {work.oneLiner}
+          </p>
+          <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-ink/80 underline decoration-ink/25 underline-offset-4">
+            {compact ? "Read case study" : `Case study ${pad(index)}`}
+          </span>
+          <ul className="mt-auto flex flex-wrap gap-2 pt-4">
+            {work.tags.slice(0, 4).map((tag) => (
+              <li
                 key={tag}
-                className="border border-ink/12 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink/50"
+                className="rounded-full bg-ink/75 px-3 py-1 text-[0.7rem] uppercase tracking-wider text-paper"
               >
                 {tag}
-              </span>
+              </li>
             ))}
-          </div>
-          <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink transition-colors group-hover:text-cobalt">
-            Read case study
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-          </span>
+          </ul>
         </div>
-      </div>
 
-      <div className="md:col-span-5">
-        {isEnterprise ? (
-          <EnterprisePanel className="h-full" />
-        ) : (
-          <BrowserFrame
-            src={work.cover as string}
-            alt={work.coverAlt ?? work.title}
-            url={work.coverUrl ?? "live product"}
-            sizes="(min-width: 768px) 38vw, 100vw"
-          />
-        )}
-      </div>
+        {/* Floating screenshot on desktop, alternating sides */}
+        <div className="absolute -right-40 top-8 hidden w-[28.25rem] transition duration-300 group-hover:-translate-x-3 group-hover:translate-y-3 group-hover:-rotate-2 group-hover:scale-[1.04] sm:block sm:group-even:right-[initial] sm:group-even:-left-40 sm:group-even:group-hover:translate-x-3 sm:group-even:group-hover:translate-y-3 sm:group-even:group-hover:rotate-2">
+          <Visual />
+        </div>
+      </section>
     </Link>
   );
 }

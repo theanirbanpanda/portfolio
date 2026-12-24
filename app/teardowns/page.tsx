@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { TeardownCard } from "@/components/teardown-card";
 import { TeardownExplorer } from "@/components/teardown-explorer";
-import { Container, LiveDot, SectionHead } from "@/components/ui";
+import { SectionHead } from "@/components/ui";
 import { getAllTeardowns, toTeardownCard } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -47,163 +46,115 @@ export default function TeardownsIndexPage() {
 
   return (
     <>
-      <section className="hero-grid relative overflow-hidden border-b border-ink/12">
-        <div
-          aria-hidden="true"
-          className="glow-orb pointer-events-none absolute -right-40 -top-48 h-[540px] w-[540px] opacity-60"
-        />
-        <Container className="relative pb-12 pt-12 md:pb-16 md:pt-16">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
-            <span>↳ Product teardowns</span>
-            <span className="flex items-center gap-2 text-cobalt">
-              <LiveDot /> {String(teardowns.length).padStart(2, "0")} teardowns
-              · {String(opportunityCount).padStart(2, "0")} opportunities · 2026
+      <section className="mb-12 max-w-[48rem] text-center">
+        <h1 className="text-3xl font-medium capitalize sm:text-4xl">
+          Product teardowns
+        </h1>
+        <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted">
+          I take products people already use, explain why they work, find where
+          trust leaks, and design the smallest next bet — with the metric and
+          guardrails I would use to judge it. Two-minute reads, not hot takes.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs uppercase tracking-wider text-muted">
+          {[
+            `${String(teardowns.length).padStart(2, "0")} teardowns`,
+            `${String(opportunityCount).padStart(2, "0")} opportunities`,
+            "Snapshot",
+            "The wedge",
+            "North star",
+            "Guardrails",
+          ].map((item) => (
+            <span
+              key={item}
+              className="rounded-full border border-ink/10 bg-surface px-3 py-1.5 shadow-sm"
+            >
+              {item}
             </span>
-          </div>
-          <h1 className="reveal mt-7 max-w-5xl font-display text-[clamp(2.7rem,6.4vw,5.8rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-ink">
-            Teardowns that end in{" "}
-            <span className="text-cobalt">a decision.</span>
-          </h1>
-          <p className="reveal mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
-            I take products people already use, explain why they work, find
-            where trust leaks, and design the smallest next bet — with the
-            metric and guardrails I would use to judge it. Two-minute reads, not
-            hot takes.
-          </p>
-          <div className="reveal mt-8 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/55">
-            {["Snapshot", "3 opportunities", "The wedge", "North star", "Guardrails"].map(
-              (item) => (
-                <span
-                  key={item}
-                  className="border border-ink/15 bg-surface/50 px-2.5 py-1.5"
-                >
-                  {item}
-                </span>
-              ),
-            )}
-          </div>
-        </Container>
+          ))}
+        </div>
       </section>
 
-      <section>
-        <Container className="py-14 md:py-20">
-          <Reveal>
-            <SectionHead
-              index="01"
-              label="Teardown explorer"
-              title="Pick a product. See the wedge."
-              intro="Switch between teardowns to compare the verdict, snapshot and first opportunity — each one opens into a full read."
-            />
-          </Reveal>
-          <Reveal delay={80}>
-            <TeardownExplorer
-              items={teardowns.map((item) => ({
-                slug: item.slug,
-                product: item.product,
-                category: item.category,
-                title: item.title,
-                verdict: item.verdict,
-                diagram: item.diagram,
-                tags: item.tags,
-                snapshot: item.snapshot,
-                opportunities: item.opportunities,
-              }))}
-            />
-          </Reveal>
-        </Container>
+      <section className="mb-24 w-full max-w-[48rem]">
+        <Reveal>
+          <TeardownExplorer
+            items={teardowns.map((item) => ({
+              slug: item.slug,
+              product: item.product,
+              category: item.category,
+              title: item.title,
+              verdict: item.verdict,
+              diagram: item.diagram,
+              tags: item.tags,
+              snapshot: item.snapshot,
+              opportunities: item.opportunities,
+            }))}
+          />
+        </Reveal>
       </section>
 
-      <section className="border-y border-ink/10 bg-surface/30">
-        <Container className="py-14 md:py-20">
-          <Reveal>
-            <SectionHead
-              index="02"
-              label="How I tear down"
-              title="Same spine every time."
-              intro="A teardown is product judgment made visible. The format stays fixed so the thinking is easy to compare across products."
-            />
-          </Reveal>
-          <div className="grid gap-px border border-ink/12 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
-            {method.map((step, index) => (
-              <Reveal key={step.n} delay={index * 70} className="bg-surface">
-                <div className="h-full p-5 md:p-6">
-                  <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-cobalt">
-                    <span>{step.n}</span>
-                    <span className="h-px w-6 bg-cobalt/40" />
-                  </div>
-                  <h3 className="mt-4 font-display text-xl font-bold tracking-[-0.02em] text-ink md:text-2xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink/65">
-                    {step.body}
-                  </p>
+      <section className="mb-24 w-full max-w-[48rem]">
+        <SectionHead
+          label="How I tear down"
+          title="Same spine every time."
+          intro="A teardown is product judgment made visible. The format stays fixed so the thinking is easy to compare across products."
+        />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {method.map((step, index) => (
+            <Reveal key={step.n} delay={index * 70}>
+              <div className="h-full rounded-xl border border-ink/10 bg-surface p-5 shadow-sm">
+                <div className="text-xs font-semibold tracking-wider text-cobalt">
+                  {step.n}
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
+                <h3 className="mt-2 text-lg font-semibold text-ink">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {step.body}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
-      <section>
-        <Container className="py-14 md:py-20">
-          <Reveal>
-            <SectionHead
-              index="03"
-              label="All teardowns"
-              title="Read the full teardowns."
-              intro="Each one ends with the wedge I would ship and how I would know whether it worked."
-            />
-          </Reveal>
-          <div className="grid gap-5 md:grid-cols-3">
-            {cards.map((teardown, index) => (
-              <Reveal key={teardown.slug} delay={index * 80}>
-                <TeardownCard teardown={teardown} index={index + 1} />
-              </Reveal>
-            ))}
-          </div>
+      <section className="mb-24 w-full max-w-[48rem]">
+        <SectionHead
+          label="All teardowns"
+          title="Read the full teardowns."
+          intro="Each one ends with the wedge I would ship and how I would know whether it worked."
+        />
+        <div className="grid gap-3 md:grid-cols-3">
+          {cards.map((teardown, index) => (
+            <Reveal key={teardown.slug} delay={index * 80}>
+              <TeardownCard teardown={teardown} index={index + 1} />
+            </Reveal>
+          ))}
+        </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-ink/12 pt-8">
-            <div>
-              <p className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-                Want this lens on your product?
-              </p>
-              <p className="mt-1.5 max-w-xl leading-relaxed text-ink/65">
-                The same thinking sits behind every case study — problem, wedge,
-                metric and guardrails.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-5">
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2 bg-cobalt-deep px-5 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-lime hover:text-[#07090b]"
-              >
-                Read the case studies <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-              <a
-                href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:text-cobalt"
-              >
-                Email me <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <div className="border-t border-ink/10 bg-lime text-[#07090b]">
-        <Container className="flex flex-wrap items-center justify-between gap-4 py-5">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em]">
-            Teardown discipline: evidence over opinion · one wedge at a time ·
-            metric before roadmap
+        <div className="mt-12 rounded-2xl border border-ink/10 bg-surface p-6 text-center shadow-sm">
+          <p className="text-2xl font-semibold text-ink">
+            Want this lens on your product?
           </p>
-          <Link
-            href="/work"
-            className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] underline decoration-[#07090b]/35 underline-offset-4"
-          >
-            See it shipped →
-          </Link>
-        </Container>
-      </div>
+          <p className="mx-auto mt-2 max-w-xl leading-relaxed text-muted">
+            The same thinking sits behind every case study — problem, wedge,
+            metric and guardrails.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper shadow-sm transition-all hover:scale-105 hover:bg-ink/90"
+            >
+              Read the case studies
+            </Link>
+            <a
+              href={`mailto:${site.email}`}
+              className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface px-5 py-3 text-sm font-medium text-ink shadow-sm transition-all hover:scale-105 hover:bg-surface-2"
+            >
+              Email me
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

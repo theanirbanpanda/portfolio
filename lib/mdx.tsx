@@ -16,31 +16,31 @@ const components: MDXComponents = {
   h2: (props) => (
     <h2
       {...props}
-      className="mt-14 scroll-mt-28 border-t border-ink/12 pt-7 font-display text-[clamp(1.7rem,3vw,2.35rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ink first:mt-0"
+      className="mt-12 scroll-mt-28 border-t border-ink/10 pt-8 text-2xl font-semibold leading-tight text-ink first:mt-0 first:border-t-0 first:pt-0"
     />
   ),
   h3: (props) => (
     <h3
       {...props}
-      className="mt-9 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-ink md:text-2xl"
+      className="mt-8 text-xl font-semibold leading-tight text-ink"
     />
   ),
   p: (props) => (
     <p
       {...props}
-      className="mt-5 text-[1.0625rem] leading-[1.78] text-ink/75 md:text-[1.09rem]"
+      className="mt-4 text-base leading-8 text-ink/80 md:text-[1.05rem]"
     />
   ),
   ul: (props) => (
-    <ul {...props} className="mt-5 space-y-2.5 pl-0" />
+    <ul {...props} className="mt-4 space-y-3 pl-0" />
   ),
   ol: (props) => (
-    <ol {...props} className="mt-5 list-decimal space-y-2.5 pl-5 marker:font-mono marker:text-sm marker:text-cobalt" />
+    <ol {...props} className="mt-4 list-decimal space-y-3 pl-5 marker:text-sm marker:font-medium marker:text-cobalt" />
   ),
   li: (props) => (
     <li
       {...props}
-      className="relative pl-5 text-[1.0625rem] leading-[1.72] text-ink/75 before:absolute before:left-0 before:top-[0.72em] before:h-[5px] before:w-[5px] before:bg-cobalt [ol_&]:pl-0 [ol_&]:before:hidden"
+      className="relative pl-5 text-base leading-8 text-ink/80 before:absolute before:left-0 before:top-[0.95em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-cobalt [ol_&]:pl-0 [ol_&]:before:hidden"
     />
   ),
   strong: (props) => <strong {...props} className="font-semibold text-ink" />,
@@ -51,7 +51,7 @@ const components: MDXComponents = {
       {...rest}
       target={isExternal(href) ? "_blank" : undefined}
       rel={isExternal(href) ? "noreferrer noopener" : undefined}
-      className="font-medium text-cobalt underline decoration-cobalt/35 decoration-1 underline-offset-[3px] transition-colors hover:decoration-cobalt"
+      className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink hover:text-cobalt"
     >
       {children}
     </a>
@@ -59,32 +59,32 @@ const components: MDXComponents = {
   blockquote: (props) => (
     <blockquote
       {...props}
-      className="my-9 border-l-2 border-lime bg-surface py-6 pl-6 pr-6 font-display text-[1.35rem] font-medium leading-[1.35] tracking-[-0.015em] text-ink md:pl-8 md:text-[1.55rem] [&>p]:m-0 [&>p]:text-inherit [&>p]:leading-[inherit] [&>p]:font-[inherit] [&>p]:tracking-[inherit]"
+      className="my-8 rounded-xl border-l-4 border-cobalt bg-surface px-5 py-4 text-lg font-medium leading-relaxed text-ink shadow-sm [&>p]:m-0 [&>p]:text-inherit [&>p]:leading-[inherit] [&>p]:font-[inherit]"
     />
   ),
-  hr: (props) => <hr {...props} className="my-12 border-ink/12" />,
+  hr: (props) => <hr {...props} className="my-10 border-ink/10" />,
   table: (props) => (
-    <div className="my-8 overflow-x-auto border border-ink/12 bg-surface">
+    <div className="my-8 overflow-x-auto rounded-xl border border-ink/10 bg-surface shadow-sm">
       <table {...props} className="w-full border-collapse text-left text-sm md:text-[0.95rem]" />
     </div>
   ),
-  thead: (props) => <thead {...props} className="border-b border-ink/15 bg-surface-2" />,
+  thead: (props) => <thead {...props} className="border-b border-ink/10 bg-surface-2" />,
   th: (props) => (
     <th
       {...props}
-      className="px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-cobalt"
+      className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-cobalt"
     />
   ),
   td: (props) => (
     <td
       {...props}
-      className="border-t border-ink/10 px-4 py-3 align-top leading-relaxed text-ink/70 first:font-medium first:text-ink"
+      className="border-t border-ink/10 px-4 py-3 align-top leading-relaxed text-ink/75 first:font-medium first:text-ink"
     />
   ),
   code: (props) => (
     <code
       {...props}
-      className="border border-ink/12 bg-surface px-1.5 py-0.5 font-mono text-[0.88em] text-lime"
+      className="rounded-md border border-ink/10 bg-surface px-1.5 py-0.5 text-[0.88em] text-cobalt"
     />
   ),
 };

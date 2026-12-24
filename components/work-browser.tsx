@@ -18,10 +18,10 @@ export function WorkBrowser({ studies }: { studies: WorkCardData[] }) {
       : studies.filter((study) => study.themes.includes(active));
 
   return (
-    <div>
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="w-full">
+      <div className="flex flex-col items-center gap-4">
         <div
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center justify-center gap-2"
           role="group"
           aria-label="Filter case studies by theme"
         >
@@ -37,27 +37,27 @@ export function WorkBrowser({ studies }: { studies: WorkCardData[] }) {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setActive(filter)}
-                className={`inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-all ${
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                   selected
-                    ? "border-cobalt bg-cobalt-deep text-white shadow-[0_0_34px_-14px_var(--cobalt)]"
-                    : "border-ink/15 text-ink/60 hover:border-cobalt/50 hover:text-ink"
+                    ? "border-ink bg-ink text-paper shadow-sm"
+                    : "border-ink/10 bg-surface text-muted shadow-sm hover:text-ink"
                 }`}
               >
                 {filter}
-                <span className={selected ? "text-lime" : "text-ink/35"}>
+                <span className={selected ? "opacity-70" : "opacity-50"}>
                   {String(count).padStart(2, "0")}
                 </span>
               </button>
             );
           })}
         </div>
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/40">
+        <p className="text-xs text-muted">
           Showing {String(visible.length).padStart(2, "0")} of{" "}
           {String(studies.length).padStart(2, "0")}
         </p>
       </div>
 
-      <div className="mt-8 grid gap-5" aria-live="polite">
+      <div className="mt-8" aria-live="polite">
         {visible.map((study) => (
           <WorkCard
             key={study.slug}
