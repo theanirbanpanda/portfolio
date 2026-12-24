@@ -148,29 +148,33 @@ export default function HomePage() {
 
       <div className="my-20 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
 
-      {/* ───────────────────────── Projects ───────────────────────── */}
+      {/* ───────────────────────── Product improvement ───────────────────────── */}
       <section
-        id="projects"
-        className="mb-28 w-full max-w-[42rem] scroll-mt-28"
+        id="teardowns"
+        className="mb-28 w-full max-w-[48rem] scroll-mt-28"
       >
         <h2 className="mb-2 text-center text-3xl font-medium capitalize">
-          My projects
+          Product improvement
         </h2>
-        <p className="mb-8 text-center text-muted">
-          Click on a project to read the case study.
+        <p className="mx-auto mb-8 max-w-xl text-center text-muted">
+          Product judgment made visible — what works, where trust leaks, and the
+          smallest next bet, with the metric to judge it by.
         </p>
-        <div>
-          {work.map((item, index) => (
-            <WorkCard key={item.slug} work={item} index={index + 1} compact />
+        <div className="grid gap-3 md:grid-cols-3">
+          {teardowns.map((teardown, index) => (
+            <TeardownCard
+              key={teardown.slug}
+              teardown={teardown}
+              index={index + 1}
+            />
           ))}
         </div>
-        <p className="mt-2 text-center text-sm text-muted">
-          Want the full index with filters?{" "}
+        <p className="mt-6 text-center text-sm text-muted">
           <Link
-            href="/work"
+            href="/teardowns"
             className="font-medium text-ink underline underline-offset-4 hover:text-cobalt"
           >
-            See all case studies
+            Browse all teardowns
           </Link>
         </p>
       </section>
@@ -233,33 +237,29 @@ export default function HomePage() {
 
       <div className="my-20 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
 
-      {/* ───────────────────────── Teardowns ───────────────────────── */}
+      {/* ───────────────────────── Projects ───────────────────────── */}
       <section
-        id="teardowns"
-        className="mb-28 w-full max-w-[48rem] scroll-mt-28"
+        id="projects"
+        className="mb-28 w-full max-w-[42rem] scroll-mt-28"
       >
         <h2 className="mb-2 text-center text-3xl font-medium capitalize">
-          Product teardowns
+          My projects
         </h2>
-        <p className="mx-auto mb-8 max-w-xl text-center text-muted">
-          Product judgment made visible — what works, where trust leaks, and the
-          smallest next bet, with the metric to judge it by.
+        <p className="mb-8 text-center text-muted">
+          Click on a project to read the case study.
         </p>
-        <div className="grid gap-3 md:grid-cols-3">
-          {teardowns.map((teardown, index) => (
-            <TeardownCard
-              key={teardown.slug}
-              teardown={teardown}
-              index={index + 1}
-            />
+        <div>
+          {work.map((item, index) => (
+            <WorkCard key={item.slug} work={item} index={index + 1} compact />
           ))}
         </div>
-        <p className="mt-6 text-center text-sm text-muted">
+        <p className="mt-2 text-center text-sm text-muted">
+          Want the full index with filters?{" "}
           <Link
-            href="/teardowns"
+            href="/work"
             className="font-medium text-ink underline underline-offset-4 hover:text-cobalt"
           >
-            Browse all teardowns
+            See all case studies
           </Link>
         </p>
       </section>
