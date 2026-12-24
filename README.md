@@ -56,7 +56,7 @@ so the page reads as a sequence of statements rather than a stack of cards.
 npm install
 npm run dev        # http://localhost:3100 (port 3000 is reserved for NiveshLens)
 npm run build      # static export into out/
-npm run start      # serve the production build on http://localhost:3100
+npm run start      # serve the static export from out/ at http://localhost:3100
 npm run typecheck  # tsc --noEmit
 ```
 
