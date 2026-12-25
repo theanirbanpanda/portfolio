@@ -149,14 +149,13 @@ export default async function ProjectPage({ params }: Params) {
             />
           </div>
 
-          {/* TL;DR + metrics */}
+          {/* Summary + metrics */}
           <section
-            id="tldr"
+            id="summary"
             className="scroll-mt-28 border-b border-ink/10 py-12 md:py-16"
           >
-            <p className="mono-label text-center text-cobalt">TL;DR</p>
-            <h2 className="mt-2 text-center text-3xl font-medium capitalize">
-              The short version.
+            <h2 className="text-center text-3xl font-medium capitalize">
+              Summary
             </h2>
             <ol className="mx-auto mt-8 max-w-2xl space-y-5">
               {work.tldr.map((line, index) => (

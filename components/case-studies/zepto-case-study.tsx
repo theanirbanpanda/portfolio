@@ -186,7 +186,7 @@ export function ZeptoCaseStudy({
 
       <div className="mt-8 rounded-2xl border-y border-r border-ink/10 border-l-4 border-l-cobalt bg-surface p-5 text-left shadow-lg md:p-6">
         <p className="text-sm leading-7 text-ink/80 md:text-base md:leading-8">
-          <strong className="font-semibold text-ink">TL;DR:</strong> Zepto
+          <strong className="font-semibold text-ink">Summary:</strong> Zepto
           fixed hidden-fee backlash in late 2025 and launched Zap in early 2026
           to cut resolution time 75%, but 2026 Play Store reviews show loyal
           daily buyers churning over spoiled groceries, broken photo-upload

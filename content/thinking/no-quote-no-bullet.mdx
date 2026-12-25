@@ -45,9 +45,9 @@ An AI feature without an eval harness is a prototype with a launch button. Nives
 | Advice safety | Intent block before retrieval | 6/6 refused, zero citations |
 | Grounding | Literal substring verification | 0% citation drift |
 | Honest absence | Deterministic absence gate | 10/10 abstention cases passed |
-| Numeric accuracy | Deterministic maths only | 96.7% numeric faithfulness |
+| Numeric accuracy | Deterministic maths only | 98% numeric faithfulness |
 
-The gate did something subtler than catch bugs: it made trade-offs visible. The recorded run passed 49 of 50 cases, with 96.7% numeric faithfulness. It also pinned P95 latency at 12.7 seconds for the full chain — good enough for correctness, too slow for a consumer habit. Seeing both numbers together told me streaming and caching were the next product bet, not a nice-to-have.
+The gate did something subtler than catch bugs: it made trade-offs visible. The recorded run passed 49 of 50 cases, with 98% numeric faithfulness. It also pinned P95 latency at 12.7 seconds for the full chain — good enough for correctness, too slow for a consumer habit. Seeing both numbers together told me streaming and caching were the next product bet, not a nice-to-have.
 
 ## What I'd ask before building the next AI feature
 

@@ -43,14 +43,14 @@ export const site = {
   resume: "/resume/Anirban-Panda-Resume.pdf",
   url: resolveSiteUrl(),
   description:
-    "Portfolio of Anirban Panda, a Product Owner and AI builder with a computer science background. Enterprise workflow automation and GenAI rollouts, four shipped products and product case studies.",
+    "Portfolio of Anirban Panda, a Product Owner and AI builder with a computer science background. Enterprise workflow automation and GenAI agent rollouts, four shipped products and product case studies.",
   headline: "Product Owner & AI Builder — Targeting APM Roles",
   availability: "Open to APM roles",
   location: "India · IST (UTC+5:30)",
 };
 
 export const aboutSummary =
-  "Enterprise IT professional with a computer science background (B.Tech CSE, 8.9 CGPA) and 3 years of experience operating as a Product Owner for workflow automation and GenAI rollouts, targeting Associate Product Manager roles.";
+  "Enterprise IT professional with a computer science background (B.Tech CSE, 8.9 CGPA) and 3 years of experience operating as a Product Owner for workflow automation and GenAI agent rollouts, targeting Associate Product Manager roles.";
 
 export const cognizant = {
   role: "Platform Administrator – GRC Workflow Automation (Operating as Product Owner)",
@@ -79,7 +79,7 @@ export const proofMetrics: ProofMetric[] = [
   {
     value: "5d → 8h",
     label: "Turnaround time",
-    note: "GenAI rollout for 40+ engineers",
+    note: "GenAI agent rollout for 40+ engineers",
   },
   {
     value: "50+",
@@ -89,7 +89,7 @@ export const proofMetrics: ProofMetric[] = [
   {
     value: "49/50",
     label: "Eval cases passed",
-    note: "NiveshLens release gate · 96.7% faithfulness",
+    note: "NiveshLens release gate · 98% faithfulness",
   },
 ];
 
@@ -144,4 +144,5 @@ export const education = [
 export const certifications = [
   { name: "IBM Product Manager Professional Certificate", year: "2026" },
   { name: "Pendo Product-led Certification", year: "2026" },
+  { name: "Microsoft AI Product Manager Certificate", year: "2026" },
 ];

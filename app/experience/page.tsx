@@ -7,7 +7,7 @@ import { cognizant, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Anirban Panda's experience: Platform Administrator – GRC Workflow Automation (Operating as Product Owner) at Cognizant Technology Solutions, owning automation and GenAI rollouts across 100+ systems.",
+    "Anirban Panda's experience: Platform Administrator – GRC Workflow Automation (Operating as Product Owner) at Cognizant Technology Solutions, owning automation and GenAI agent rollouts across 100+ systems.",
 };
 
 export default function ExperiencePage() {
@@ -20,7 +20,7 @@ export default function ExperiencePage() {
         </h1>
         <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted">
           Three years operating as a Product Owner for workflow automation and
-          GenAI rollouts at {cognizant.org}.
+          GenAI agent rollouts at {cognizant.org}.
         </p>
       </section>
 

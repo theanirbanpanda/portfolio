@@ -49,7 +49,7 @@ export function ProjectCard({
         </p>
 
         <div className="mt-auto flex flex-wrap gap-2 pt-4">
-          {project.tags.slice(0, 3).map((tag) => (
+          {project.tags.map((tag) => (
             <span
               key={tag}
               className="rounded-full bg-black/70 px-3 py-1 text-[0.65rem] uppercase tracking-wider text-white/70"

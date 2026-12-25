@@ -206,7 +206,7 @@ export function GrowwCaseStudy({
 
       <div className="mt-8 rounded-2xl border-y border-r border-ink/10 border-l-4 border-l-cobalt bg-surface p-5 text-left shadow-lg md:p-6">
         <p className="text-sm leading-7 text-ink/80 md:text-base md:leading-8">
-          <strong className="font-semibold text-ink">The short version:</strong>{" "}
+          <strong className="font-semibold text-ink">Summary:</strong>{" "}
           Groww is India’s #1 retail onboarding engine—capturing{" "}
           <strong className="font-semibold text-ink">
             43% of all new SIPs

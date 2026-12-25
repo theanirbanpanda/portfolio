@@ -105,7 +105,7 @@ export default function HomePage() {
         </h2>
         <p className="mx-auto mb-8 max-w-xl text-center text-muted">
           Owning the product lifecycle for enterprise workflow automation and
-          GenAI rollouts at Cognizant Technology Solutions.
+          GenAI agent rollouts at Cognizant Technology Solutions.
         </p>
         <ExperienceBlock showProof />
         <p className="mt-6 text-center text-sm text-muted">

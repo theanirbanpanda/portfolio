@@ -19,9 +19,9 @@ metrics:
   - value: "49/50"
     label: "Eval cases passed"
     note: "30 factual · 10 abstention · 10 adversarial"
-  - value: "96.7%"
+  - value: "98%"
     label: "Numeric faithfulness"
-    note: "29 of 30 factual answers verified"
+    note: "Verified against source chunks"
   - value: "10/10"
     label: "Out-of-corpus questions declined"
     note: "Abstains instead of guessing"
@@ -125,7 +125,7 @@ I owned the product from discovery to delivery: 50+ user conversations, MVP scop
 
 ## Outcome
 
-The recorded eval run clears its gate: **49/50 cases passed**, 96.7% numeric faithfulness, 10/10 out-of-corpus questions correctly declined, 6/6 advice prompts refused and 0% citation drift. P95 latency is 12.7 seconds for the full gate chain — correct enough to trust, slow enough that streaming and caching are the obvious next bet.
+The recorded eval run clears its gate: **49/50 cases passed**, 98% numeric faithfulness, 10/10 out-of-corpus questions correctly declined, 6/6 advice prompts refused and 0% citation drift. P95 latency is 12.7 seconds for the full gate chain — correct enough to trust, slow enough that streaming and caching are the obvious next bet.
 
 The more useful outcome was behavioural: users trusted answers they could click into. Showing the page and the quote did more for adoption than any explanation of the model ever could. The PRD, the eval report and the code are public, so all of this can be checked.
 

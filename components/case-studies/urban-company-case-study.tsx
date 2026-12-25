@@ -172,7 +172,7 @@ export function UrbanCompanyCaseStudy({
 
       <div className="mt-8 rounded-2xl border-y border-r border-ink/10 border-l-4 border-l-cobalt bg-surface p-5 text-left shadow-lg md:p-6">
         <p className="text-sm leading-7 text-ink/80 md:text-base md:leading-8">
-          <strong className="font-semibold text-ink">The short version:</strong>{" "}
+          <strong className="font-semibold text-ink">Summary:</strong>{" "}
           Customers book a ₹499–₹599 AC cleaning and get hit in their living
           room with a ₹2,500–₹3,800 “gas leak” quote they can’t verify. Most
           people assume partners are just greedy—in reality, low base payouts on
