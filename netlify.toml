@@ -17,7 +17,7 @@
 #   2. Netlify CONTEXT / DEPLOY_PRIME_URL (deploy previews)
 #   3. Netlify URL (production)
 #   4. Vercel production URL
-#   5. http://localhost:3100 (port 3000 is reserved for NiveshLens)
+#   5. http://localhost:3310 (ports 3000 and 3100 are used by other projects)
 #
 # Response headers live in public/_headers so they ship inside out/ with every
 # deploy method.

@@ -9,6 +9,7 @@ import {
   ArrowRight,
   GitHubIcon,
   LinkedInIcon,
+  MailIcon,
 } from "@/components/icons";
 import { ButtonLink } from "@/components/ui";
 import { getAllCaseStudies, getAllProjects } from "@/lib/content";
@@ -79,6 +80,14 @@ export default function HomePage() {
               className="flex items-center gap-2 rounded-full border border-ink/10 bg-surface p-4 text-ink/70 shadow-sm transition hover:scale-[1.15] hover:text-ink"
             >
               <GitHubIcon className="h-5 w-5" />
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              aria-label="Email"
+              title="Email"
+              className="flex items-center gap-2 rounded-full border border-ink/10 bg-surface p-4 text-ink/70 shadow-sm transition hover:scale-[1.15] hover:text-ink"
+            >
+              <MailIcon className="h-5 w-5" />
             </a>
           </div>
         </div>

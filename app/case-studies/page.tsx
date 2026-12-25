@@ -5,7 +5,7 @@ import { getAllCaseStudies } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "Product case studies by Anirban Panda: Meesho, Urban Company, Swiggy and Zerodha — problem and user evidence, target metric, proposed solution, and ops/backend trade-offs.",
+    "Product case studies by Anirban Panda: Meesho, Urban Company, Zepto and Zerodha — problem and user evidence, target metric, proposed solution, and ops/backend trade-offs.",
 };
 
 export default function CaseStudiesPage() {

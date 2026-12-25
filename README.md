@@ -70,9 +70,9 @@ clean black-on-white export.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3100 (port 3000 is reserved for NiveshLens)
+npm run dev        # http://localhost:3310 (ports 3000 and 3100 are used by other projects)
 npm run build      # static export into out/
-npm run start      # serve the static export from out/ at http://localhost:3100
+npm run start      # serve the static export from out/ at http://localhost:3310
 npm run typecheck  # tsc --noEmit
 ```
 
@@ -318,7 +318,7 @@ NETLIFY_AUTH_TOKEN=... NETLIFY_SITE_ID=24d2b555-8c9d-4d4c-ad35-18de118a1e7b node
 2. Netlify `CONTEXT` / `DEPLOY_PRIME_URL` (per-deploy preview URLs)
 3. Netlify `URL` (production)
 4. Vercel production URL
-5. `http://localhost:3100`
+5. `http://localhost:3310`
 
 If you later attach a custom domain (e.g. `anirbanpanda.com`) in Netlify → Domain management,
 update `NEXT_PUBLIC_SITE_URL` in `.github/workflows/deploy.yml` (and optionally keep the

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CompanyLogo } from "@/components/company-logo";
+import { ContactNote } from "@/components/case-studies/contact-note";
+import { MeeshoCaseStudy } from "@/components/case-studies/meesho-case-study";
+import { UrbanCompanyCaseStudy } from "@/components/case-studies/urban-company-case-study";
+import { ZeptoCaseStudy } from "@/components/case-studies/zepto-case-study";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { Chip, Container } from "@/components/ui";
 import {
@@ -8,7 +13,14 @@ import {
   getCaseStudy,
   pad,
 } from "@/lib/content";
+import { getCompanyLogo } from "@/lib/logos";
 import { Mdx } from "@/lib/mdx";
+import { site } from "@/lib/site";
+
+const NEXT_STUDY_SUMMARIES: Record<string, string> = {
+  zepto: "Post-order trust, retention & AI support",
+  zerodha: "Unified Kite / Coin / Console workflow + interactive prototype",
+};
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -21,19 +33,36 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const study = getCaseStudy(slug);
   if (!study) return {};
 
-  const title = `${study.title} — case study`;
+  const isMeesho = study.slug === "meesho";
+  const isUrbanCompany = study.slug === "urban-company";
+  const isZepto = study.slug === "zepto";
+  const title = isMeesho
+    ? "Fixing Meesho’s Return Trust Loop — case study"
+    : isUrbanCompany
+      ? "Fixing Urban Company’s On-Site Upsell Trust Gap — case study"
+      : isZepto
+        ? "Fixing Zepto’s Post-Order Trust & Retention Leak — case study"
+        : `${study.title} — case study`;
+  const description = isMeesho
+    ? "Upstream mismatch prevention + low-cost async AI verification across Buyers, Valmo, and Sellers."
+    : isUrbanCompany
+      ? "Verified diagnostic proof, a 48-hour quote pause, and fair partner incentives — stopping living-room upsell pressure in appliance repair."
+      : isZepto
+        ? "LTV-tiered trust policies, redesigned spoilage flows, and smarter Zap AI guardrails — protecting ₹5,000/month loyalists from churning over ₹145 disputes."
+        : study.dek;
+
   return {
     title,
-    description: study.dek,
+    description,
     openGraph: {
       type: "article",
       title,
-      description: study.dek,
+      description,
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: study.dek,
+      description,
     },
   };
 }
@@ -43,6 +72,7 @@ export default async function CaseStudyPage({ params }: Params) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
+  const logo = getCompanyLogo(study.slug, study.title);
   const all = getAllCaseStudies();
   const currentIndex = all.findIndex((item) => item.slug === study.slug);
   const next = all[(currentIndex + 1) % all.length];
@@ -66,43 +96,59 @@ export default async function CaseStudyPage({ params }: Params) {
             <span className="text-ink/70">{study.title}</span>
           </nav>
 
-          <header className="mt-8 text-center">
-            <p className="text-sm font-medium text-cobalt">
-              Case study · {study.category}
-            </p>
-            <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-              {study.title}
-            </h1>
-            <p className="mx-auto mt-3 max-w-2xl text-lg font-medium leading-snug text-ink/85">
-              {study.focus}
-            </p>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted">
-              {study.dek}
-            </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
-              {study.tags.map((tag) => (
-                <Chip key={tag}>{tag}</Chip>
-              ))}
+          {study.slug === "meesho" ? (
+            <MeeshoCaseStudy study={study} logo={logo} />
+          ) : study.slug === "urban-company" ? (
+            <UrbanCompanyCaseStudy study={study} logo={logo} />
+          ) : study.slug === "zepto" ? (
+            <ZeptoCaseStudy study={study} logo={logo} />
+          ) : (
+            <>
+              <header className="mt-8 text-center">
+                <div className="flex justify-center">
+                  <CompanyLogo {...logo} size="lg" />
+                </div>
+                <p className="mt-4 text-sm font-medium text-cobalt">
+                  Case study · {study.category}
+                </p>
+                <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
+                  {study.title}
+                </h1>
+                <p className="mx-auto mt-3 max-w-2xl text-lg font-medium leading-snug text-ink/85">
+                  {study.focus}
+                </p>
+                <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted">
+                  {study.dek}
+                </p>
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+                  {study.tags.map((tag) => (
+                    <Chip key={tag}>{tag}</Chip>
+                  ))}
+                </div>
+              </header>
+
+              <div className="mx-auto mt-12 max-w-[46rem]">
+                <Mdx source={study.body} />
+              </div>
+            </>
+          )}
+
+          <div className="mt-12 flex flex-col items-center gap-3 rounded-2xl border border-ink/10 bg-surface p-5 text-center shadow-sm md:p-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+              <Link
+                href="/case-studies"
+                className="inline-flex items-center gap-2 text-sm font-medium text-ink underline underline-offset-4 hover:text-cobalt"
+              >
+                All case studies
+              </Link>
+              <Link
+                href="/#projects"
+                className="inline-flex items-center gap-2 text-sm font-medium text-ink underline underline-offset-4 hover:text-cobalt"
+              >
+                See my projects <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-          </header>
-
-          <div className="mx-auto mt-12 max-w-[46rem]">
-            <Mdx source={study.body} />
-          </div>
-
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-2xl border border-ink/10 bg-surface p-5 text-center shadow-sm md:p-6">
-            <Link
-              href="/case-studies"
-              className="inline-flex items-center gap-2 text-sm font-medium text-ink underline underline-offset-4 hover:text-cobalt"
-            >
-              All case studies
-            </Link>
-            <Link
-              href="/#projects"
-              className="inline-flex items-center gap-2 text-sm font-medium text-ink underline underline-offset-4 hover:text-cobalt"
-            >
-              See my projects <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+            <ContactNote email={site.email} linkedin={site.linkedin} />
           </div>
         </Container>
       </article>
@@ -120,7 +166,7 @@ export default async function CaseStudyPage({ params }: Params) {
               <ArrowRight className="h-6 w-6 text-ink transition-transform group-hover:translate-x-1 group-hover:text-cobalt" />
             </div>
             <p className="mx-auto mt-3 max-w-xl leading-relaxed text-muted">
-              {next.focus}
+              {NEXT_STUDY_SUMMARIES[next.slug] ?? next.focus}
             </p>
           </Link>
         </section>

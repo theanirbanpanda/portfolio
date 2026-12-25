@@ -8,7 +8,7 @@ function stripTrailingSlash(value: string): string {
  * 2. Netlify deploy previews (per-deploy URL so previews don't claim production)
  * 3. Netlify production builds (netlify.toml supplies `URL` automatically)
  * 4. Vercel production builds
- * 5. Local development on port 3100 (3000 is reserved for NiveshLens)
+ * 5. Local development on port 3310 (3000 and 3100 are used by other projects)
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
@@ -29,7 +29,7 @@ function resolveSiteUrl(): string {
     process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
   if (vercel) return `https://${stripTrailingSlash(vercel)}`;
 
-  return "http://localhost:3100";
+  return "http://localhost:3310";
 }
 
 export const site = {

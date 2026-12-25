@@ -4,9 +4,9 @@
   "private": true,
   "description": "Anirban Panda — Product Manager portfolio. Case studies, product thinking, and shipped proof.",
   "scripts": {
-    "dev": "next dev -p 3100",
+    "dev": "next dev -p 3310",
     "build": "next build",
-    "start": "npx --yes serve@14 out -l 3100",
+    "start": "npx --yes serve@14 out -l 3310",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
