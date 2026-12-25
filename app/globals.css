@@ -135,6 +135,16 @@
   }
 }
 
+/* Netlify injects a "Powered by Netlify" HUD iframe on published free-tier
+   sites. Hide that injected overlay so it never covers the portfolio chrome. */
+#nl-badge-frame,
+#nl-hud-frame,
+iframe[title="Powered by Netlify"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 /* The reference's two blurred blobs. In dark mode they are warm rose
    (#946263) on the right and purple (#676394) on the left. */
 .blob-a {
