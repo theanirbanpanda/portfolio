@@ -146,15 +146,15 @@ export default async function ThinkingPage({ params }: Params) {
                     Anirban Panda
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink/65">
-                    Product manager, CS background. I work in the problem and
-                    ship the solution.
+                    Product Owner &amp; AI builder, CS background. I work in the
+                    problem and ship the solution.
                   </p>
                   <div className="mt-4 flex flex-col gap-2">
-                    <ButtonLink href="/work" variant="cobalt">
+                    <ButtonLink href="/case-studies" variant="cobalt">
                       See the case studies <ArrowRight className="h-3.5 w-3.5" />
                     </ButtonLink>
-                    <ButtonLink href="/teardowns" variant="outline">
-                      Read the teardowns <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ButtonLink href="/#projects" variant="outline">
+                      See my projects <ArrowUpRight className="h-3.5 w-3.5" />
                     </ButtonLink>
                   </div>
                 </div>

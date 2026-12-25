@@ -35,17 +35,33 @@ function resolveSiteUrl(): string {
 export const site = {
   name: "Anirban Panda",
   shortName: "Anirban",
-  role: "Product Manager",
+  role: "Product Owner & AI Builder",
   email: "anirbanpandaxyz@gmail.com",
   linkedin: "https://linkedin.com/in/theanirbanpanda",
   github: "https://github.com/theanirbanpanda",
   repo: "https://github.com/theanirbanpanda/portfolio",
+  resume: "/resume/Anirban-Panda-Resume.pdf",
   url: resolveSiteUrl(),
   description:
-    "Portfolio of Anirban Panda, a product manager with a computer science background who works in the problem and ships the solution. Live products, case studies, product teardowns and essays on AI, safety and enterprise automation.",
-  headline: "I work in the problem. I ship the solution.",
-  availability: "Open to Product Manager roles",
+    "Portfolio of Anirban Panda, a Product Owner and AI builder with a computer science background. Enterprise workflow automation and GenAI rollouts, four shipped products and product case studies.",
+  headline: "Product Owner & AI Builder — Targeting APM Roles",
+  availability: "Open to APM roles",
   location: "India · IST (UTC+5:30)",
+};
+
+export const aboutSummary =
+  "Enterprise IT professional with a computer science background (B.Tech CSE, 8.9 CGPA) and 3 years of experience operating as a Product Owner for workflow automation and GenAI rollouts, targeting Associate Product Manager roles.";
+
+export const cognizant = {
+  role: "Platform Administrator – GRC Workflow Automation (Operating as Product Owner)",
+  org: "Cognizant Technology Solutions",
+  period: "Jan 2024 – Present",
+  location: "India",
+  impacts: [
+    "Owned end-to-end product lifecycle (discovery, prioritization, BRDs, backlog sequencing, UAT, rollout) for access-control and master-data automation across 100+ systems for a Fortune 50 CPG enterprise — cutting manual effort by 80% across 300+ monthly tickets.",
+    "Scoped, built, and drove adoption of GenAI agents for 40+ internal engineers — reducing turnaround time from 5 days to 8 hours and cutting manual errors by up to 60%.",
+    "Led cross-functional execution across client stakeholders, process owners, and engineering teams, resolving functional ambiguities and presenting delivery to leadership.",
+  ],
 };
 
 export type ProofMetric = {
@@ -77,59 +93,6 @@ export const proofMetrics: ProofMetric[] = [
   },
 ];
 
-export const specSheet = [
-  {
-    label: "Currently",
-    value: "Product Owner — GRC Workflow Automation, Cognizant",
-  },
-  {
-    label: "Focus",
-    value: "AI-native products, evals, workflow automation and product teardowns",
-  },
-  {
-    label: "Based",
-    value: "India · IST (UTC+5:30)",
-  },
-  {
-    label: "Next",
-    value: "Product Manager roles where I own problem through delivery",
-  },
-];
-
-export type Principle = {
-  n: string;
-  title: string;
-  body: string;
-  link: { label: string; href: string };
-};
-
-export const principles: Principle[] = [
-  {
-    n: "01",
-    title: "Go where the risk is",
-    body: "In high-stakes workflows the first job is knowing what must never go wrong. I design the guardrail before I design the feature — deterministic maths for every rupee, a hard block on advice, refusal when the evidence isn't there.",
-    link: { label: "No quote, no bullet — NiveshLens", href: "/thinking/no-quote-no-bullet" },
-  },
-  {
-    n: "02",
-    title: "Evidence beats opinion",
-    body: "Talk to the people living the problem, then instrument the outcome. Fifteen trekker interviews exposed a safety gap nobody was solving; 50+ user sessions kept NiveshLens honest about what the MVP had to prove.",
-    link: { label: "Design for the signal drop", href: "/thinking/design-for-the-signal-drop" },
-  },
-  {
-    n: "03",
-    title: "Scope is a decision",
-    body: "An MVP is defined by what it refuses to do. Naming non-goals early is how teams ship the one thing that matters — and how they know what to build next without reopening every debate.",
-    link: { label: "Margsutra case study", href: "/work/margsutra#decisions" },
-  },
-  {
-    n: "04",
-    title: "Ship, then prove it",
-    body: "A feature isn't done at merge; it's done when the number moves. Five days to eight hours, 300+ monthly tickets reduced by 80%, 49 of 50 eval cases passing with a public report to check.",
-    link: { label: "Access at enterprise scale", href: "/work/enterprise-automation" },
-  },
-];
-
 export type ToolkitGroup = {
   label: string;
   items: string[];
@@ -145,7 +108,6 @@ export const toolkit: ToolkitGroup[] = [
       "Roadmapping & backlog sequencing",
       "Metrics, KPIs & root-cause analysis",
       "UAT, rollout & stakeholder management",
-      "Product teardowns & opportunity sizing",
     ],
   },
   {
@@ -168,35 +130,6 @@ export const toolkit: ToolkitGroup[] = [
       "Cursor · Claude Code · Antigravity",
       "Google Analytics · Excel modelling",
     ],
-  },
-];
-
-export type Faq = { q: string; a: string };
-
-export const faqs: Faq[] = [
-  {
-    q: "What kind of roles are you looking for?",
-    a: "Product Manager and AI Product Manager roles where I can own a problem end to end — discovery, framing, prioritisation, delivery and measurement — especially in AI-native or workflow-heavy products.",
-  },
-  {
-    q: "Do you have real PM experience?",
-    a: "Three years operating as a product owner inside enterprise IT: discovery, BRDs, backlog sequencing, UAT and rollout across 100+ systems. Alongside that I have taken four products from 0→1 — NiveshLens, Margsutra, JobLoop and SubSplit — from interviews and specs to live or shipped software.",
-  },
-  {
-    q: "Can you build, or do you only write specs?",
-    a: "Both. I have a computer science background and build hands-on with Python, SQL, React, Node and AI coding tools. NiveshLens, Margsutra, JobLoop and SubSplit are live or shipped; the PRDs, code, screenshots and eval report are linked from each case study.",
-  },
-  {
-    q: "What are product teardowns?",
-    a: "A teardown is product judgment made visible: pick a product people know, explain what works, find where the experience leaks, and propose the wedge you would ship next — with the metric tree and guardrails you would use to judge it. Three are published, alongside the case studies.",
-  },
-  {
-    q: "How do you approach a new problem?",
-    a: "Start with the people and the risk: what breaks, for whom, and what must never go wrong. Then gather evidence, frame the options and trade-offs, pick the smallest bet that can move a metric, ship it, and check whether it did.",
-  },
-  {
-    q: "Can I see the work behind the case studies?",
-    a: "Yes. Every case study links its artefacts — PRDs, live products, GitHub repositories, screenshots and NiveshLens' public eval report — and the résumé is one click away from every page. My GitHub has the code behind JobLoop and SubSplit too.",
   },
 ];
 

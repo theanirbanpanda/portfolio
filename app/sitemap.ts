@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import {
-  getAllTeardowns,
+  getAllCaseStudies,
+  getAllProjects,
   getAllThinking,
-  getAllWork,
 } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -14,18 +14,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: now, changeFrequency: "monthly", priority: 1 },
-    { url: `${base}/work`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/teardowns`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/thinking`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/experience`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/case-studies`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/thinking`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
 
-  const workRoutes: MetadataRoute.Sitemap = getAllWork().map((item) => ({
-    url: `${base}/work/${item.slug}`,
+  const projectRoutes: MetadataRoute.Sitemap = getAllProjects().map((item) => ({
+    url: `${base}/projects/${item.slug}`,
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
+
+  const caseStudyRoutes: MetadataRoute.Sitemap = getAllCaseStudies().map(
+    (item) => ({
+      url: `${base}/case-studies/${item.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }),
+  );
 
   const thinkingRoutes: MetadataRoute.Sitemap = getAllThinking().map((item) => ({
     url: `${base}/thinking/${item.slug}`,
@@ -34,17 +43,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const teardownRoutes: MetadataRoute.Sitemap = getAllTeardowns().map((item) => ({
-    url: `${base}/teardowns/${item.slug}`,
-    lastModified: new Date(item.date),
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
   return [
     ...staticRoutes,
-    ...workRoutes,
-    ...teardownRoutes,
+    ...projectRoutes,
+    ...caseStudyRoutes,
     ...thinkingRoutes,
   ];
 }

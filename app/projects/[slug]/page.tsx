@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrowserFrame } from "@/components/browser-frame";
 import { CountUp } from "@/components/count-up";
-import { EnterprisePanel } from "@/components/enterprise-panel";
 import {
   ArrowDown,
   ArrowLeft,
@@ -13,21 +12,21 @@ import {
   Cross,
 } from "@/components/icons";
 import { ButtonLink, Chip, Container, LiveDot } from "@/components/ui";
-import { getAllWork, getWork, pad } from "@/lib/content";
+import { getAllProjects, getProject, pad } from "@/lib/content";
 import { Mdx } from "@/lib/mdx";
 
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return getAllWork().map((work) => ({ slug: work.slug }));
+  return getAllProjects().map((work) => ({ slug: work.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const work = getWork(slug);
+  const work = getProject(slug);
   if (!work) return {};
 
-  const title = `${work.title} — case study`;
+  const title = `${work.title} — project`;
   return {
     title,
     description: work.summary,
@@ -44,16 +43,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-export default async function WorkCasePage({ params }: Params) {
+export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
-  const work = getWork(slug);
+  const work = getProject(slug);
   if (!work) notFound();
 
-  const all = getAllWork();
+  const all = getAllProjects();
   const currentIndex = all.findIndex((item) => item.slug === work.slug);
   const next = all[(currentIndex + 1) % all.length];
   const nextIndex = ((currentIndex + 1) % all.length) + 1;
-  const isEnterprise = work.coverKind === "enterprise" || !work.cover;
 
   return (
     <>
@@ -63,8 +61,8 @@ export default async function WorkCasePage({ params }: Params) {
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted"
           >
-            <Link href="/work" className="transition-colors hover:text-ink">
-              Work
+            <Link href="/#projects" className="transition-colors hover:text-ink">
+              Projects
             </Link>
             <span>/</span>
             <span className="text-ink/70">{work.title}</span>
@@ -72,7 +70,7 @@ export default async function WorkCasePage({ params }: Params) {
 
           <header className="mt-8 text-center">
             <p className="text-sm font-medium text-cobalt">
-              Case study · {work.kicker}
+              Project · {work.kicker}
             </p>
             <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
               {work.title}
@@ -142,17 +140,13 @@ export default async function WorkCasePage({ params }: Params) {
           </dl>
 
           <div className="mt-12">
-            {isEnterprise ? (
-              <EnterprisePanel />
-            ) : (
-              <BrowserFrame
-                src={work.cover as string}
-                alt={work.coverAlt ?? work.title}
-                url={work.coverUrl ?? "live product"}
-                priority
-                sizes="(min-width: 768px) 700px, 100vw"
-              />
-            )}
+            <BrowserFrame
+              src={work.cover ?? `/images/projects/${work.slug}.webp`}
+              alt={work.coverAlt ?? work.title}
+              url={work.coverUrl ?? "live product"}
+              priority
+              sizes="(min-width: 768px) 700px, 100vw"
+            />
           </div>
 
           {/* TL;DR + metrics */}
@@ -355,17 +349,17 @@ export default async function WorkCasePage({ params }: Params) {
               <div className="mt-12 rounded-2xl border border-ink/10 bg-surface p-5 text-center shadow-sm md:p-6">
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
                   <Link
-                    href="/teardowns"
+                    href="/#projects"
                     className="inline-flex items-center gap-2 text-sm font-medium text-ink underline underline-offset-4 hover:text-cobalt"
                   >
-                    Read a product teardown
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    All projects <ArrowLeft className="h-3.5 w-3.5" />
                   </Link>
                   <Link
-                    href="/work"
+                    href="/case-studies"
                     className="inline-flex items-center gap-2 text-sm font-medium text-ink underline underline-offset-4 hover:text-cobalt"
                   >
-                    All case studies <ArrowLeft className="h-3.5 w-3.5" />
+                    Read case studies
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -376,9 +370,9 @@ export default async function WorkCasePage({ params }: Params) {
 
       {next && next.slug !== work.slug ? (
         <section className="mb-24 w-full max-w-[45rem] text-center">
-          <Link href={`/work/${next.slug}`} className="group block">
+          <Link href={`/projects/${next.slug}`} className="group block">
             <p className="text-xs uppercase tracking-wider text-muted">
-              Next case study · {pad(nextIndex)} / {pad(all.length)}
+              Next project · {pad(nextIndex)} / {pad(all.length)}
             </p>
             <div className="mt-2 flex items-center justify-center gap-3">
               <h2 className="text-3xl font-medium capitalize text-ink transition-colors group-hover:text-cobalt sm:text-4xl">

@@ -15,7 +15,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Anirban Panda — Product Manager",
+    default: "Anirban Panda — Product Owner & AI Builder",
     template: "%s — Anirban Panda",
   },
   description: site.description,
@@ -23,11 +23,12 @@ export const metadata: Metadata = {
   authors: [{ name: "Anirban Panda", url: site.url }],
   creator: "Anirban Panda",
   keywords: [
-    "Product Manager",
-    "AI Product Manager",
+    "Product Owner",
+    "AI Builder",
+    "Associate Product Manager",
+    "APM roles",
     "Portfolio",
     "Case studies",
-    "Product teardowns",
     "Anirban Panda",
     "RAG",
     "LLM evals",
@@ -39,13 +40,13 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: "Anirban Panda",
-    title: "Anirban Panda — Product Manager",
+    title: "Anirban Panda — Product Owner & AI Builder",
     description: site.description,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anirban Panda — Product Manager",
+    title: "Anirban Panda — Product Owner & AI Builder",
     description: site.description,
   },
   robots: {
@@ -63,7 +64,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Anirban Panda",
-  jobTitle: "Product Manager",
+  jobTitle: "Product Owner & AI Builder",
   email: `mailto:${site.email}`,
   url: site.url,
   sameAs: [site.linkedin, site.github],
@@ -77,7 +78,7 @@ const personJsonLd = {
     "LLM evaluation",
     "RAG pipelines",
     "Workflow automation",
-    "Product teardowns",
+    "Product case studies",
     "Fintech",
   ],
 };

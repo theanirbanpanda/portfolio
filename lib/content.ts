@@ -7,11 +7,11 @@ export type Heading = { id: string; text: string };
 
 export type LinkKind = "primary" | "live" | "download" | "code" | "link";
 
-export type WorkMetric = { value: string; label: string; note?: string };
+export type ProjectMetric = { value: string; label: string; note?: string };
 
-export type WorkLink = { label: string; href: string; kind?: LinkKind };
+export type ProjectLink = { label: string; href: string; kind?: LinkKind };
 
-export type WorkDecision = {
+export type ProjectDecision = {
   n: string;
   title: string;
   options: { label: string; note?: string }[];
@@ -19,14 +19,14 @@ export type WorkDecision = {
   why: string;
 };
 
-export type WorkArtifact = {
+export type ProjectArtifact = {
   src: string;
   alt: string;
   caption?: string;
   url?: string;
 };
 
-export type WorkFrontmatter = {
+export type ProjectFrontmatter = {
   title: string;
   kicker: string;
   oneLiner: string;
@@ -43,25 +43,24 @@ export type WorkFrontmatter = {
   cover?: string;
   coverAlt?: string;
   coverUrl?: string;
-  coverKind?: "image" | "enterprise";
-  metrics: WorkMetric[];
-  links?: WorkLink[];
+  metrics: ProjectMetric[];
+  links?: ProjectLink[];
   tldr: string[];
-  decisions?: WorkDecision[];
+  decisions?: ProjectDecision[];
   nonGoals?: string[];
-  artifacts?: WorkArtifact[];
+  artifacts?: ProjectArtifact[];
   anonymised?: boolean;
   disclosure?: string;
 };
 
-export type Work = WorkFrontmatter & {
+export type Project = ProjectFrontmatter & {
   slug: string;
   body: string;
   headings: Heading[];
 };
 
-export type WorkCardData = Pick<
-  WorkFrontmatter,
+export type ProjectCardData = Pick<
+  ProjectFrontmatter,
   | "title"
   | "kicker"
   | "oneLiner"
@@ -72,9 +71,22 @@ export type WorkCardData = Pick<
   | "cover"
   | "coverAlt"
   | "coverUrl"
-  | "coverKind"
-  | "anonymised"
 > & { slug: string };
+
+export type CaseStudyFrontmatter = {
+  title: string;
+  category: string;
+  focus: string;
+  dek: string;
+  tags: string[];
+  order?: number;
+};
+
+export type CaseStudy = CaseStudyFrontmatter & {
+  slug: string;
+  body: string;
+  headings: Heading[];
+};
 
 export type ThinkingFrontmatter = {
   title: string;
@@ -91,63 +103,6 @@ export type Thinking = ThinkingFrontmatter & {
   body: string;
   headings: Heading[];
 };
-
-export type TeardownSnapshotRow = { label: string; value: string };
-
-export type TeardownOpportunity = {
-  n: string;
-  title: string;
-  body: string;
-  signal: string;
-};
-
-export type TeardownStep = { title: string; body: string };
-
-export type TeardownFrontmatter = {
-  title: string;
-  product: string;
-  category: string;
-  dek: string;
-  verdict: string;
-  date: string;
-  readingTime: string;
-  tags: string[];
-  featured?: boolean;
-  order?: number;
-  diagram: "groww" | "cred" | "swiggy";
-  snapshot: TeardownSnapshotRow[];
-  opportunities: TeardownOpportunity[];
-  proposal: {
-    title: string;
-    promise: string;
-    steps: TeardownStep[];
-  };
-  metrics: {
-    northStar: { value: string; label: string; note?: string };
-    guardrails: string[];
-  };
-};
-
-export type Teardown = TeardownFrontmatter & {
-  slug: string;
-  body: string;
-  headings: Heading[];
-};
-
-export type TeardownCardData = Pick<
-  TeardownFrontmatter,
-  | "title"
-  | "product"
-  | "category"
-  | "dek"
-  | "verdict"
-  | "date"
-  | "readingTime"
-  | "tags"
-  | "diagram"
-  | "order"
-  | "featured"
-> & { slug: string };
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -173,7 +128,9 @@ function extractHeadings(body: string): Heading[] {
   return headings;
 }
 
-function readCollection<T>(dir: string): (T & { slug: string; body: string; headings: Heading[] })[] {
+function readCollection<T>(
+  dir: string,
+): (T & { slug: string; body: string; headings: Heading[] })[] {
   const full = path.join(CONTENT_DIR, dir);
   if (!fs.existsSync(full)) return [];
   return fs
@@ -190,22 +147,24 @@ function readCollection<T>(dir: string): (T & { slug: string; body: string; head
     });
 }
 
-export function getAllWork(): Work[] {
-  return readCollection<WorkFrontmatter>("work").sort(
+export function getAllProjects(): Project[] {
+  return readCollection<ProjectFrontmatter>("projects").sort(
     (a, b) => (a.order ?? 99) - (b.order ?? 99),
   );
 }
 
-export function getFeaturedWork(): Work[] {
-  const work = getAllWork();
-  const featured = work.filter((item) => item.featured);
-  return (featured.length ? featured : work).sort(
+export function getProject(slug: string): Project | undefined {
+  return getAllProjects().find((item) => item.slug === slug);
+}
+
+export function getAllCaseStudies(): CaseStudy[] {
+  return readCollection<CaseStudyFrontmatter>("case-studies").sort(
     (a, b) => (a.order ?? 99) - (b.order ?? 99),
   );
 }
 
-export function getWork(slug: string): Work | undefined {
-  return getAllWork().find((item) => item.slug === slug);
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+  return getAllCaseStudies().find((item) => item.slug === slug);
 }
 
 export function getAllThinking(): Thinking[] {
@@ -218,34 +177,8 @@ export function getThinking(slug: string): Thinking | undefined {
   return getAllThinking().find((item) => item.slug === slug);
 }
 
-export function getAllTeardowns(): Teardown[] {
-  return readCollection<TeardownFrontmatter>("teardowns").sort(
-    (a, b) => (a.order ?? 99) - (b.order ?? 99),
-  );
-}
-
-export function getTeardown(slug: string): Teardown | undefined {
-  return getAllTeardowns().find((item) => item.slug === slug);
-}
-
-export function toTeardownCard(item: Teardown): TeardownCardData {
-  return {
-    slug: item.slug,
-    title: item.title,
-    product: item.product,
-    category: item.category,
-    dek: item.dek,
-    verdict: item.verdict,
-    date: item.date,
-    readingTime: item.readingTime,
-    tags: item.tags,
-    diagram: item.diagram,
-    order: item.order,
-    featured: item.featured,
-  };
-}
-
 export { pad } from "@/lib/format";
+
 export function formatDate(iso: string): string {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
@@ -254,4 +187,3 @@ export function formatDate(iso: string): string {
     timeZone: "UTC",
   }).format(new Date(iso));
 }
-

@@ -90,11 +90,11 @@ export default function ThinkingIndexPage() {
         ) : null}
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center">
-          <TextLink href="/work">
+          <TextLink href="/case-studies">
             Case studies <ArrowUpRight className="h-3.5 w-3.5" />
           </TextLink>
-          <TextLink href="/teardowns">
-            Teardowns <ArrowUpRight className="h-3.5 w-3.5" />
+          <TextLink href="/#projects">
+            Projects <ArrowUpRight className="h-3.5 w-3.5" />
           </TextLink>
         </div>
       </section>

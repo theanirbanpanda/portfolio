@@ -21,7 +21,7 @@ export default function NotFound() {
           Back home <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
-          href="/work"
+          href="/case-studies"
           className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface px-6 py-3 text-sm font-medium text-ink shadow-sm transition-all hover:scale-105 hover:bg-surface-2"
         >
           See the case studies <ArrowUpRight className="h-4 w-4" />

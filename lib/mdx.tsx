@@ -87,6 +87,45 @@ const components: MDXComponents = {
       className="rounded-md border border-ink/10 bg-surface px-1.5 py-0.5 text-[0.88em] text-cobalt"
     />
   ),
+  PrototypeEmbed: (props) => {
+    const src = typeof props.src === "string" ? props.src.trim() : "";
+    const title =
+      typeof props.title === "string" ? props.title : "Interactive prototype";
+    if (!src) {
+      return (
+        <div className="my-8 rounded-xl border border-dashed border-ink/20 bg-surface p-6 text-center shadow-sm">
+          <p className="text-sm font-semibold text-ink">
+            Clickable prototype embed slot
+          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted">
+            Pass the prototype URL as <code>src</code> on this block to render
+            the live iframe here.
+          </p>
+        </div>
+      );
+    }
+    return (
+      <div className="my-8 overflow-hidden rounded-xl border border-ink/10 bg-surface shadow-sm">
+        <div className="flex items-center justify-between gap-3 border-b border-ink/10 bg-surface-2 px-4 py-2.5 text-xs text-muted">
+          <span className="truncate">{title}</span>
+          <a
+            href={src}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="shrink-0 font-medium text-ink underline underline-offset-4 hover:text-cobalt"
+          >
+            Open in new tab
+          </a>
+        </div>
+        <iframe
+          src={src}
+          title={title}
+          loading="lazy"
+          className="h-[560px] w-full border-0 bg-white"
+        />
+      </div>
+    );
+  },
 };
 
 type MDXContent = ComponentType<{
