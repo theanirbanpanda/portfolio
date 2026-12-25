@@ -93,45 +93,78 @@ export const proofMetrics: ProofMetric[] = [
   },
 ];
 
-export type ToolkitGroup = {
-  label: string;
-  items: string[];
+export type SkillPillar = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  tags: string[];
 };
 
-export const toolkit: ToolkitGroup[] = [
+export const skillPillars: SkillPillar[] = [
   {
-    label: "Product",
-    items: [
-      "Discovery & user interviews",
-      "PRDs, BRDs & user journeys",
-      "Prioritisation & MVP scoping",
-      "Roadmapping & backlog sequencing",
-      "Metrics, KPIs & root-cause analysis",
-      "UAT, rollout & stakeholder management",
+    eyebrow: "PRODUCT STRATEGY",
+    title: "Discovery & Product Sense",
+    description:
+      "Framing business problems, defining sharp non-goals, and shipping 0-to-1 features tied to retention and unit economics.",
+    tags: [
+      "0-TO-1 PRDS",
+      "USER DISCOVERY",
+      "COHORT RETENTION",
+      "UNIT ECONOMICS",
+      "PRIORITIZATION",
+      "COMPETITIVE TEARDOWNS",
+      "USER FLOWS",
     ],
   },
   {
-    label: "AI & evals",
-    items: [
-      "RAG pipelines & chunked retrieval",
-      "LLM eval harnesses & release gates",
-      "Guardrails & prompt-injection defence",
-      "Prompt & context engineering",
-      "Agentic workflows & MCP servers",
-      "Citation verification & abstention design",
+    eyebrow: "APPLIED AI SYSTEMS",
+    title: "AI Guardrails & Architecture",
+    description:
+      "Designing reliable, cost-aware AI products with deterministic fallbacks instead of fragile LLM wrappers.",
+    tags: [
+      "AI PRODUCT MANAGEMENT",
+      "HYBRID RAG",
+      "EVAL HARNESSES",
+      "PROMPT GUARDRAILS",
+      "CITATION VERIFICATION",
+      "READ-ONLY MCP",
+      "MODEL FALLBACKS",
+      "CONTEXT ENGINEERING",
     ],
   },
   {
-    label: "Technical",
-    items: [
-      "Python · SQL (MySQL) · PostgreSQL",
-      "REST APIs · React.js · Node.js",
-      "Git · Figma · ServiceNow",
-      "Cursor · Claude Code · Antigravity",
-      "Google Analytics · Excel modelling",
+    eyebrow: "DATA & EXPERIMENTATION",
+    title: "Metrics & Rollout Rigor",
+    description:
+      "Measuring real business impact with strict guardrails, kill criteria, and zero vanity metrics.",
+    tags: [
+      "SQL",
+      "A/B TESTING",
+      "NORTH STAR METRICS",
+      "FUNNEL DIAGNOSTICS",
+      "LTV & CHURN",
+      "ROLLOUT & KILL GATES",
+    ],
+  },
+  {
+    eyebrow: "TECHNICAL EXECUTION",
+    title: "Engineering & Delivery Fluency",
+    description:
+      "Collaborating directly with engineering on system architecture, APIs, and rapid functional prototypes.",
+    tags: [
+      "AGILE / SCRUM (PO)",
+      "HLD / LLD",
+      "GRC & WORKFLOW AUTOMATION",
+      "REST APIS",
+      "RAPID PROTOTYPING",
+      "NEXT.JS / REACT / TS",
+      "GITHUB WORKFLOWS",
     ],
   },
 ];
+
+export const skillsIntro =
+  "Core product, applied AI, and technical capabilities — focused on retention, unit economics, and reliable AI systems.";
 
 export const education = [
   {

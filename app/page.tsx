@@ -4,6 +4,7 @@ import { CaseStudyCard } from "@/components/case-study-card";
 import { ContactCard } from "@/components/contact-card";
 import { ExperienceBlock } from "@/components/experience-block";
 import { ProjectCard } from "@/components/project-card";
+import { SkillCard } from "@/components/skill-card";
 import {
   ArrowDown,
   ArrowRight,
@@ -13,7 +14,7 @@ import {
 } from "@/components/icons";
 import { ButtonLink } from "@/components/ui";
 import { getAllCaseStudies, getAllProjects } from "@/lib/content";
-import { site, toolkit } from "@/lib/site";
+import { site, skillPillars, skillsIntro } from "@/lib/site";
 
 export default function HomePage() {
   const projects = getAllProjects();
@@ -180,28 +181,27 @@ export default function HomePage() {
       {/* ───────────────────────── Skills ───────────────────────── */}
       <section
         id="skills"
-        className="mb-28 w-full max-w-[45rem] scroll-mt-28 text-center"
+        className="mb-28 w-full max-w-[48rem] scroll-mt-28"
       >
-        <h2 className="mb-8 text-center text-3xl font-medium capitalize">
-          My skills
+        <h2 className="mb-2 text-center text-3xl font-medium capitalize">
+          Skills
         </h2>
-        <div className="space-y-8">
-          {toolkit.map((group) => (
-            <div key={group.label}>
-              <p className="mono-label mb-4 text-muted">{group.label}</p>
-              <ul className="flex flex-wrap justify-center gap-2 text-sm sm:text-base">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-xl border border-ink/10 bg-surface px-5 py-3 text-ink/80 shadow-sm transition-colors hover:text-cobalt"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <p className="mx-auto mb-8 max-w-2xl text-center leading-7 text-muted">
+          {skillsIntro}
+        </p>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {skillPillars.map((pillar, index) => (
+            <SkillCard key={pillar.title} pillar={pillar} index={index + 1} />
           ))}
         </div>
+        <p className="mt-6 text-center text-sm text-muted">
+          <Link
+            href="/skills"
+            className="font-medium text-ink underline underline-offset-4 hover:text-cobalt"
+          >
+            Explore all skills
+          </Link>
+        </p>
       </section>
 
       <div className="my-20 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />

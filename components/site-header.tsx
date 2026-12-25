@@ -8,6 +8,7 @@ const nav = [
   { href: "/experience", label: "Experience" },
   { href: "/#projects", label: "Projects" },
   { href: "/case-studies", label: "Case Studies" },
+  { href: "/skills", label: "Skills" },
   { href: "/about", label: "About" },
 ];
 
@@ -22,7 +23,7 @@ export function SiteHeader() {
             aria-label="Primary"
             className="relative flex items-center justify-center px-1 py-1.5"
           >
-            <ul className="flex flex-wrap items-center justify-center gap-0.5 text-[0.65rem] font-medium text-muted min-[360px]:text-[0.6875rem] sm:flex-nowrap sm:gap-1 sm:px-1 sm:text-[0.9rem]">
+            <ul className="flex flex-nowrap items-center justify-center gap-0.5 text-[0.6rem] font-medium text-muted min-[360px]:text-[0.65rem] min-[420px]:text-[0.6875rem] sm:gap-1 sm:px-1 sm:text-[0.9rem]">
               {nav.map((item) => {
                 const section = item.href.includes("#");
                 const active =
@@ -39,7 +40,7 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative flex items-center justify-center whitespace-nowrap rounded-full px-[3px] py-3.5 transition-colors hover:text-ink min-[360px]:px-[5px] sm:px-3.5 sm:py-2.5 ${
+                      className={`relative flex items-center justify-center whitespace-nowrap rounded-full px-1 py-3.5 transition-colors hover:text-ink min-[360px]:px-1.5 min-[420px]:px-2 sm:px-3.5 sm:py-2.5 ${
                         active ? "text-ink" : "text-muted"
                       }`}
                     >
