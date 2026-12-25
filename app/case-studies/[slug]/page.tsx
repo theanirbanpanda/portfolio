@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CompanyLogo } from "@/components/company-logo";
 import { ContactNote } from "@/components/case-studies/contact-note";
+import { GrowwCaseStudy } from "@/components/case-studies/groww-case-study";
 import { MeeshoCaseStudy } from "@/components/case-studies/meesho-case-study";
 import { UrbanCompanyCaseStudy } from "@/components/case-studies/urban-company-case-study";
 import { ZeptoCaseStudy } from "@/components/case-studies/zepto-case-study";
@@ -18,8 +19,10 @@ import { Mdx } from "@/lib/mdx";
 import { site } from "@/lib/site";
 
 const NEXT_STUDY_SUMMARIES: Record<string, string> = {
+  groww: "Closing the two-ended AUM leak",
+  meesho: "Fixing the 3-way return trust loop",
+  "urban-company": "Fixing the on-site upsell trust gap",
   zepto: "Post-order trust, retention & AI support",
-  zerodha: "Unified Kite / Coin / Console workflow + interactive prototype",
 };
 
 type Params = { params: Promise<{ slug: string }> };
@@ -33,23 +36,28 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const study = getCaseStudy(slug);
   if (!study) return {};
 
+  const isGroww = study.slug === "groww";
   const isMeesho = study.slug === "meesho";
   const isUrbanCompany = study.slug === "urban-company";
   const isZepto = study.slug === "zepto";
-  const title = isMeesho
-    ? "Fixing Meesho’s Return Trust Loop — case study"
-    : isUrbanCompany
-      ? "Fixing Urban Company’s On-Site Upsell Trust Gap — case study"
-      : isZepto
-        ? "Fixing Zepto’s Post-Order Trust & Retention Leak — case study"
-        : `${study.title} — case study`;
-  const description = isMeesho
-    ? "Upstream mismatch prevention + low-cost async AI verification across Buyers, Valmo, and Sellers."
-    : isUrbanCompany
-      ? "Verified diagnostic proof, a 48-hour quote pause, and fair partner incentives — stopping living-room upsell pressure in appliance repair."
-      : isZepto
-        ? "LTV-tiered trust policies, redesigned spoilage flows, and smarter Zap AI guardrails — protecting ₹5,000/month loyalists from churning over ₹145 disputes."
-        : study.dek;
+  const title = isGroww
+    ? "Closing Groww’s Two-Ended AUM Leak — case study"
+    : isMeesho
+      ? "Fixing Meesho’s Return Trust Loop — case study"
+      : isUrbanCompany
+        ? "Fixing Urban Company’s On-Site Upsell Trust Gap — case study"
+        : isZepto
+          ? "Fixing Zepto’s Post-Order Trust & Retention Leak — case study"
+          : `${study.title} — case study`;
+  const description = isGroww
+    ? "Stopping the First-2-Quarters SIP cliff at the bottom and countering Zerodha’s Kite MCP + CLI graduation pull at the top."
+    : isMeesho
+      ? "Upstream mismatch prevention + low-cost async AI verification across Buyers, Valmo, and Sellers."
+      : isUrbanCompany
+        ? "Verified diagnostic proof, a 48-hour quote pause, and fair partner incentives — stopping living-room upsell pressure in appliance repair."
+        : isZepto
+          ? "LTV-tiered trust policies, redesigned spoilage flows, and smarter Zap AI guardrails — protecting ₹5,000/month loyalists from churning over ₹145 disputes."
+          : study.dek;
 
   return {
     title,
@@ -96,7 +104,9 @@ export default async function CaseStudyPage({ params }: Params) {
             <span className="text-ink/70">{study.title}</span>
           </nav>
 
-          {study.slug === "meesho" ? (
+          {study.slug === "groww" ? (
+            <GrowwCaseStudy study={study} logo={logo} />
+          ) : study.slug === "meesho" ? (
             <MeeshoCaseStudy study={study} logo={logo} />
           ) : study.slug === "urban-company" ? (
             <UrbanCompanyCaseStudy study={study} logo={logo} />

@@ -13,6 +13,7 @@ export type CompanyLogoData = {
  * the next build. Until then, `CompanyLogo` renders a clean initial fallback.
  */
 const LOGOS: Record<string, { name: string; initials: string; file: string }> = {
+  groww: { name: "Groww", initials: "G", file: "images/logos/groww.png" },
   meesho: { name: "Meesho", initials: "M", file: "images/logos/meesho.png" },
   "urban-company": {
     name: "Urban Company",
@@ -20,7 +21,6 @@ const LOGOS: Record<string, { name: string; initials: string; file: string }> = 
     file: "images/logos/urban-company.png",
   },
   zepto: { name: "Zepto", initials: "Z", file: "images/logos/zepto.png" },
-  zerodha: { name: "Zerodha", initials: "Z", file: "images/logos/zerodha.png" },
 };
 
 function initialsOf(name: string): string {
