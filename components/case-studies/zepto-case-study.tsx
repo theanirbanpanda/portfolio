@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { CompanyLogo } from "@/components/company-logo";
-import { RevealText } from "@/components/reveal-text";
 import {
   Clock,
   Cross,
@@ -171,10 +170,7 @@ export function ZeptoCaseStudy({
           INDEPENDENT PRODUCT TEARDOWN · QUICK COMMERCE &amp; AI · 3 MIN READ
         </p>
         <h1 className="mx-auto mt-3 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-          <RevealText
-            text="Fixing Zepto’s Post-Order Trust & Retention Leak"
-            immediate
-          />
+          Fixing Zepto’s Post-Order Trust &amp; Retention Leak
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           LTV-tiered trust policies, redesigned spoilage flows, and smarter Zap

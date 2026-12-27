@@ -270,7 +270,7 @@ function SipShieldSimulator() {
           </button>
         </div>
 
-        <div key={mode} className="reveal" aria-live="polite">
+        <div key={mode} aria-live="polite">
           <p
             className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${
               current ? "text-rose-200" : "text-emerald-200"
@@ -381,7 +381,7 @@ function McpPreview() {
 
       <div
         key={prompt.id}
-        className="reveal mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-black/40 shadow-lg"
+        className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-black/40 shadow-lg"
         aria-live="polite"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-white/[0.04] px-4 py-3 sm:px-5">

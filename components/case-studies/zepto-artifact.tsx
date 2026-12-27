@@ -389,7 +389,7 @@ function FlowComparison() {
 
       <div
         key={scenario.id}
-        className="reveal mt-4 grid gap-3 md:grid-cols-2"
+        className="mt-4 grid gap-3 md:grid-cols-2"
         aria-live="polite"
       >
         <FlowColumn

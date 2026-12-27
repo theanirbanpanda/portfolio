@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { CompanyLogo } from "@/components/company-logo";
-import { RevealText } from "@/components/reveal-text";
 import {
   Clock,
   Cross,
@@ -192,7 +191,7 @@ export function GrowwCaseStudy({
           INDEPENDENT PRODUCT TEARDOWN · B2C FINTECH &amp; AI · 4 MIN READ
         </p>
         <h1 className="mx-auto mt-3 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-          <RevealText text="Closing Groww’s Two-Ended AUM Leak" immediate />
+          Closing Groww’s Two-Ended AUM Leak
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           Stopping the First-2-Quarters SIP cliff at the bottom and countering

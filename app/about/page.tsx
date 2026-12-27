@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { Avatar } from "@/components/avatar";
 import { ContactCard } from "@/components/contact-card";
 import { FaqSection } from "@/components/faq-section";
 import { ArrowDown, ArrowUpRight } from "@/components/icons";
-import { RevealText } from "@/components/reveal-text";
 import { ButtonLink } from "@/components/ui";
 import {
   aboutSummary,
@@ -24,22 +22,16 @@ export default function AboutPage() {
   return (
     <>
       <section className="mb-10 max-w-[45rem] text-center sm:mb-0">
-        <div className="reveal flex justify-center">
+        <div className="flex justify-center">
           <Avatar />
         </div>
         <h1 className="mt-4 text-3xl font-medium capitalize sm:text-4xl">
-          <RevealText text="About me" immediate />
+          About me
         </h1>
-        <p
-          className="reveal mx-auto mt-4 max-w-2xl leading-7 text-ink/80"
-          style={{ "--d": "140ms" } as CSSProperties}
-        >
+        <p className="mx-auto mt-4 max-w-2xl leading-7 text-ink/80">
           {aboutSummary}
         </p>
-        <div
-          className="reveal mt-6 flex flex-wrap items-center justify-center gap-2"
-          style={{ "--d": "240ms" } as CSSProperties}
-        >
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <ButtonLink href={site.resume} download variant="ink">
             Download Resume <ArrowDown className="h-4 w-4" />
           </ButtonLink>
@@ -57,13 +49,10 @@ export default function AboutPage() {
       {/* Snapshot */}
       <section className="mb-10 w-full max-w-[48rem] sm:mb-0">
         <h2 className="mb-6 text-center text-3xl font-medium capitalize">
-          <RevealText text="Snapshot" />
+          Snapshot
         </h2>
         <div className="grid gap-3 md:grid-cols-3">
-          <div
-            className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm"
-            data-reveal="block"
-          >
+          <div className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm">
             <p className="mono-label text-cobalt">Currently</p>
             <h3 className="mt-3 text-lg font-semibold leading-snug text-ink">
               {cognizant.role}
@@ -79,11 +68,7 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          <div
-            className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm"
-            data-reveal="block"
-            style={{ "--reveal-delay": "80ms" } as CSSProperties}
-          >
+          <div className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm">
             <p className="mono-label text-cobalt">Education</p>
             {education.map((item) => (
               <div key={item.qualification} className="mt-3">
@@ -96,11 +81,7 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div
-            className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm"
-            data-reveal="block"
-            style={{ "--reveal-delay": "160ms" } as CSSProperties}
-          >
+          <div className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm">
             <p className="mono-label text-cobalt">Certifications</p>
             <ul className="mt-3 space-y-3">
               {certifications.map((cert) => (
@@ -128,13 +109,9 @@ export default function AboutPage() {
         className="mb-20 w-[min(100%,38rem)] scroll-mt-28 text-center"
       >
         <h2 className="mb-3 text-center text-3xl font-medium capitalize">
-          <RevealText text="Contact me" />
+          Contact me
         </h2>
-        <p
-          className="mb-8 text-muted"
-          data-reveal="block"
-          style={{ "--reveal-delay": "60ms" } as CSSProperties}
-        >
+        <p className="mb-8 text-muted">
           Targeting Associate Product Manager roles. Copy my email or reach me
           on LinkedIn.
         </p>

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import type { ProjectCardData } from "@/lib/content";
 import { pad } from "@/lib/format";
 import { ArrowUpRight } from "./icons";
@@ -18,8 +17,6 @@ export function ProjectCard({
     <Link
       href={`/projects/${project.slug}`}
       aria-label={`${project.title} — view project`}
-      data-reveal="block"
-      style={{ "--reveal-delay": `${(index - 1) * 70}ms` } as CSSProperties}
       className="card-lift group flex h-full flex-col overflow-hidden rounded-xl border border-ink/10 bg-surface shadow-lg transition-colors hover:bg-surface-2"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-ink/10 bg-surface-2">

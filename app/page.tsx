@@ -1,11 +1,9 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { Avatar } from "@/components/avatar";
 import { CaseStudyCard } from "@/components/case-study-card";
 import { ContactCard } from "@/components/contact-card";
 import { ExperienceBlock } from "@/components/experience-block";
 import { ProjectCard } from "@/components/project-card";
-import { RevealText } from "@/components/reveal-text";
 import { SkillCard } from "@/components/skill-card";
 import {
   ArrowDown,
@@ -29,33 +27,22 @@ export default function HomePage() {
         id="home"
         className="mb-28 max-w-[50rem] scroll-mt-[100rem] text-center sm:mb-0"
       >
-        <div className="reveal flex items-center justify-center">
+        <div className="flex items-center justify-center">
           <Avatar />
         </div>
 
         <h1 className="mb-6 mt-4 px-4 text-2xl font-medium !leading-[1.5] sm:text-3xl">
-          <RevealText
-            immediate
-            delay={120}
-            parts={[
-              { text: "Hello👋 I'm Anirban Panda,", className: "font-bold" },
-              {
-                text: "Product Owner & AI Builder — Targeting APM Roles.",
-                className: "font-bold",
-              },
-              {
-                text: "With a strong foundation in computer science, I work in the problem and ship the solution — aspiring to build",
-              },
-              { text: "AI products people can trust.", className: "italic" },
-            ]}
-          />
+          <span className="font-bold">Hello👋 I&apos;m Anirban Panda,</span> a{" "}
+          <span className="font-bold">
+            Product Owner &amp; AI Builder — Targeting APM Roles.
+          </span>{" "}
+          With a strong foundation in computer science, I work in the problem
+          and ship the solution — aspiring to build{" "}
+          <span className="italic">AI products people can trust</span>.
         </h1>
 
         <div className="flex flex-col items-center justify-center gap-5 px-4 text-lg font-medium">
-          <div
-            className="reveal mb-4 flex flex-col items-center justify-center gap-3 sm:flex-row"
-            style={{ "--d": "220ms" } as CSSProperties}
-          >
+          <div className="mb-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink
               href={site.resume}
               download
@@ -74,10 +61,7 @@ export default function HomePage() {
             </ButtonLink>
           </div>
 
-          <div
-            className="reveal flex flex-row items-center justify-center gap-2 px-4 text-lg font-medium"
-            style={{ "--d": "320ms" } as CSSProperties}
-          >
+          <div className="flex flex-row items-center justify-center gap-2 px-4 text-lg font-medium">
             <a
               href={site.linkedin}
               target="_blank"
@@ -118,22 +102,14 @@ export default function HomePage() {
         className="mb-28 w-full max-w-[48rem] scroll-mt-28"
       >
         <h2 className="mb-2 text-center text-3xl font-medium capitalize">
-          <RevealText text="Experience" />
+          Experience
         </h2>
-        <p
-          className="mx-auto mb-8 max-w-xl text-center text-muted"
-          data-reveal="block"
-          style={{ "--reveal-delay": "60ms" } as CSSProperties}
-        >
+        <p className="mx-auto mb-8 max-w-xl text-center text-muted">
           Owning the product lifecycle for enterprise workflow automation and
           GenAI agent rollouts at Cognizant Technology Solutions.
         </p>
         <ExperienceBlock showProof />
-        <p
-          className="mt-6 text-center text-sm text-muted"
-          data-reveal="block"
-          style={{ "--reveal-delay": "80ms" } as CSSProperties}
-        >
+        <p className="mt-6 text-center text-sm text-muted">
           <Link
             href="/experience"
             className="font-medium text-ink underline underline-offset-4 hover:text-cobalt"
@@ -151,13 +127,9 @@ export default function HomePage() {
         className="mb-28 w-full max-w-[48rem] scroll-mt-28"
       >
         <h2 className="mb-2 text-center text-3xl font-medium capitalize">
-          <RevealText text="Projects" />
+          Projects
         </h2>
-        <p
-          className="mx-auto mb-8 max-w-xl text-center text-muted"
-          data-reveal="block"
-          style={{ "--reveal-delay": "60ms" } as CSSProperties}
-        >
+        <p className="mx-auto mb-8 max-w-xl text-center text-muted">
           Four products I have taken from problem to shipped software.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -179,13 +151,9 @@ export default function HomePage() {
         className="mb-28 w-full max-w-[48rem] scroll-mt-28"
       >
         <h2 className="mb-2 text-center text-3xl font-medium capitalize">
-          <RevealText text="Case studies" />
+          Case studies
         </h2>
-        <p
-          className="mx-auto mb-8 max-w-xl text-center text-muted"
-          data-reveal="block"
-          style={{ "--reveal-delay": "60ms" } as CSSProperties}
-        >
+        <p className="mx-auto mb-8 max-w-xl text-center text-muted">
           Product breakdowns of real products — problem and user evidence,
           target metric, proposed solution, and ops trade-offs.
         </p>
@@ -198,11 +166,7 @@ export default function HomePage() {
             />
           ))}
         </div>
-        <p
-          className="mt-6 text-center text-sm text-muted"
-          data-reveal="block"
-          style={{ "--reveal-delay": "80ms" } as CSSProperties}
-        >
+        <p className="mt-6 text-center text-sm text-muted">
           <Link
             href="/case-studies"
             className="font-medium text-ink underline underline-offset-4 hover:text-cobalt"
@@ -220,13 +184,9 @@ export default function HomePage() {
         className="mb-28 w-full max-w-[48rem] scroll-mt-28"
       >
         <h2 className="mb-2 text-center text-3xl font-medium capitalize">
-          <RevealText text="Skills" />
+          Skills
         </h2>
-        <p
-          className="mx-auto mb-8 max-w-2xl text-center leading-7 text-muted"
-          data-reveal="block"
-          style={{ "--reveal-delay": "60ms" } as CSSProperties}
-        >
+        <p className="mx-auto mb-8 max-w-2xl text-center leading-7 text-muted">
           {skillsIntro}
         </p>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -234,11 +194,7 @@ export default function HomePage() {
             <SkillCard key={pillar.title} pillar={pillar} index={index + 1} />
           ))}
         </div>
-        <p
-          className="mt-6 text-center text-sm text-muted"
-          data-reveal="block"
-          style={{ "--reveal-delay": "80ms" } as CSSProperties}
-        >
+        <p className="mt-6 text-center text-sm text-muted">
           <Link
             href="/skills"
             className="font-medium text-ink underline underline-offset-4 hover:text-cobalt"
@@ -256,13 +212,9 @@ export default function HomePage() {
         className="mb-20 w-[min(100%,38rem)] scroll-mt-28 text-center sm:mb-28"
       >
         <h2 className="mb-3 text-center text-3xl font-medium capitalize">
-          <RevealText text="Contact me" />
+          Contact me
         </h2>
-        <p
-          className="mb-8 text-muted"
-          data-reveal="block"
-          style={{ "--reveal-delay": "60ms" } as CSSProperties}
-        >
+        <p className="mb-8 text-muted">
           Open to APM roles and product conversations. Copy my email or reach
           me on LinkedIn.
         </p>

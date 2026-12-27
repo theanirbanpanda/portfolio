@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { CaseStudyCard } from "@/components/case-study-card";
-import { RevealText } from "@/components/reveal-text";
 import { getAllCaseStudies } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -17,12 +15,9 @@ export default function CaseStudiesPage() {
     <>
       <section className="mb-12 max-w-[45rem] text-center">
         <h1 className="text-3xl font-medium capitalize sm:text-4xl">
-          <RevealText text="Case studies" immediate />
+          Case studies
         </h1>
-        <p
-          className="reveal mx-auto mt-4 max-w-2xl leading-7 text-muted"
-          style={{ "--d": "140ms" } as CSSProperties}
-        >
+        <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted">
           Product breakdowns of real products. Each one covers the problem and
           user evidence, the target metric, the proposed solution, and the ops
           and backend trade-offs.

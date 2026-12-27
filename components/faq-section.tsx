@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { questionsAsked } from "@/lib/site";
 import { ArrowDown, ArrowUpRight } from "./icons";
-import { RevealText } from "./reveal-text";
 
 function isExternal(href: string) {
   return /^https?:\/\//.test(href);
@@ -33,7 +32,7 @@ export function FaqSection() {
             <div>
               <p className="mono-label text-cobalt">Before you reach out</p>
               <h2 className="mt-2 text-3xl font-medium capitalize text-ink">
-                <RevealText text="Questions I get asked" />
+                Questions I get asked
               </h2>
             </div>
             <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-black/20 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-wider text-muted">
@@ -44,11 +43,7 @@ export function FaqSection() {
               {questionsAsked.length} answers
             </span>
           </div>
-          <p
-            className="mt-3 max-w-2xl leading-relaxed text-muted"
-            data-reveal="block"
-            style={{ "--reveal-delay": "60ms" } as CSSProperties}
-          >
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted">
             The short version first — with receipts where they help — so we can
             skip the warm-up and get to the interesting part.
           </p>
@@ -60,15 +55,7 @@ export function FaqSection() {
               const panelId = `faq-panel-${index}`;
 
               return (
-                <div
-                  key={item.question}
-                  data-reveal="block"
-                  style={
-                    {
-                      "--reveal-delay": `${100 + index * 60}ms`,
-                    } as CSSProperties
-                  }
-                >
+                <div key={item.question}>
                   <h3>
                     <button
                       type="button"
@@ -83,7 +70,7 @@ export function FaqSection() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span
-                          className={`block text-[15px] font-medium leading-snug transition-colors duration-300 sm:text-base ${
+                          className={`block text-[15px] font-medium leading-snug transition-colors duration-150 sm:text-base ${
                             open
                               ? "text-white"
                               : "text-ink group-hover:text-white"
@@ -96,15 +83,15 @@ export function FaqSection() {
                         </span>
                       </span>
                       <span
-                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center transition-colors duration-300 ${
-                          open ? "text-cobalt" : "text-muted group-hover:text-cobalt"
+                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center transition-colors duration-150 ${
+                          open
+                            ? "text-cobalt"
+                            : "text-muted group-hover:text-cobalt"
                         }`}
                       >
                         <ArrowDown
-                          className={`h-4 w-4 transition-transform duration-300 ease-out ${
-                            open
-                              ? "rotate-180"
-                              : "group-hover:translate-y-0.5"
+                          className={`h-4 w-4 transition-transform duration-200 ease-out ${
+                            open ? "rotate-180" : ""
                           }`}
                         />
                       </span>
@@ -117,7 +104,7 @@ export function FaqSection() {
                     aria-labelledby={triggerId}
                     aria-hidden={!open}
                     inert={!open}
-                    className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
                       open
                         ? "grid-rows-[1fr] opacity-100"
                         : "grid-rows-[0fr] opacity-0"
@@ -137,7 +124,7 @@ export function FaqSection() {
                                   href={link.href}
                                   target="_blank"
                                   rel="noreferrer noopener"
-                                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-black/20 px-3 py-1.5 text-xs font-medium text-ink/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-cobalt/40 hover:text-ink"
+                                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-black/20 px-3 py-1.5 text-xs font-medium text-ink/80 transition-colors duration-150 hover:border-cobalt/40 hover:text-ink"
                                 >
                                   {link.label}
                                   <ArrowUpRight className="h-3 w-3" />
@@ -146,7 +133,7 @@ export function FaqSection() {
                                 <Link
                                   key={link.href}
                                   href={link.href}
-                                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-black/20 px-3 py-1.5 text-xs font-medium text-ink/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-cobalt/40 hover:text-ink"
+                                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-black/20 px-3 py-1.5 text-xs font-medium text-ink/80 transition-colors duration-150 hover:border-cobalt/40 hover:text-ink"
                                 >
                                   {link.label}
                                   <ArrowUpRight className="h-3 w-3" />
@@ -167,10 +154,10 @@ export function FaqSection() {
             <p className="text-muted">Got a question that isn&apos;t here?</p>
             <a
               href="#contact"
-              className="group inline-flex items-center gap-1.5 font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-cobalt hover:decoration-cobalt"
+              className="group inline-flex items-center gap-1.5 font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-150 hover:text-cobalt hover:decoration-cobalt"
             >
               Ask me directly
-              <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+              <ArrowDown className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>

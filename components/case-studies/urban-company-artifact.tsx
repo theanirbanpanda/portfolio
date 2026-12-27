@@ -454,7 +454,7 @@ function IncentiveSimulator() {
         </button>
       </div>
 
-      <div key={`${scenario.id}-${flow}`} className="reveal mt-4" aria-live="polite">
+      <div key={`${scenario.id}-${flow}`} className="mt-4" aria-live="polite">
         <div className="grid gap-3 sm:grid-cols-2">
           <OutcomeCard
             title="Customer Outcome"

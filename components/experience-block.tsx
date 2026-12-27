@@ -1,14 +1,10 @@
-import type { CSSProperties } from "react";
 import { cognizant, proofMetrics } from "@/lib/site";
 import { Check } from "./icons";
 
 export function ExperienceBlock({ showProof = true }: { showProof?: boolean }) {
   return (
     <div className="w-full space-y-6">
-      <div
-        className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm sm:p-8"
-        data-reveal="block"
-      >
+      <div className="rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
           <span className="font-medium text-cobalt">{cognizant.period}</span>
           <span className="text-muted">
@@ -37,16 +33,10 @@ export function ExperienceBlock({ showProof = true }: { showProof?: boolean }) {
             Proof, in numbers
           </p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {proofMetrics.map((metric, index) => (
+            {proofMetrics.map((metric) => (
               <div
                 key={metric.label}
                 className="rounded-xl border border-ink/10 bg-surface p-4 text-center shadow-sm"
-                data-reveal="block"
-                style={
-                  {
-                    "--reveal-delay": `${80 + index * 60}ms`,
-                  } as CSSProperties
-                }
               >
                 <div className="text-2xl font-semibold leading-none text-ink">
                   {metric.value}

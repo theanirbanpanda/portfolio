@@ -4,7 +4,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { SiteMotion } from "@/components/site-motion";
 import { site } from "@/lib/site";
 
 const inter = Inter({
@@ -125,7 +124,6 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
-        <SiteMotion />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
