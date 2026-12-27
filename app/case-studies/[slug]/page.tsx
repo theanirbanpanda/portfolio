@@ -8,6 +8,7 @@ import { MeeshoCaseStudy } from "@/components/case-studies/meesho-case-study";
 import { UrbanCompanyCaseStudy } from "@/components/case-studies/urban-company-case-study";
 import { ZeptoCaseStudy } from "@/components/case-studies/zepto-case-study";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { RevealText } from "@/components/reveal-text";
 import { Chip, Container } from "@/components/ui";
 import {
   getAllCaseStudies,
@@ -122,7 +123,7 @@ export default async function CaseStudyPage({ params }: Params) {
                   Case study · {study.category}
                 </p>
                 <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-                  {study.title}
+                  <RevealText text={study.title} immediate />
                 </h1>
                 <p className="mx-auto mt-3 max-w-2xl text-lg font-medium leading-snug text-ink/85">
                   {study.focus}

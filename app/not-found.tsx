@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { RevealText } from "@/components/reveal-text";
 
 export default function NotFound() {
   return (
     <section className="flex max-w-[45rem] flex-col items-center justify-center py-16 text-center">
-      <p className="text-sm font-medium uppercase tracking-wider text-cobalt">
+      <p className="reveal text-sm font-medium uppercase tracking-wider text-cobalt">
         Error 404
       </p>
       <h1 className="mt-3 text-3xl font-medium capitalize sm:text-4xl">
-        This page shipped without a spec.
+        <RevealText text="This page shipped without a spec." immediate delay={80} />
       </h1>
       <p className="mt-4 max-w-xl leading-7 text-muted">
         The link you followed doesn&apos;t exist. The work does.

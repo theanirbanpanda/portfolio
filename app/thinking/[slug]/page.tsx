@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { RevealText } from "@/components/reveal-text";
 import { ButtonLink, Container } from "@/components/ui";
 import {
   formatDate,
@@ -92,14 +94,20 @@ export default async function ThinkingPage({ params }: Params) {
               <span className="text-ink/30">/</span>
               <span className="text-ink/50">{post.readingTime}</span>
             </div>
-            <h1 className="reveal mt-6 max-w-5xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl text-ink">
-              {post.title}
+            <h1 className="mt-6 max-w-5xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl text-ink">
+              <RevealText text={post.title} immediate />
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70 md:text-xl">
+            <p
+              className="reveal mt-6 max-w-2xl text-lg leading-relaxed text-ink/70 md:text-xl"
+              style={{ "--d": "160ms" } as CSSProperties}
+            >
               {post.dek}
             </p>
             {post.tags?.length ? (
-              <div className="mt-6 flex flex-wrap gap-1.5">
+              <div
+                className="reveal mt-6 flex flex-wrap gap-1.5"
+                style={{ "--d": "240ms" } as CSSProperties}
+              >
                 {post.tags.map((tag) => (
                   <span
                     key={tag}

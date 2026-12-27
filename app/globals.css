@@ -114,7 +114,10 @@
 
   .card-lift:hover {
     transform: translateY(-2px);
-    box-shadow: 0 20px 30px -18px rgb(0 0 0 / 0.45);
+    border-color: color-mix(in srgb, var(--cobalt) 32%, transparent);
+    box-shadow:
+      0 22px 38px -20px rgb(0 0 0 / 0.55),
+      0 0 0 1px color-mix(in srgb, var(--cobalt) 10%, transparent);
   }
 
   .text-balance {
@@ -326,6 +329,162 @@ iframe[title="Powered by Netlify"] {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* ───────────────────────── Motion layer ───────────────────────── */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1001;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--cobalt), var(--lime));
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10001;
+  display: none;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #f9fafb;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--cobalt) 95%, transparent);
+}
+
+.cursor-ring {
+  z-index: 10000;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid color-mix(in srgb, var(--cobalt) 75%, transparent);
+  background: color-mix(in srgb, var(--cobalt) 6%, transparent);
+}
+
+html.has-custom-cursor .cursor-dot,
+html.has-custom-cursor .cursor-ring {
+  display: block;
+}
+
+html.cursor-visible .cursor-dot,
+html.cursor-visible .cursor-ring {
+  opacity: 1;
+}
+
+html.cursor-hover .cursor-ring {
+  border-color: var(--cobalt);
+  background: color-mix(in srgb, var(--cobalt) 16%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.reveal-text {
+  display: inline;
+}
+
+.reveal-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.03em 0.05em 0.14em;
+  margin: -0.03em -0.05em -0.14em;
+}
+
+.reveal-word-inner {
+  display: inline-block;
+  will-change: translate, opacity;
+}
+
+@keyframes reveal-word-rise {
+  from {
+    opacity: 0;
+    translate: 0 110%;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes reveal-block-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-now .reveal-word-inner {
+    animation: reveal-word-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(
+      var(--reveal-delay, 0ms) + var(--i, 0) * var(--reveal-step, 24ms)
+    );
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="block"] {
+    opacity: 0;
+    translate: 0 22px;
+  }
+
+  [data-reveal="block"].is-inview {
+    animation: reveal-block-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="text"] .reveal-word-inner {
+    opacity: 0;
+    translate: 0 110%;
+  }
+
+  [data-reveal="text"].is-inview .reveal-word-inner {
+    animation: reveal-word-rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(
+      var(--reveal-delay, 0ms) + var(--i, 0) * var(--reveal-step, 24ms)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
+@media print {
+  .scroll-progress,
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
   }
 }
 

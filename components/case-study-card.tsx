@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { CaseStudy } from "@/lib/content";
 import { pad } from "@/lib/format";
 import { getCompanyLogo } from "@/lib/logos";
@@ -18,6 +19,8 @@ export function CaseStudyCard({
     <Link
       href={`/case-studies/${study.slug}`}
       aria-label={`${study.title} — read case study`}
+      data-reveal="block"
+      style={{ "--reveal-delay": `${(index - 1) * 70}ms` } as CSSProperties}
       className="card-lift group flex h-full flex-col rounded-xl border border-ink/10 bg-surface p-5 shadow-lg transition-colors hover:bg-surface-2"
     >
       <div className="flex items-start justify-between gap-3">

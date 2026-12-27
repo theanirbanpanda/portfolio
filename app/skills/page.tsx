@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import { RevealText } from "@/components/reveal-text";
 import { SkillCard } from "@/components/skill-card";
 import { skillPillars, skillsIntro } from "@/lib/site";
 
@@ -12,9 +14,12 @@ export default function SkillsPage() {
     <>
       <section className="mb-12 max-w-[45rem] text-center">
         <h1 className="text-3xl font-medium capitalize sm:text-4xl">
-          Skills
+          <RevealText text="Skills" immediate />
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted">
+        <p
+          className="reveal mx-auto mt-4 max-w-2xl leading-7 text-muted"
+          style={{ "--d": "140ms" } as CSSProperties}
+        >
           {skillsIntro}
         </p>
       </section>

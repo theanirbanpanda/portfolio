@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { pad } from "@/lib/format";
 import type { SkillPillar } from "@/lib/site";
 
@@ -9,7 +10,11 @@ export function SkillCard({
   index: number;
 }) {
   return (
-    <article className="flex h-full flex-col rounded-xl border border-ink/10 bg-surface p-5 shadow-lg">
+    <article
+      className="flex h-full flex-col rounded-xl border border-ink/10 bg-surface p-5 shadow-lg"
+      data-reveal="block"
+      style={{ "--reveal-delay": `${(index - 1) * 70}ms` } as CSSProperties}
+    >
       <p className="text-xs font-semibold uppercase tracking-wider text-muted">
         <span className="text-muted/70">{pad(index)}</span>
         <span className="mx-1.5 text-muted/50">·</span>

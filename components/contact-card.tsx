@@ -8,7 +8,10 @@ const linkClass =
 
 export function ContactCard() {
   return (
-    <div className="mx-auto w-full max-w-xl rounded-2xl border border-ink/10 bg-surface p-6 text-center shadow-lg sm:p-8">
+    <div
+      className="mx-auto w-full max-w-xl rounded-2xl border border-ink/10 bg-surface p-6 text-center shadow-lg sm:p-8"
+      data-reveal="block"
+    >
       <p className="mono-label text-cobalt">Email</p>
       <p className="mt-2 break-all text-lg font-semibold text-ink sm:text-xl">
         {site.email}

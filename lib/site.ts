@@ -193,16 +193,6 @@ export const questionsAsked: QuestionAsked[] = [
     ],
   },
   {
-    question: "How do you stop AI products from bluffing?",
-    tag: "AI guardrails",
-    answer:
-      "I start with the failure we can't afford. On NiveshLens, advice intent is blocked before retrieval, out-of-corpus questions are declined, and quotes are re-verified: the recorded run passed 49/50 eval cases with 10/10 out-of-corpus questions declined, 98% numeric faithfulness and 0% citation drift. On JobLoop the agent never submits an application by itself — the review ledger makes reasons, gaps and unknowns visible.",
-    links: [
-      { label: "NiveshLens eval report", href: "https://nivesh-lens-two.vercel.app/evals" },
-      { label: "No quote, no bullet", href: "/thinking/no-quote-no-bullet" },
-    ],
-  },
-  {
     question: "Where should I start if I only have five minutes?",
     tag: "Fast track",
     answer:

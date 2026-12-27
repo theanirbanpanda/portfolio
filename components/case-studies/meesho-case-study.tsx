@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CompanyLogo } from "@/components/company-logo";
+import { RevealText } from "@/components/reveal-text";
 import {
   Clock,
   Cross,
@@ -158,7 +159,7 @@ export function MeeshoCaseStudy({
           Independent Product Teardown · Value E-commerce &amp; AI
         </p>
         <h1 className="mx-auto mt-3 max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-          Fixing Meesho’s Return Trust Loop
+          <RevealText text="Fixing Meesho’s Return Trust Loop" immediate />
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           Upstream mismatch prevention + low-cost async AI verification across

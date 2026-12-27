@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CompanyLogo } from "@/components/company-logo";
+import { RevealText } from "@/components/reveal-text";
 import {
   Cross,
   Search,
@@ -157,7 +158,10 @@ export function UrbanCompanyCaseStudy({
           read
         </p>
         <h1 className="mx-auto mt-3 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-          Fixing Urban Company’s On-Site Upsell Trust Gap
+          <RevealText
+            text="Fixing Urban Company’s On-Site Upsell Trust Gap"
+            immediate
+          />
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           Verified diagnostic proof, a 48-hour quote pause, and fair partner

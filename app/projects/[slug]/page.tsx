@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { BrowserFrame } from "@/components/browser-frame";
 import { CountUp } from "@/components/count-up";
 import {
@@ -11,6 +12,7 @@ import {
   Check,
   Cross,
 } from "@/components/icons";
+import { RevealText } from "@/components/reveal-text";
 import { ButtonLink, Chip, Container, LiveDot } from "@/components/ui";
 import { getAllProjects, getProject, pad } from "@/lib/content";
 import { Mdx } from "@/lib/mdx";
@@ -69,23 +71,35 @@ export default async function ProjectPage({ params }: Params) {
           </nav>
 
           <header className="mt-8 text-center">
-            <p className="text-sm font-medium text-cobalt">
+            <p
+              className="reveal text-sm font-medium text-cobalt"
+              style={{ "--d": "40ms" } as CSSProperties}
+            >
               Project · {work.kicker}
             </p>
             <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-              {work.title}
+              <RevealText text={work.title} immediate delay={80} />
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+            <p
+              className="reveal mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted"
+              style={{ "--d": "180ms" } as CSSProperties}
+            >
               {work.oneLiner}
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <div
+              className="reveal mt-5 flex flex-wrap justify-center gap-2"
+              style={{ "--d": "260ms" } as CSSProperties}
+            >
               {work.tags.map((tag) => (
                 <Chip key={tag}>{tag}</Chip>
               ))}
             </div>
 
             {work.links?.length ? (
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+              <div
+                className="reveal mt-7 flex flex-wrap items-center justify-center gap-2.5"
+                style={{ "--d": "340ms" } as CSSProperties}
+              >
                 {work.links.map((link) => (
                   <ButtonLink
                     key={link.label}
@@ -105,7 +119,10 @@ export default async function ProjectPage({ params }: Params) {
             ) : null}
           </header>
 
-          <dl className="mx-auto mt-10 max-w-xl overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm">
+          <dl
+            className="mx-auto mt-10 max-w-xl overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm"
+            data-reveal="block"
+          >
             <div className="flex items-center justify-between border-b border-ink/10 bg-surface-2 px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted">
               <span>Project spec</span>
               <span className="flex items-center gap-2 text-cobalt">
@@ -139,7 +156,7 @@ export default async function ProjectPage({ params }: Params) {
             ) : null}
           </dl>
 
-          <div className="mt-12">
+          <div className="mt-12" data-reveal="block">
             <BrowserFrame
               src={work.cover ?? `/images/projects/${work.slug}.webp`}
               alt={work.coverAlt ?? work.title}
@@ -155,11 +172,18 @@ export default async function ProjectPage({ params }: Params) {
             className="scroll-mt-28 border-b border-ink/10 py-12 md:py-16"
           >
             <h2 className="text-center text-3xl font-medium capitalize">
-              Summary
+              <RevealText text="Summary" />
             </h2>
             <ol className="mx-auto mt-8 max-w-2xl space-y-5">
               {work.tldr.map((line, index) => (
-                <li key={line} className="flex gap-4">
+                <li
+                  key={line}
+                  className="flex gap-4"
+                  data-reveal="block"
+                  style={
+                    { "--reveal-delay": `${index * 60}ms` } as CSSProperties
+                  }
+                >
                   <span className="mt-1.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xs font-semibold text-cobalt">
                     {pad(index + 1)}
                   </span>
@@ -171,10 +195,14 @@ export default async function ProjectPage({ params }: Params) {
             </ol>
 
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {work.metrics.map((metric) => (
+              {work.metrics.map((metric, index) => (
                 <div
                   key={metric.label}
                   className="rounded-xl border border-ink/10 bg-surface p-5 text-center shadow-sm"
+                  data-reveal="block"
+                  style={
+                    { "--reveal-delay": `${index * 60}ms` } as CSSProperties
+                  }
                 >
                   <div className="text-3xl font-semibold leading-none tracking-tight text-ink">
                     <CountUp value={metric.value} />
@@ -198,18 +226,28 @@ export default async function ProjectPage({ params }: Params) {
               {work.decisions?.length ? (
                 <section id="decisions" className="scroll-mt-28">
                   <h2 className="text-center text-3xl font-medium capitalize">
-                    Decisions &amp; trade-offs
+                    <RevealText text="Decisions & trade-offs" />
                   </h2>
-                  <p className="mx-auto mt-3 max-w-2xl text-center leading-relaxed text-muted">
+                  <p
+                    className="mx-auto mt-3 max-w-2xl text-center leading-relaxed text-muted"
+                    data-reveal="block"
+                    style={{ "--reveal-delay": "60ms" } as CSSProperties}
+                  >
                     The calls that shaped the product — what else was on the
                     table, what I chose, and why.
                   </p>
 
                   <div className="mt-8 space-y-5">
-                    {work.decisions.map((decision) => (
+                    {work.decisions.map((decision, index) => (
                       <div
                         key={decision.n}
                         className="rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm md:p-7"
+                        data-reveal="block"
+                        style={
+                          {
+                            "--reveal-delay": `${Math.min(index, 4) * 60}ms`,
+                          } as CSSProperties
+                        }
                       >
                         <div className="flex items-baseline gap-3">
                           <span className="shrink-0 text-xs font-semibold tracking-wider text-cobalt">
@@ -323,7 +361,7 @@ export default async function ProjectPage({ params }: Params) {
                 >
                   <p className="mono-label text-center text-cobalt">Artifacts</p>
                   <h2 className="mt-2 text-center text-3xl font-medium capitalize">
-                    Receipts from the build.
+                    <RevealText text="Receipts from the build." />
                   </h2>
                   <div className="mt-8 space-y-8">
                     {work.artifacts.map((artifact) => (
