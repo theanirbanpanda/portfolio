@@ -158,6 +158,62 @@ export const skillPillars: SkillPillar[] = [
 export const skillsIntro =
   "Core product, applied AI, and technical capabilities — focused on retention, unit economics, and reliable AI systems.";
 
+export type QuestionAsked = {
+  question: string;
+  tag: string;
+  answer: string;
+  links?: { label: string; href: string }[];
+};
+
+export const questionsAsked: QuestionAsked[] = [
+  {
+    question: "What kind of roles are you looking for?",
+    tag: "Role fit",
+    answer:
+      "APM roles where I can own a problem end to end — discovery, PRD, prioritization, build and post-launch learning — especially where product thinking meets applied AI. I'm based in India and work on IST.",
+  },
+  {
+    question: "What does \"operating as Product Owner\" actually mean?",
+    tag: "Scope",
+    answer:
+      "At Cognizant, I own the product lifecycle for an enterprise GRC workflow automation platform — discovery, prioritization, BRDs, backlog sequencing, UAT and rollout across 100+ systems. That work cut manual effort by 80% across 300+ monthly tickets; the GenAI agents I scoped for 40+ engineers brought turnaround down from 5 days to 8 hours.",
+    links: [
+      { label: "Experience", href: "/experience" },
+      { label: "300 tickets essay", href: "/thinking/tickets-are-a-product-problem" },
+    ],
+  },
+  {
+    question: "Can you build, or do you only write PRDs?",
+    tag: "Build",
+    answer:
+      "Both. I write the PRD and the decision log, then ship the thing. NiveshLens, Margsutra, SubSplit and JobLoop are live or demoable, and JobLoop runs a scheduled GitHub Actions agent that publishes to GitHub Pages. I work in Python, SQL, React/Node and AI coding tools.",
+    links: [
+      { label: "All projects", href: "/#projects" },
+      { label: "JobLoop live", href: "https://theanirbanpanda.github.io/jobloop" },
+    ],
+  },
+  {
+    question: "How do you stop AI products from bluffing?",
+    tag: "AI guardrails",
+    answer:
+      "I start with the failure we can't afford. On NiveshLens, advice intent is blocked before retrieval, out-of-corpus questions are declined, and quotes are re-verified: the recorded run passed 49/50 eval cases with 10/10 out-of-corpus questions declined, 98% numeric faithfulness and 0% citation drift. On JobLoop the agent never submits an application by itself — the review ledger makes reasons, gaps and unknowns visible.",
+    links: [
+      { label: "NiveshLens eval report", href: "https://nivesh-lens-two.vercel.app/evals" },
+      { label: "No quote, no bullet", href: "/thinking/no-quote-no-bullet" },
+    ],
+  },
+  {
+    question: "Where should I start if I only have five minutes?",
+    tag: "Fast track",
+    answer:
+      "Read the Groww case study, then open NiveshLens. Groww shows how I frame a problem from evidence; NiveshLens shows how I turn that framing into a working AI product with an eval gate and guardrails.",
+    links: [
+      { label: "Groww case study", href: "/case-studies/groww" },
+      { label: "NiveshLens", href: "/projects/niveshlens" },
+    ],
+  },
+];
+
 export const education = [
   {
     qualification: "B.Tech, Computer Science & Engineering",

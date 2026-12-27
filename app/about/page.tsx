@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { ContactCard } from "@/components/contact-card";
+import { FaqSection } from "@/components/faq-section";
 import { ArrowDown, ArrowUpRight } from "@/components/icons";
 import { ButtonLink } from "@/components/ui";
 import {
@@ -97,6 +98,10 @@ export default function AboutPage() {
       </section>
 
       <div className="my-16 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
+
+      <FaqSection />
+
+      <div className="mb-16 hidden h-1 w-28 rounded-full bg-ink/20 sm:block" />
 
       {/* Contact */}
       <section className="mb-24 w-[min(100%,38rem)] text-center">
