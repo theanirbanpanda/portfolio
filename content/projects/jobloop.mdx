@@ -1,23 +1,26 @@
 ---
 title: JobLoop
-kicker: Local-first job-search agent
-oneLiner: "A daily job-search agent for India that finds roles, scores them against your resume, prepares applications and keeps a review ledger — on your own computer."
-summary: "Built a local-first job-search agent that fetches India-eligible roles, scores fit with reasons and gaps, and automates Greenhouse, Lever and Ashby applications behind a review-first ledger."
+kicker: Daily job-search agent
+oneLiner: "A daily job-search agent for India that runs automatically on GitHub Actions — fetching roles, scoring fit and preparing applications for review in a live ledger."
+summary: "Built a daily job-search agent for India that runs as a scheduled GitHub Actions workflow, fetches India-eligible roles, scores fit with reasons and gaps, prepares Greenhouse, Lever and Ashby application drafts behind a review-first ledger, and publishes the snapshot to GitHub Pages."
 role: "Product lead — problem framing, flows, agent guardrails and build"
 timeline: "2026 · 0 → 1"
 team: "Solo product build with AI coding tools"
 domain: "AI agents · Job search · India"
-status: "Shipped · runs locally"
+status: "Live · GitHub agent"
 themes: [AI Product, 0→1]
-tags: [AI Agents, Automation, Local-first]
+tags: [AI Agents, GitHub Actions, Local-first]
 featured: true
 order: 4
 cover: /images/projects/jobloop.webp
 coverAlt: "JobLoop applications ledger showing submitted, failed, needs-answer and ready-for-review application states"
-coverUrl: jobloop · local-first agent
+coverUrl: theanirbanpanda.github.io/jobloop
 metrics:
+  - value: "Daily"
+    label: "Scheduled GitHub agent runs"
+    note: "09:00 IST · retries at 11:00 and 13:00 IST"
   - value: "3"
-    label: "ATS auto-apply flows"
+    label: "ATS form drafts"
     note: "Greenhouse, Lever and Ashby via Playwright"
   - value: "7"
     label: "Default source channels"
@@ -25,39 +28,39 @@ metrics:
   - value: "20/20"
     label: "Unit tests passing"
     note: "Scoring, DB recovery and helpers"
-  - value: "Local"
-    label: "Data stays on-device"
-    note: "SQLite, resumes and screenshots"
 links:
+  - label: "Live site"
+    href: "https://theanirbanpanda.github.io/jobloop"
+    kind: primary
   - label: "GitHub repo"
     href: "https://github.com/theanirbanpanda/jobloop"
-    kind: primary
+    kind: code
   - label: "Setup & docs"
     href: "https://github.com/theanirbanpanda/jobloop#setup"
     kind: link
 tldr:
-  - "Job hunting at volume is an operations problem. Roles scatter across boards, matching is manual, and applying turns into copy-paste with no memory of what was sent. JobLoop is a daily agent for India that runs on your own computer and turns that mess into one reviewable loop."
-  - "Each run fetches from Indian job boards and Greenhouse, Lever and Ashby company boards, drops roles outside India or outside the user's constraints, merges duplicate postings, scores fit 0–100 with reasons and gaps, then prepares applications. Portal roles are clearly marked manual instead of faking automation."
-  - "The default is review-first: nothing sends without approval. Auto mode is explicit, capped by a daily limit, and pauses on CAPTCHAs, unexpected required questions or a missing confirmation. Every application, answer, confirmation and screenshot lives in a local SQLite ledger."
+  - "Job hunting at volume is an operations problem. Roles scatter across boards, matching is manual, and applying turns into copy-paste with no memory of what was sent. JobLoop is a daily agent for India that turns that mess into one reviewable loop."
+  - "A scheduled GitHub Actions workflow runs the agent every day at 09:00 IST — with retries at 11:00 and 13:00 — restoring its ledger from a state branch, fetching roles from Indian boards and Greenhouse, Lever and Ashby company boards, merging duplicates, scoring fit 0–100 with reasons and gaps, and publishing the new matches as a live GitHub Pages snapshot at theanirbanpanda.github.io/jobloop."
+  - "The default is review-first: nothing sends without approval. Supported ATS roles are prepared as drafts, portal roles are marked manual, and every application, answer, confirmation and screenshot lives in a SQLite ledger. Approving and applying stay in the local app; the hosted site is a read-only view with buttons to trigger a search, pause the schedule or update preferences through GitHub issues."
 decisions:
   - n: "01"
-    title: "Review-first by default, autonomy as a choice"
+    title: "Review-first by default, no automatic submission"
     options:
       - label: "Auto-apply out of the box"
         note: "Fast volumes, but one bad send is irreversible and costs trust"
-      - label: "Prepare in review mode; unlock auto mode behind explicit consent and daily caps"
-        note: "Every send is inspectable; autonomy is earned per user"
-    chosen: "Prepare in review mode; unlock auto mode behind explicit consent and daily caps"
-    why: "Submitting an application is an irreversible action tied to a person's identity and reputation. Starting in review mode lets the user verify scoring, cover letters and form answers before handing over autonomy. Even in auto mode, uncertainty stops the run for a human."
+      - label: "Prepare drafts for review; approval and submission stay manual"
+        note: "Every send is inspectable; the agent never submits alone"
+    chosen: "Prepare drafts for review; approval and submission stay manual"
+    why: "Submitting an application is an irreversible action tied to a person's identity and reputation. Removing automatic submission lets the agent do the fetching, filtering, scoring and form-filling groundwork while the user still owns the decision and final click — locally or from the hosted snapshot."
   - n: "02"
-    title: "Keep the resume and browser on the user's machine"
+    title: "Keep the local ledger private, add a hosted daily snapshot"
     options:
       - label: "Hosted cloud service that stores resumes and runs browsers"
         note: "Easy access anywhere, but sensitive documents live in someone else's database"
-      - label: "Local-first app: SQLite, resumes and screenshots stay on the computer"
-        note: "No account or AI key required; setup is a local server"
-    chosen: "Local-first app: SQLite, resumes and screenshots stay on the computer"
-    why: "A resume, phone number, address, notice period and answer bank are sensitive by default. Local-first makes privacy the architecture rather than a policy, and keeps core matching plus form filling working without sending data to a hosted AI service."
+      - label: "Local-first app plus a scheduled GitHub Actions agent with a public showcase profile"
+        note: "Private resumes and screenshots stay local; the hosted site shows a read-only snapshot"
+    chosen: "Local-first app plus a scheduled GitHub Actions agent with a public showcase profile"
+    why: "A resume, phone number, address, notice period and answer bank are sensitive by default. Local-first keeps private resumes, screenshots and the SQLite ledger on the user's machine, while the hosted GitHub agent runs the same matching pipeline on a public showcase profile and publishes only the review snapshot to GitHub Pages."
   - n: "03"
     title: "Stop at ambiguity instead of guessing"
     options:
@@ -97,11 +100,12 @@ For an India-based search the problem is sharper still. Location rules disqualif
 
 The hard part of an application agent is not clicking submit. It is deciding when **not** to.
 
-So JobLoop's core object is not a browser script — it is a **review ledger**. Every match shows its score, matched skills and gaps. Every application carries a status, the run that created it, the answers used, its confirmation text and a screenshot. The default mode prepares; the user approves. When the agent is unsure, the ledger says so instead of hiding it in a log file.
+So JobLoop's core object is not a browser script — it is a **review ledger**. Every match shows its score, matched skills and gaps. Every application carries a status, the run that created it, the answers used, its confirmation text and a screenshot. JobLoop prepares drafts; the user approves and submits. When the agent is unsure, the ledger says so instead of hiding it in a log file.
 
 That framing produced the guardrails as product features:
 
-- **Review-first default.** Auto mode requires explicit consent and is capped by a daily limit. The daily brief always says what will happen next.
+- **Review-first, always.** Automatic submission is removed. The agent prepares drafts and the user approves each one, locally or from the job page.
+- **Hosted daily snapshot.** A GitHub Actions workflow runs the agent every day at 09:00 IST (with retries at 11:00 and 13:00) and publishes the resulting matches, drafts, runs and logs to [theanirbanpanda.github.io/jobloop](https://theanirbanpanda.github.io/jobloop). Search now, pause, preferences and resume upload are driven by labeled GitHub issues.
 - **No bypass, no bluff.** CAPTCHA, bot checks, unknown required questions and missing confirmation pages all become `Needs review`.
 - **Answer bank.** Answers the user gives once are reused on future forms; sensitive categories are not guessed.
 - **Double-submit guard.** A crash mid-application becomes `Needs review` on restart, never an automatic retry.
@@ -113,14 +117,15 @@ That framing produced the guardrails as product features:
 2. **Filter** by title, location, work arrangement, excluded companies, excluded keywords and seniority relative to total and relevant experience. Roles outside India and country-restricted remote roles are dropped.
 3. **Expand and dedupe.** Short titles like APM are expanded for search; thin postings in LinkedIn and Shine are opened so scoring sees the real description. Twin postings from different sources collapse to the best-scoring copy.
 4. **Score** locally from 0–100 against the resume and preferences. A low-text posting cannot score high on a single keyword. Optional AI adds a second opinion and cover-letter tailoring, never facts.
-5. **Plan and apply.** Roles above the user's threshold on supported ATS forms are queued. In review mode they wait for approval. Playwright fills the form, answers standard questions from the profile and answer bank, and checks for confirmation before writing the result to the ledger.
-6. **Explain** every step in run logs and surface failures, approvals and questions in a prioritized attention list.
+5. **Prepare drafts.** Roles above the user's threshold on supported ATS forms are queued as drafts. Playwright fills the form, answers standard questions from the profile and answer bank, and checks for confirmation before writing the result to the ledger after the user approves.
+6. **Publish or run locally.** The local app keeps the ledger on-device and schedules runs with a `launchd` service on macOS. In hosted mode, GitHub Actions restores the ledger from a `state` branch, runs the same pipeline, builds the static UI and deploys it to GitHub Pages.
+7. **Explain** every step in run logs and surface failures, approvals and questions in a prioritized attention list.
 
 ## The boundaries I designed in
 
 - **India-first, not global-first.** The product treats the user as authorised to work in India, keeps India-located roles and worldwide remote roles, and drops everything else. Distinguishing total from relevant experience lets career-switchers answer experience questions honestly.
 - **Portal roles are first-class manual work.** LinkedIn, Instahyre, Internshala and Shine need a login. JobLoop finds, scores and tracks those roles, then the user applies and presses **Mark applied**. Pretending to automate them would be a lie in the UI.
-- **Local-first by construction.** Express + SQLite on the machine, React UI, Playwright browser automation, optional OpenAI-compatible AI. No account, no hosted resume store, no key required for matching or form filling. A `launchd` service keeps the daily schedule running on macOS.
+- **Local-first by construction, hosted by choice.** The local app runs Express + SQLite on the machine with a React UI, Playwright browser automation and optional OpenAI-compatible AI; resumes, screenshots and the ledger stay on-device, and a `launchd` service keeps the daily schedule running on macOS. The GitHub Actions mode runs the same daily pipeline with a public showcase profile and publishes a read-only snapshot to GitHub Pages, with no private resume store or account system.
 - **Tests on the risky parts.** Twenty unit tests cover scoring rules, experience-question logic, location filtering, dedupe, secret masking, answer-bank handling, database upserts and crash recovery.
 
 ## What I'd measure
